@@ -1,0 +1,863 @@
+@media (min-width: 1620px) {
+  :root {
+    --inspector: 390px;
+  }
+  .caseChoice {
+    font-size: 15px;
+    min-height: 53px;
+  }
+  .overviewContent {
+    padding: 27px 26px 15px;
+  }
+  .overviewContent .description,
+  .details p {
+    font-size: 15px;
+  }
+  .statline,
+  .measure {
+    font-size: 14px;
+  }
+}
+@media (min-width: 1091px) and (max-width: 1280px) {
+  :root {
+    --rail: 218px;
+    --inspector: 295px;
+    --gutter: 20px;
+  }
+  .rail {
+    padding: 0 12px;
+  }
+  .caseChoice {
+    font-size: 13.6px;
+    padding: 8px;
+    gap: 8px;
+  }
+  .railHeading h3 {
+    font-size: 16px;
+  }
+  .overviewContent {
+    padding: 20px 19px 12px;
+  }
+  .val {
+    gap: 5px;
+  }
+  .details {
+    padding: 13px 17px 17px;
+  }
+}
+@media (min-width: 761px) and (max-height: 840px) {
+  :root {
+    --header: 65px;
+    --gutter: 19px;
+  }
+  .railHeading {
+    padding: 21px 6px 15px;
+  }
+  .caseChoice {
+    padding: 7px 9px;
+    min-height: 43px;
+  }
+  .caseList {
+    gap: 3px;
+    margin: 12px 0;
+  }
+  .railEnd {
+    padding: 11px 0;
+  }
+  .overviewContent {
+    padding: 18px 20px 9px;
+  }
+  .overviewContent .description,
+  .details p {
+    font-size: 13.5px;
+    line-height: 1.52;
+    margin-top: 8px;
+  }
+  .trend {
+    margin-top: 16px;
+    padding: 16px 0 17px;
+  }
+  .val {
+    margin: 7px 0 8px;
+  }
+  .caseActions .primary {
+    min-height: 42px;
+  }
+  .caseActions {
+    gap: 5px;
+  }
+  .reportRail {
+    padding-top: 16px;
+  }
+  .workName {
+    margin: 10px 0 16px;
+  }
+  .lensItem {
+    padding: 12px;
+  }
+}
+@media (min-width: 761px) and (max-height: 764px) {
+  :root {
+    --header: 62px;
+    --gutter: 17px;
+  }
+  .atlas {
+    min-height: 575px;
+  }
+  .railHeading {
+    padding: 17px 6px 13px;
+  }
+  .railEnd {
+    padding: 8px 0;
+  }
+  .railEnd button {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+  .caseChoice {
+    padding: 6px 9px;
+    min-height: 39px;
+  }
+  .caseList {
+    gap: 2px;
+    margin: 11px 0;
+  }
+  .caseBadge {
+    width: 26px;
+    height: 26px;
+  }
+  .caseBadge .ic {
+    width: 16px;
+    height: 16px;
+  }
+  .mapTop {
+    padding-top: 16px;
+  }
+  .mapFoot {
+    padding-bottom: 15px;
+  }
+  .mapTitle h1 {
+    font-size: 24px;
+  }
+  .statline {
+    margin-top: 3px;
+  }
+  .overview .landscape {
+    max-height: 137px;
+  }
+  .trend {
+    padding: 12px 0 15px;
+    margin-top: 13px;
+  }
+  .reportHero {
+    margin: 16px 0 18px;
+  }
+  .answerRow {
+    padding: 15px 0;
+  }
+}
+@media (max-width: 1160px) {
+  .hint {
+    font-size: 11.5px;
+    gap: 4px;
+    padding: 4px;
+  }
+  .reportRail {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .pageBody {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1090px) {
+  :root {
+    --inspector: 298px;
+    --gutter: 17px;
+    --rail: 178px;
+  }
+  .atlas {
+    grid-template-columns: minmax(0, 1fr) calc(var(--inspector) + var(--gutter));
+  }
+  .rail,
+  .atlas.closed:not(.expanded) .reopen {
+    display: none;
+  }
+  .mapTop .switcher {
+    display: flex;
+    padding: 5px 9px;
+    gap: 8px;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .switcher .caseBadge {
+    width: 26px;
+    height: 26px;
+  }
+  .mapTop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .mapTop .tools {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  .mapTitle {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  .mapTitle > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .mapTitle h1 {
+    font-size: 20px;
+  }
+  .statline {
+    font-size: 12px;
+    margin: 2px 0 0;
+  }
+  .overviewContent {
+    padding: 17px 17px 10px;
+  }
+  .val {
+    gap: 6px;
+  }
+  .details {
+    padding: 10px 15px 19px;
+  }
+  #header {
+    gap: 8px;
+  }
+  #header nav {
+    gap: 10px;
+  }
+  #header .right {
+    gap: 7px;
+  }
+  #header .right button {
+    font-size: 13px;
+  }
+  #header .help {
+    display: none;
+  }
+  .hint {
+    display: none;
+  }
+  .hint:not([hidden]) + .fullMap {
+    margin-left: auto;
+  }
+  .saveState {
+    display: none;
+  }
+}
+@media (max-width: 940px) {
+  .reportPage {
+    display: block;
+  }
+  .mobileStep {
+    display: flex;
+    margin-bottom: 18px;
+  }
+  .reportRail {
+    display: none;
+  }
+  .pageBody {
+    padding-top: 18px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr 16px 1fr 16px;
+  }
+  .flow span {
+    min-height: 53px;
+  }
+}
+@media (min-width: 761px) and (max-width: 858px) {
+  :root {
+    --inspector: 281px;
+    --rail: 157px;
+  }
+  #header .right button {
+    font-size: 12.5px;
+    padding: 9px 11px;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 8px;
+  }
+  #header nav button {
+    font-size: 13px;
+  }
+  .statline {
+    gap: 6px;
+  }
+  .levelSwitch span {
+    padding: 0 4px;
+    font-size: 12px;
+  }
+  .levelSwitch button {
+    width: 26px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .mapTop .switcher {
+    font-size: 13px;
+    padding: 6px;
+  }
+  .levelSwitch {
+    gap: 0;
+  }
+  .val b {
+    font-size: 23px;
+  }
+  .val b span {
+    font-size: 15px;
+  }
+  .val {
+    gap: 4px;
+  }
+  .since {
+    font-size: 10px;
+  }
+  .delta {
+    font-size: 10px;
+  }
+  .tableRow {
+    padding: 11px 8px;
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --rail: 0;
+    --header: 60px;
+    --gutter: 15px;
+  }
+  .mobile-only {
+    display: inline-flex !important;
+  }
+  #header {
+    gap: 5px;
+    padding-right: 10px;
+  }
+  #header nav,
+  #header .help,
+  #header .export span,
+  .saveState,
+  .atlas.closed:not(.expanded) .reopen,
+  .mapInfo,
+  .find kbd,
+  .rail {
+    display: none;
+  }
+  .brand {
+    width: auto;
+    font-size: 21px;
+    gap: 7px;
+    letter-spacing: -0.86px;
+  }
+  .brand svg {
+    width: 30px;
+    height: 30px;
+  }
+  #header .right {
+    gap: 5px;
+  }
+  #header .right button {
+    padding: 8px 9px;
+    gap: 5px;
+    font-size: 12.5px;
+    min-height: 35px;
+  }
+  #header .right .ic {
+    width: 17px;
+    height: 17px;
+  }
+  #header .right .icon {
+    margin: 0;
+    padding: 8px 6px;
+  }
+  .atlas,
+  .atlas.closed,
+  .atlas.expanded {
+    display: block;
+    height: auto;
+    min-height: calc(100dvh - var(--header));
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .atlas.expanded {
+    height: 100dvh;
+    overflow-y: auto;
+  }
+  .canvasArea {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .atlas.expanded .canvasArea {
+    height: 100dvh;
+    min-height: 460px;
+  }
+  .mapTop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 13px 7px;
+    padding: 15px var(--gutter) 0;
+  }
+  .mapTitle {
+    grid-column: 1/3;
+    grid-row: 1;
+    display: block;
+  }
+  .mapTitle > div:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mapTitle h1 {
+    font-size: 20px;
+    letter-spacing: -0.68px;
+  }
+  .mapTitle .statline {
+    font-size: 11px;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: end;
+    margin-top: 1px;
+  }
+  .mapTop .switcher {
+    display: flex;
+    padding: 6px 8px;
+    gap: 6px;
+    font-size: 13px;
+    justify-content: flex-start;
+    letter-spacing: -0.35px;
+    min-height: 39px;
+    min-width: 0;
+  }
+  .switcher .caseBadge {
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+  }
+  .switcher .caseBadge .ic {
+    width: 16px;
+    height: 16px;
+  }
+  .switcher > .ic {
+    width: 14px;
+    height: 14px;
+    margin-left: auto;
+  }
+  .tools {
+    margin: 0;
+    gap: 6px;
+  }
+  .levelSwitch {
+    padding: 4px;
+    gap: 0;
+  }
+  .levelSwitch button {
+    width: 25px;
+    height: 29px;
+    font-size: 12.5px;
+  }
+  .levelSwitch span {
+    font-size: 11px;
+    padding: 0 4px 0 3px;
+  }
+  .tools > .icon {
+    width: 35px;
+    height: 39px;
+  }
+  #mapView {
+    height: clamp(335px, 108vw, 630px);
+  }
+  .expanded #mapView {
+    height: auto;
+  }
+  .mapFoot {
+    padding: 0 var(--gutter) 14px;
+    gap: 6px;
+  }
+  .hint {
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: left;
+    letter-spacing: -0.1px;
+    max-width: 145px;
+    margin: auto;
+  }
+  .hint .ic {
+    display: none;
+  }
+  .zoom {
+    min-height: 36px;
+  }
+  .mapFoot > .icon {
+    width: 36px;
+    height: 36px;
+  }
+  #scaleBtn {
+    font-size: 11.5px;
+    min-width: 40px;
+  }
+  .zoom .icon {
+    padding: 8px;
+  }
+  #inspector {
+    margin: auto;
+    padding: 3px var(--gutter) 21px;
+    overflow: visible;
+    max-height: none;
+    max-width: 640px;
+  }
+  .overviewContent {
+    padding: 19px 19px 12px;
+  }
+  .overview .landscape {
+    max-height: 165px;
+  }
+  .overviewContent h2,
+  .details h2 {
+    font-size: 23px;
+  }
+  .overviewContent .description {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .chart {
+    height: 83px;
+  }
+  .details {
+    padding: 10px 18px 19px;
+  }
+  .nodeBadge {
+    margin: 10px 0 8px;
+  }
+  .pathArea {
+    margin: 13px 0 15px;
+    padding-top: 13px;
+  }
+  .caseList {
+    gap: 3px;
+  }
+  .caseChoice {
+    min-height: 41px;
+    padding: 7px 10px;
+  }
+  .showlist #tableView {
+    max-height: min(65dvh, 600px);
+  }
+  .tableRow {
+    grid-template-columns: 12px 1fr 15px 1fr 14px;
+    font-size: 12.5px;
+    gap: 6px;
+    padding: 10px;
+  }
+  .listTitle {
+    gap: 8px;
+    padding: 13px;
+  }
+  .listTitle h3 {
+    font-size: 14px;
+  }
+  .dbody {
+    padding: 17px;
+  }
+  .dhead {
+    padding: 14px 14px 12px 18px;
+  }
+  .dhead h2 {
+    font-size: 19px;
+  }
+  .pageBody {
+    padding: 14px 15px 30px;
+  }
+  .reportHero h1 {
+    font-size: 29px;
+    letter-spacing: -1px;
+  }
+  .reportHero {
+    margin: 20px 0;
+  }
+  .reportHero .verdict,
+  .reportHero p {
+    font-size: 15px;
+  }
+  .caseBar {
+    gap: 4px 11px;
+  }
+  .caseBar .link {
+    font-size: 12px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .caseBar .link .ic {
+    width: 14px;
+    height: 14px;
+  }
+  .caseBar .crumb {
+    font-size: 14px;
+    width: 100%;
+  }
+  .caseBar .push {
+    margin-left: 0;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  .answers,
+  .decision {
+    padding: 15px 15px 8px;
+  }
+  .hypothesis {
+    display: none;
+  }
+  .answerRow {
+    grid-template-columns: 23px minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .number {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+  .answerRow h4 {
+    font-size: 15px;
+    margin: 0;
+  }
+  .answerRow p,
+  .point p {
+    font-size: 14px;
+    line-height: 1.59;
+  }
+  .notes {
+    padding: 4px 15px;
+  }
+  .personal {
+    padding: 16px;
+  }
+  .notes summary {
+    font-size: 13.5px;
+  }
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .flow .ic {
+    transform: rotate(90deg);
+  }
+  .flow span {
+    min-height: auto;
+    width: 100%;
+    padding: 8px;
+  }
+  .reportHero.endHero {
+    padding-top: 19px;
+  }
+  .decision {
+    padding: 0 16px 15px;
+  }
+  .point {
+    gap: 10px;
+    padding: 16px 0;
+  }
+  .point h3 {
+    font-size: 15px;
+  }
+  .point > span {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+  }
+  .point .ic {
+    width: 16px;
+    height: 16px;
+  }
+  .verifyNote {
+    padding: 12px 10px;
+    gap: 9px;
+    font-size: 12.5px;
+  }
+  .pairs {
+    grid-template-columns: 1fr;
+  }
+  .mobileStep .secondary {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+  input,
+  textarea,
+  .find input,
+  .answerRow textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 450px) {
+  #header .new span span {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  #header .new > span {
+    display: none;
+  }
+}
+@media (max-width: 395px) {
+  .levelSwitch span {
+    display: none;
+  }
+  #header .right button.new span {
+    font-size: 12px;
+  }
+  .mapTitle h1 {
+    font-size: 18px;
+  }
+  .mapTitle .statline {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .mapTop .switcher {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 356px) {
+  :root {
+    --gutter: 11px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 27px;
+    height: 27px;
+  }
+  #header .right button {
+    padding: 7px;
+  }
+  .levelSwitch button {
+    width: 23px;
+  }
+  .mapTop .switcher {
+    font-size: 12px;
+  }
+  .switcher .caseBadge,
+  .mapFoot .fit {
+    display: none;
+  }
+  .mapTitle .statline {
+    max-width: 136px;
+  }
+  .mapTitle h1 {
+    font-size: 17px;
+  }
+  .hint {
+    font-size: 10px;
+  }
+  .since {
+    font-size: 10.5px;
+  }
+  .overviewContent {
+    padding: 16px;
+  }
+  .val {
+    gap: 4px;
+  }
+  .val b {
+    font-size: 23px;
+  }
+  .val b span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .hint.tourButton {
+    font-size: 11.5px;
+    padding: 8px 11px;
+    gap: 5px;
+  }
+  .hint .ic {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+  }
+  #colorKey {
+    gap: 3px 8px;
+    padding: 0 7%;
+  }
+  #colorKey button {
+    font-size: 11.8px;
+  }
+  .mapFoot:has(#colorKey:not([hidden])) {
+    row-gap: 11px;
+  }
+  .mapFoot .fit {
+    display: none;
+  }
+  .tourTitle {
+    margin: 11px 0 8px;
+  }
+  .walkStrip {
+    gap: 0;
+  }
+  .walkStrip button {
+    padding: 7px 10px;
+  }
+  .tourTitle h2 {
+    font-size: 20px;
+  }
+  #walkExplanation {
+    padding-top: 10px;
+    margin: 12px 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 870px) {
+  .hint.tourButton {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+}
+@media (pointer: coarse) {
+  .atlas:not(.expanded) #mapView:not(.zoomed) {
+    touch-action: pan-y;
+  }
+}
+@media (min-width: 761px) and (max-height: 919px) {
+  .details:not(.walkthrough) {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .details .nodeBadge {
+    margin: 10px 0;
+  }
+  .pathArea {
+    margin: 13px 0 15px;
+    padding-top: 13px;
+  }
+  .chain button,
+  .factorLink {
+    min-height: 30px;
+    padding: 5px;
+  }
+  .chain {
+    margin: 6px 0 10px;
+  }
+  .moreFactors {
+    margin: 13px 0;
+    padding-top: 13px;
+  }
+}

@@ -1,0 +1,522 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  :root {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #printSheet:not(.book) {
+    margin: 14mm;
+  }
+  #printSheet.book {
+    width: 210mm;
+    max-width: none;
+    margin: 0;
+    color: #22223a;
+  }
+  .book .leaf {
+    width: 210mm;
+    min-height: 296.8mm;
+    display: flex;
+    flex-direction: column;
+    break-before: page;
+    padding: 12mm 15mm 11mm;
+    page-break-inside: auto;
+    background: white;
+    font-size: 10.7pt;
+    line-height: 1.45;
+  }
+  .book .leaf:first-child {
+    break-before: auto;
+  }
+  .topLine,
+  .bottomLine {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12pt;
+  }
+  .topLine {
+    border-bottom: 1px solid #e8e7f1;
+    padding-bottom: 12pt;
+    margin-bottom: 20pt;
+  }
+  .bookBrand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7pt;
+    font: 800 16pt var(--face);
+    letter-spacing: -0.7pt;
+  }
+  .bookBrand svg {
+    width: 22pt;
+    height: 22pt;
+  }
+  .pageHeading {
+    font-size: 10pt;
+    color: #626583;
+    text-align: right;
+    max-width: 70%;
+    overflow-wrap: anywhere;
+  }
+  .bottomLine {
+    margin-top: auto;
+    padding-top: 10pt;
+    border-top: 1px solid #e8e7f1;
+    color: #696982;
+    font-size: 9pt;
+  }
+  .bkLabel {
+    text-transform: uppercase;
+    letter-spacing: 1.4pt;
+    font-size: 9pt;
+    font-weight: 770;
+    color: #6548d5;
+  }
+  #printSheet.book h2 {
+    color: #202139;
+    margin: 8pt 0 10pt;
+    font-size: 25pt;
+    line-height: 1.15;
+    letter-spacing: -0.9pt;
+  }
+  #printSheet.book h3 {
+    margin: 8pt 0;
+    font-size: 15pt;
+    letter-spacing: -0.4pt;
+  }
+  #printSheet.book p {
+    margin: 0 0 7pt;
+    color: #51566d;
+    font-weight: 465;
+    line-height: 1.5;
+    font-size: 10.5pt;
+    letter-spacing: -0.04pt;
+  }
+  #printSheet.book .leadP {
+    font-size: 11.5pt;
+    color: #4f526b;
+    line-height: 1.55;
+  }
+  #printSheet.book .cover {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: linear-gradient(180deg, #f6f5ff 1%, #ddd9ff 40%, #9598fa 60%);
+  }
+  .book .cover .bookBrand {
+    margin: 18mm;
+    font-size: 21pt;
+    gap: 9pt;
+  }
+  .book .cover .bookBrand svg {
+    width: 31pt;
+    height: 31pt;
+  }
+  .coverText {
+    padding: 10mm 18mm;
+  }
+  .coverText .bkLabel {
+    font-size: 12pt;
+    letter-spacing: 2pt;
+  }
+  #printSheet.book .cover h1 {
+    font-size: 78pt;
+    line-height: 1;
+    letter-spacing: -4pt;
+    margin: 13pt 0 21pt;
+  }
+  #printSheet.book .cover p {
+    font-size: 19pt;
+    max-width: 355pt;
+    letter-spacing: -0.6pt;
+    line-height: 1.32;
+    color: #343456;
+  }
+  #printSheet.book .cover .landscape {
+    width: 100%;
+    height: 43%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .caseGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt 12pt;
+    margin: 20pt 0 30pt;
+  }
+  .caseGrid a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid #e5e4f0;
+    border-radius: 9pt;
+    padding: 11pt 10pt;
+    color: var(--text);
+    font-size: 10.4pt;
+  }
+  .caseGrid a span:last-child {
+    margin-left: auto;
+    color: var(--indigo);
+    font-weight: 655;
+    font-size: 9.5pt;
+  }
+  #printSheet .guideText h3 {
+    margin-top: 15pt;
+  }
+  .paperMap {
+    margin: 8pt auto;
+    width: 169mm;
+    height: 169mm;
+    background: #f9faff;
+    border-radius: 18px;
+    padding: 8px;
+  }
+  .paperMap svg {
+    overflow: visible;
+  }
+  .paperMap .graph text {
+    font-weight: 670;
+  }
+  .legendPrint {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 11pt;
+    font-size: 10pt;
+    margin: 12pt 0 8pt;
+  }
+  .legendPrint span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .legendPrint b {
+    background: #eee9ff;
+    color: var(--indigo);
+    padding: 3pt 6pt;
+    border-radius: 5pt;
+  }
+  #printSheet.book .micro {
+    text-align: center;
+    font-size: 9.3pt;
+  }
+  .statBox {
+    background: #f9f8ff;
+    border: 1px solid #e9e5ff;
+    border-radius: 12pt;
+    margin: 15pt 0 10pt;
+    padding: 12pt 18pt;
+  }
+  .statBox strong {
+    font: 800 22pt var(--face);
+    letter-spacing: -0.8pt;
+    margin-right: 10pt;
+  }
+  .statBox > span {
+    font-size: 10.5pt;
+    color: #655198;
+  }
+  .statBox .row {
+    font-size: 9pt;
+    color: #656580;
+  }
+  .paperChart {
+    margin: 5pt 0;
+    width: 100%;
+  }
+  #printSheet.book .limitation {
+    font-size: 10.3pt;
+    margin: 8pt 0;
+  }
+  .source {
+    font-size: 9.4pt;
+  }
+  .source .ic {
+    width: 12pt;
+    height: 12pt;
+  }
+  .pathH {
+    margin-top: 19pt;
+    border-top: 1px solid #e5e5ee;
+    padding-top: 18pt;
+  }
+  .bookPoint {
+    display: flex;
+    gap: 11pt;
+    margin: 12pt 0;
+    break-inside: avoid;
+  }
+  .bookPoint > span {
+    padding: 6pt;
+    background: #f1eeff;
+    color: var(--indigo);
+    border-radius: 8pt;
+    align-self: start;
+    display: flex;
+    flex-shrink: 0;
+  }
+  .bookPoint h4 {
+    font-size: 11.4pt;
+    font-weight: 770;
+    margin: 0 0 4pt;
+  }
+  #printSheet.book .bookPoint p {
+    margin: 0;
+  }
+  .questionCheck {
+    padding: 11pt 13pt;
+    background: #f5f3ff;
+    border-radius: 9pt;
+    margin: 16pt 0 7pt;
+    break-inside: avoid;
+  }
+  #printSheet.book .questionCheck p {
+    margin: 4pt 0 0;
+  }
+  #printSheet.book .bookLens h3 {
+    display: flex;
+    align-items: center;
+    gap: 7pt;
+    font-size: 14pt;
+    padding-top: 12pt;
+    border-top: 1px solid var(--line);
+    margin: 12pt 0 9pt;
+  }
+  .bookLens h3 .ic,
+  .bookLens h3 span {
+    color: var(--indigo);
+  }
+  .bookLens h3 .ic {
+    width: 17pt;
+    height: 17pt;
+  }
+  .bookLens h3 span {
+    font-size: 10pt;
+  }
+  .bookAnswer {
+    display: grid;
+    grid-template-columns: 32% auto;
+    gap: 17pt;
+    margin: 0 0 8.5pt;
+    break-inside: avoid;
+  }
+  .bookAnswer b {
+    font-size: 9.7pt;
+    line-height: 1.37;
+    font-weight: 660;
+  }
+  #printSheet.book .bookAnswer p {
+    margin: 0;
+    font-size: 10pt;
+    line-height: 1.38;
+  }
+  .cyclePrint {
+    display: flex;
+    align-items: center;
+    gap: 7pt;
+    margin: 13pt 0 14pt;
+  }
+  .cyclePrint span {
+    flex: 1;
+    background: #f1eefd;
+    color: #4f4089;
+    min-height: 54pt;
+    display: grid;
+    place-items: center;
+    font-size: 9.6pt;
+    font-weight: 615;
+    text-align: center;
+    padding: 6pt;
+    border-radius: 8pt;
+  }
+  .cyclePrint .ic {
+    color: #795fed;
+  }
+  .finalPoints {
+    margin: 14pt 0;
+  }
+  .finalPoints .bookPoint {
+    margin: 18pt 0;
+  }
+  .judgment {
+    padding-top: 12pt;
+  }
+}
+@media print {
+  .paperMap {
+    width: 144mm;
+    height: 144mm;
+    padding: 2px;
+  }
+  .legendPrint {
+    margin: 9pt 0 11pt;
+  }
+  .middleKey {
+    margin: 0 auto;
+    width: 93%;
+  }
+  .middleKey > div {
+    display: grid;
+    grid-template-columns: 30% auto;
+    border-top: 1px solid var(--line);
+    padding: 4pt 0;
+    font-size: 9.5pt;
+    gap: 4pt;
+  }
+  .middleKey > div span {
+    color: #51566d;
+  }
+  #printSheet.book .notePage .observation h4 {
+    margin: 12px 0 7px;
+  }
+}
+
+@media print {
+  #printSheet {
+    --indigo: #10615e;
+    --purple: #286b89;
+    --light: #eff6fa;
+    --line: #cfdde8;
+  }
+  #printSheet .cover .bookBrand,
+  #printSheet.book .cover h1 {
+    color: #f3fbff;
+  }
+  #printSheet.book .cover p {
+    color: #cbdde8;
+  }
+  #printSheet.book .cover {
+    background: linear-gradient(180deg, #071523 0%, #0a1f33 35%, #10305d 65%);
+  }
+  .coverText .bkLabel {
+    color: #69f0d7;
+  }
+  .bkLabel {
+    color: #126766;
+  }
+  .bookBrand svg {
+    flex-shrink: 0;
+  }
+  .figurePlate {
+    background: #0a1c2e;
+    color: #f5fbff;
+    padding: 19px 23px 15px;
+    border-radius: 12pt;
+    margin: 14pt 0;
+    break-inside: avoid;
+  }
+  .figurePlate > strong {
+    display: block;
+    font: 690 15.5pt/1.26 var(--face);
+    letter-spacing: -0.4pt;
+    margin-bottom: 10pt;
+  }
+  .figurePlate .plateNote {
+    border-top: 1px solid #264457;
+    margin-top: 8pt;
+    padding-top: 8pt;
+    color: #c0d5e7;
+    font-size: 9.5pt;
+    line-height: 1.42;
+  }
+  .figurePlate .lensPlot {
+    display: block;
+    width: 100%;
+    margin: auto;
+  }
+  .flowPlate {
+    padding: 15px 20px;
+  }
+  .flowPlate svg {
+    height: auto;
+  }
+  .lensInPrint {
+    margin: 0 0 10pt;
+    padding: 8pt 0 0;
+    border-top: 1px solid #d5e1ed;
+    break-inside: avoid;
+  }
+  .lensInPrint b {
+    font-size: 11.5pt;
+    font-weight: 730;
+  }
+  #printSheet.book .lensInPrint p {
+    margin: 3pt 0 0;
+    font-size: 11pt;
+  }
+  .cyclePrint span,
+  .bookPoint > span,
+  .legendPrint b,
+  .questionCheck {
+    background: #e8f5f4;
+    color: #155355;
+  }
+  .cyclePrint .ic {
+    color: #1f7e82;
+  }
+  .statBox {
+    background: #edf5fa;
+    border-color: #ccdee6;
+  }
+  #printSheet.book .caseFlow .pathH {
+    margin-top: 7pt;
+    padding-top: 10pt;
+  }
+  #printSheet.book .caseFlow p {
+    margin-bottom: 5pt;
+  }
+  #printSheet.book .verdictPage h2 {
+    font-size: 21pt;
+    line-height: 1.16;
+  }
+  #printSheet.book .verdictPage .leadP {
+    font-size: 10.7pt;
+    line-height: 1.42;
+  }
+  .verdictPage .plate8 {
+    margin: 9pt 0;
+    padding: 13px 22px;
+  }
+  .verdictPage .plate8 .lensPlot {
+    width: 88%;
+  }
+  .verdictPage .plate8 > strong {
+    font-size: 12pt;
+    margin-bottom: 5pt;
+  }
+  .verdictPage .plateNote {
+    margin-top: 3pt;
+    padding-top: 3pt;
+    font-size: 9pt;
+  }
+  .verdictPage .finalPoints,
+  .verdictPage .bookPoint {
+    margin: 9pt 0;
+  }
+  .verdictPage .questionCheck {
+    margin-top: 9pt;
+    padding: 9pt 12pt;
+  }
+  .verdictPage .bookPoint h4 {
+    font-size: 10.8pt;
+    margin-bottom: 2pt;
+  }
+  #printSheet.book .verdictPage .bookPoint p,
+  #printSheet.book .verdictPage .questionCheck p {
+    font-size: 10pt;
+    line-height: 1.42;
+  }
+  #printSheet .caseBadge {
+    background: #103148;
+  }
+  .caseGrid a {
+    gap: 7pt;
+  }
+  #printSheet .userGraph {
+    height: auto;
+  }
+}

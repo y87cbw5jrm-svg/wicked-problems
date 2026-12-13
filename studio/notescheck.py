@@ -1,0 +1,36 @@
+from verify import *
+import fitz
+with sync_playwright() as pw,offline_document(OUTPUT) as url:
+ b=launch(pw)
+ p=new(b,url,reduced=True)
+ p.click('[data-node="A2b"] .factorDisc')
+ p.click('.addNote');p.select_option('#evidenceForm select','disputed')
+ p.fill('#evidenceForm textarea','Water heaters have already been shifted. <My test note>')
+ p.fill('#evidenceForm input','Community feedback')
+ p.click('#evidenceForm .primary')
+ p.reload()
+ assert p.inner_text('.addNote')=='Edit evidence'
+ p.click('.details .summaryLink')
+ assert 'conflicting' in p.inner_text('.noteSignal')
+ assert 'Community feedback' in p.inner_text('.noteSource')
+ assert '<My test note>' in p.inner_text('.observation .readable')
+ p.click('.export')
+ text=download(p,'dialog button:has-text("Analysis and conclusion")').decode()
+ assert 'Community feedback' in text and 'conflicting' in text and 'Disputed locally' in text
+ p.evaluate('window.print=()=>{}')
+ p.click('.export')
+ p.click('dialog button:has-text("Print")')
+ p.emulate_media(media='print')
+ assert p.locator('.book .leaf').count()==15
+ pdf=fitz.open(stream=p.pdf(prefer_css_page_size=True,print_background=True),filetype='pdf')
+ assert len(pdf)==15 and 'Community feedback' in pdf[13].get_text()
+ assert 'conflicting' in pdf[14].get_text()
+ p.emulate_media(media='screen')
+ p.click('.observation .routeNote')
+ assert 'Grid delays' in p.inner_text('.details')
+ p.click('.addNote')
+ p.click('#evidenceForm .remove')
+ p.click('dialog button:has-text("Remove note")')
+ assert 'Add evidence' in p.inner_text('.details')
+ finish(p)
+ print('Notes, local assessment, text and PDF exports passed.')

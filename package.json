@@ -1,0 +1,16 @@
+{
+  "name": "wicked-problems",
+  "private": true,
+  "description": "Interactive dependency maps and evidence for ten wicked problems.",
+  "scripts": {
+    "build": "python build.py",
+    "test": "python test.py",
+    "bundle": "python bundle.py"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/manrope": "5.3.2",
+    "axe-core": "4.14.1",
+    "lucide-static": "1.91.0"
+  }
+}

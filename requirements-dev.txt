@@ -1,0 +1,4 @@
+# For PDF and offline releases, browser tests, and optional graph routing.
+playwright==1.62.0
+PyMuPDF==1.26.6
+numpy==2.3.5

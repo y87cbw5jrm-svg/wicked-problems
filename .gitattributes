@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.zip binary
+*.png binary
+app/index.html linguist-generated=true
+app/*.pdf linguist-generated=true
+app/*.zip linguist-generated=true
+studio/curves.json linguist-generated=true

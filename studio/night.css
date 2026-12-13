@@ -1,0 +1,662 @@
+@media screen {
+  :root {
+    color-scheme: dark;
+    --bg: #071523;
+    --nav: #0b1929;
+    --panel: #102236;
+    --panel2: #11273d;
+    --text: #f1f7fd;
+    --soft: #aabed2;
+    --faint: #8ca6c0;
+    --line: #20344a;
+    --bright: #59e8cf;
+    --purple: var(--bright);
+    --indigo: var(--bright);
+    --light: #14383f;
+    --shadow: 0 12px 35px #01081124;
+  }
+  html,
+  body {
+    background: var(--bg);
+    scrollbar-color: #2b4257 transparent;
+  }
+  * {
+    scrollbar-color: #2b4257 transparent;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 730;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  button,
+  .button,
+  .secondary,
+  .toolset,
+  input,
+  textarea,
+  .find,
+  .lensItem,
+  .caseChoice {
+    border-radius: 8px;
+  }
+  button,
+  .button {
+    font-weight: 600;
+  }
+  button:hover,
+  .button:hover,
+  .secondary:hover,
+  .link:hover {
+    background: #193149;
+    color: #f1f7fd;
+    border-color: #44667e;
+  }
+  .primary,
+  .button.primary {
+    background: #57e4c9;
+    border: 1px solid #65ecd4;
+    color: #042029;
+    box-shadow: none;
+    font-weight: 745;
+  }
+  .primary:hover,
+  .button.primary:hover {
+    background: #82f3db;
+    box-shadow: 0 0 20px #3cf3d11f;
+    color: #041824;
+  }
+  .secondary,
+  .toolset {
+    background: #0f2032;
+    border: 1px solid #253b50;
+    color: #d9e8f4;
+    box-shadow: none;
+  }
+  :focus-visible {
+    outline: 2px solid #77f4dd;
+  }
+  #header,
+  .rail,
+  .reportRail {
+    background: var(--nav);
+  }
+  .brand,
+  .brand:hover {
+    color: #f5fbff;
+    font-weight: 760;
+    letter-spacing: -1.1px;
+  }
+  #header nav button {
+    color: #a7bacd;
+    font-weight: 570;
+  }
+  #header nav button:hover {
+    background: none;
+    color: #ebfbff;
+  }
+  #header nav button.current::after {
+    background: var(--bright);
+    height: 2px;
+  }
+  #header .help {
+    color: #a8bed2;
+  }
+  #header .export:hover {
+    color: var(--bright);
+  }
+  .count,
+  .count.purple {
+    background: #1a3046;
+    color: #b1c7d9;
+  }
+  .find,
+  .find kbd {
+    background: #0f2032;
+    border-color: #26394f;
+    color: #98b2ca;
+  }
+  .find input::placeholder,
+  input::placeholder,
+  textarea::placeholder {
+    color: #8aa3b9;
+    opacity: 1;
+  }
+  input,
+  textarea,
+  select {
+    background: #091a2b;
+    border-color: #2e475e;
+    color: #eef8fc;
+  }
+  input:focus,
+  textarea:focus,
+  select:focus,
+  .find:focus-within {
+    background: #0a1e2f;
+    box-shadow: 0 0 0 3px #4bdacc1b;
+    border-color: #57d3ca;
+  }
+  .find input:focus {
+    box-shadow: none;
+    background: none;
+  }
+  .railHeading h3 {
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+  .caseChoice {
+    color: #bbcadc;
+    font-weight: 530;
+    gap: 12px;
+  }
+  .caseChoice:hover,
+  .railEnd button:hover {
+    background: #12283c;
+    color: #edfaff;
+  }
+  .caseChoice.chosen {
+    color: #64f0d7;
+    background: #11343e;
+    font-weight: 690;
+  }
+  .caseBadge,
+  .caseChoice.chosen .caseBadge {
+    background: color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .caseChoice .caseBadge {
+    background: transparent;
+    width: 23px;
+  }
+  .caseChoice .caseBadge svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.75;
+  }
+  .railEnd button {
+    color: #a8bed0;
+  }
+  .atlas {
+    background-color: #071523;
+    background-image: radial-gradient(#58769237 0.8px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .canvasArea {
+    background: radial-gradient(ellipse at 49% 49%, #11324555, transparent 68%);
+  }
+  .mapTitle h1 {
+    font-weight: 710;
+    letter-spacing: -0.95px;
+  }
+  .statline,
+  .mapTitle .mapInfo,
+  .measure,
+  .measure .sourceBtn,
+  .years,
+  .since,
+  .zoom .icon,
+  #scaleBtn,
+  .tools .icon,
+  .fit,
+  .fullMap {
+    color: #a0b7cc;
+  }
+  .levelSwitch button,
+  .levelSwitch span,
+  .viewOption {
+    color: #acc0d2;
+  }
+  .viewTabs {
+    gap: 2px;
+    padding: 4px;
+  }
+  .viewOption {
+    font-size: 13px;
+    padding: 0 10px;
+    height: 29px;
+    gap: 5px;
+    border-radius: 5px;
+  }
+  .viewOption .ic {
+    width: 17px;
+    height: 17px;
+  }
+  .levelSwitch button[aria-pressed='true'],
+  .viewOption[aria-pressed='true'] {
+    color: #79f3dc;
+    background: #1a424c;
+    box-shadow: none;
+    font-weight: 730;
+  }
+  .viewOption:hover,
+  .levelSwitch button:hover,
+  .zoom button:hover {
+    color: white;
+    background: #20384e;
+  }
+  .levelSwitch span {
+    font-weight: 540;
+  }
+  .hint.tourButton {
+    background: #0f2637;
+    border: 1px solid #265062;
+    border-radius: 8px;
+    color: #75ecd7;
+    box-shadow: none;
+    padding: 10px 15px;
+    font-size: 13.5px;
+  }
+  .hint.tourButton:hover {
+    background: #173d49;
+  }
+  #tip,
+  #chartTip,
+  #notice {
+    background: #1c344b;
+    color: #f5fbff;
+    border: 1px solid #476274;
+    box-shadow: 0 6px 16px #01081744;
+  }
+  #tip .tipType {
+    color: #b4cfdf;
+    font-size: 12px;
+  }
+  .inspectorCard,
+  .notes,
+  .answers,
+  .decision,
+  .mapPrompt,
+  .tableLevel {
+    background: #0f2134;
+    border: 1px solid #253b50;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+  }
+  .overview h2,
+  .details h2 {
+    font-weight: 715;
+    letter-spacing: -0.8px;
+  }
+  .overviewContent .description,
+  .details p {
+    color: #b2c5d8;
+    font-size: 14.5px;
+  }
+  .val b {
+    font-weight: 745;
+  }
+  .val b span {
+    color: #d1e4f0;
+    font-weight: 660;
+  }
+  .delta {
+    background: #3e2b37;
+    color: #ff9792;
+    font-size: 12px;
+  }
+  .delta.negative {
+    background: #153940;
+    color: #65e8c4;
+  }
+  #chartPoint {
+    background: #61efd4;
+    border-color: #d4fcf4;
+    box-shadow: 0 0 0 4px #50e8c73b;
+  }
+  .caseActions .primary {
+    flex-direction: row-reverse;
+  }
+  .caseActions .primary .ic {
+    width: 17px;
+    height: 17px;
+  }
+  .nodeBadge {
+    background: color-mix(in srgb, var(--node) 10%, transparent);
+  }
+  .chain button,
+  .factorLink,
+  .pathTier,
+  .tableRow,
+  .walkStrip button,
+  .tableRow b,
+  .levelKey p {
+    color: #bed1e2;
+  }
+  .walkStrip .walkActive,
+  .tableRow.marked {
+    background: color-mix(in srgb, var(--accent) 12%, #11253a);
+    color: #e6f4ff;
+  }
+  .listTitle {
+    background: #102336;
+  }
+  .walkDots button:after {
+    background: #416078;
+  }
+  .challenge,
+  .noWork,
+  .noteContext {
+    background: #173345;
+    color: #bbf6ef;
+  }
+  #colorKey button {
+    color: #d0dbe8;
+  }
+  .graph:not(.river) .edge.lit {
+    stroke-width: max(2.6px, var(--thickness));
+  }
+  .graph:not(.river) .edge.lit[data-key$='root'] {
+    stroke-dasharray: 0;
+  }
+  .graph.river .edge:not(.off) {
+    pointer-events: visiblePainted;
+    cursor: pointer;
+  }
+  .graph.river .edge.lit {
+    stroke-width: var(--thickness);
+    stroke-dasharray: none;
+    stroke-linecap: butt;
+    animation: none;
+  }
+  .graph.river .factorDisc {
+    transform: none;
+  }
+  .graph.river .edge.dim {
+    opacity: 0.115;
+  }
+  .graph.river .factor.dim {
+    opacity: 0.36;
+  }
+  .atlas.flowmap .canvasArea {
+    background: #071827;
+  }
+  .atlas.flowmap #mapView {
+    margin: 20px var(--gutter);
+  }
+  .flowmap .statline .link {
+    padding: 0;
+  }
+  .dialog,
+  dialog,
+  .dhead {
+    background: var(--nav);
+    border-color: #28425b;
+  }
+  dialog {
+    box-shadow: 0 20px 70px #0006;
+    border-radius: 17px;
+  }
+  dialog::backdrop {
+    background: #020a14a8;
+  }
+  .dbody .navrow,
+  .dbody p,
+  .dbody table {
+    font-size: 15px;
+  }
+  .dbody h2,
+  .dhead h2 {
+    color: #f2f8fe;
+  }
+  .tiny,
+  .bookRow small,
+  .bookRow .icon {
+    color: #a2bad1;
+  }
+  .saveState .ic {
+    color: #53e4ba;
+  }
+  .reportPage {
+    background: var(--bg);
+  }
+  .toAtlas,
+  .link {
+    font-size: 14px;
+  }
+  .workName {
+    background: #0e2235;
+    border-color: #23384d;
+  }
+  .workName:hover {
+    border-color: #2b5469;
+  }
+  .progressbar {
+    background: #20374c;
+  }
+  .progressbar span {
+    background: #47d9c0;
+  }
+  .lensItem {
+    color: #b7c8db;
+    font-size: 14px;
+  }
+  .lensItem.here,
+  .confirmCheck,
+  .number,
+  .point > span,
+  .point:nth-child(2) > span,
+  .verifyNote {
+    color: #62ead3;
+    background: #123840;
+  }
+  .lensItem .ic[data-ok='true'] {
+    color: #50baa9;
+  }
+  .lensItem.here .ic:last-child {
+    color: #70edda;
+  }
+  .crumb,
+  .caseBar .link,
+  .reportHero .verdict,
+  .answerRow p,
+  .point p,
+  .verifyNote,
+  .confirmCheck,
+  .personal p,
+  .flow span {
+    color: #b5c8dc;
+  }
+  .reportHero.endHero,
+  .answerRow + .answerRow,
+  .point + .point,
+  .verifyNote {
+    border-color: #233c50;
+  }
+  .hypothesis {
+    background: #1d364c;
+    color: #b7d3ec;
+  }
+  .verifyNote .ic,
+  .verifyNote b {
+    color: #66e8d1;
+  }
+  .point:nth-child(3) > span {
+    color: #ffc792;
+    background: #392e2a;
+  }
+  .flow span,
+  .pairs > div {
+    background: #122b40;
+    border-color: #244457;
+  }
+  .flow .ic,
+  .notes summary svg:first-child {
+    color: var(--bright);
+  }
+  .noteSignal {
+    background: #302c29;
+    border-color: #6a4e34;
+    color: #ffd595;
+  }
+  .observation .rating {
+    background: #332f29;
+    color: #ffcc7c;
+  }
+  .observation .rating.supported {
+    background: #163b39;
+    color: #61dfbe;
+  }
+  .observation .rating.disputed,
+  .remove,
+  #pathError {
+    background: #452a33;
+    color: #ffa6a1;
+  }
+  .userViz {
+    background: #eff6fc;
+    border: 1px solid #395c70;
+  }
+  .myPathInfo button,
+  .personalPathList button {
+    color: #c4d8eb;
+  }
+  .personalPathList button.picked {
+    background: #133840;
+    color: #73f4d9;
+    border-color: #245658;
+  }
+  #dialog .reportProgress {
+    margin-top: 10px;
+  }
+  @media (min-width: 1091px) {
+    :root {
+      --rail: clamp(222px, 17.4vw, 276px);
+      --inspector: clamp(296px, 24.2vw, 390px);
+    }
+  }
+  @media (min-width: 761px) and (max-width: 1450px) {
+    .viewOption span {
+      display: none;
+    }
+    .viewOption {
+      width: 33px;
+      padding: 0;
+    }
+  }
+  @media (min-width: 1451px) and (max-width: 1550px) {
+    .viewOption {
+      padding: 0 7px;
+    }
+  }
+  @media (min-width: 761px) and (max-width: 1240px) {
+    .mapTitle h1 {
+      font-size: 22px;
+    }
+    .tools {
+      gap: 6px;
+    }
+    .levelSwitch span {
+      display: none;
+    }
+    .mapTop {
+      gap: 3px;
+    }
+    .viewOption {
+      width: 30px;
+    }
+  }
+  @media (min-width: 761px) and (max-width: 940px) {
+    .mapTop .switcher {
+      font-size: 12px;
+    }
+    .mapTop {
+      gap: 9px 3px;
+    }
+    .viewOption {
+      width: 27px;
+    }
+    .mapTop .switcher .caseBadge {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .viewOption span,
+    .levelSwitch span {
+      display: none;
+    }
+    .viewOption,
+    .levelSwitch button {
+      width: 27px;
+      padding: 0;
+    }
+    .mapTop .tools {
+      gap: 5px;
+    }
+    .viewTabs,
+    .levelSwitch {
+      padding: 3px;
+      gap: 0;
+    }
+    .atlas.flowmap #mapView {
+      margin: 8px var(--gutter);
+      height: clamp(440px, 109vw, 590px);
+    }
+    .atlas.flowmap.expanded #mapView {
+      height: auto;
+    }
+    .hint.tourButton {
+      font-size: 12px;
+      padding: 7px 10px;
+    }
+    .mapTop .switcher {
+      white-space: nowrap;
+      overflow: hidden;
+      font-size: 12.5px;
+    }
+    .overview .description {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 403px) {
+    .mapTop .switcher .caseBadge {
+      display: none;
+    }
+    .viewOption,
+    .levelSwitch button {
+      width: 25px;
+    }
+  }
+  @media (max-width: 365px) {
+    .viewOption,
+    .levelSwitch button {
+      width: 23px;
+    }
+    .mapTop .switcher {
+      font-size: 11.5px;
+      gap: 2px;
+      padding: 4px;
+    }
+    .tools .ic {
+      width: 15px;
+    }
+  }
+}
+
+@media screen {
+  .details .back {
+    color: #bdcada;
+  }
+  .lensPlot .plotMark .rim {
+    paint-order: stroke;
+  }
+  .plotMark:hover text {
+    font-weight: 770;
+  }
+  .visualTitle,
+  .plotReading p,
+  .lensFigure h2 {
+    overflow-wrap: anywhere;
+  }
+}
+@media screen and (min-width: 1270px) and (max-width: 1450px) {
+  .viewOption:nth-child(2) {
+    width: auto;
+    padding: 0 10px;
+  }
+  .viewOption:nth-child(2) span {
+    display: inline;
+  }
+}

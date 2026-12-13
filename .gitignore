@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.cache/
+shared/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+*.log

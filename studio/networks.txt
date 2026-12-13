@@ -1,0 +1,354 @@
+# Climate change
+@Energy|zap|Power generation releases CO₂ when grids rely on coal and gas. The challenge is replacing those fuels while keeping the lights on.
+Coal power|Coal contracts|Fuel subsidies|Long purchase agreements and public support can keep coal plants running past their expected retirement.
+Gas backup|Peak demand|Grid delays|Sharp peaks and slow grid connections can leave gas plants as the only short-notice option.
+Energy demand|Poor insulation|Cooling needs|Leaky buildings and hotter summers increase demand for electricity when the grid is already strained.
+@Industry|factory|Steel, cement and other materials release carbon through both high-temperature heat and chemical reactions.
+Industrial heat|Old furnaces|Gas prices|Long-lived furnaces and low gas prices can delay a switch to electric heating.
+Cement use|Urban growth|Building codes|Fast construction and rules that prescribe material mixes can favor carbon-intensive cement.
+Steel output|Scrap supply|Plant lifetimes|Limited scrap and long investment cycles slow the move away from new coal-based steel.
+@Transport|truck|Where trips are long and cleaner options scarce, fuel use can rise even as engines improve.
+Car travel|Urban sprawl|Transit gaps|Distant homes and limited transit can make driving a necessity.
+Freight traffic|Fast delivery|Rail coverage|Tight schedules and gaps in rail networks shift goods toward trucks and aircraft.
+Fleet turnover|Vehicle costs|Charger access|High initial costs and poor access to charging keep older combustion vehicles in service.
+@Land use|trees|Clearing forests releases carbon stored in trees and soils and can reduce future absorption.
+Forest loss|Road building|Land rights|New roads open frontiers to clearing, particularly where local tenure is insecure.
+Peat drainage|Crop prices|Drainage canals|High crop returns encourage drainage. Exposed peat decomposes and emits CO₂ for years.
+Wildfires|Drier seasons|Ignition risk|Dry vegetation and more ignition sources increase the risk of large carbon releases.
+@Agriculture|wheat|Livestock, rice cultivation and fertilizer use release methane and nitrous oxide as well as carbon dioxide.
+Livestock|Meat demand|Herd size|Greater demand can support larger herds, increasing methane from digestion and manure.
+Fertilizer use|Yield targets|Input subsidies|Yield incentives and subsidized inputs can lead to excess nitrogen use and nitrous oxide emissions.
+Rice methane|Water pricing|Flood irrigation|Cheap water can favor continuous flooding, which creates conditions for methane production.
++A2a B1|Evening peaks can make electric alternatives to industrial gas less dependable.
++A2b C3|A delayed distribution upgrade can also delay public charging.
++A3b B2|Growing demand for cooling can increase construction of equipment pads and chilled storage.
++B2a C1|Low-density growth can make driving the easiest option.
++B2a A3|More buildings increase heating and cooling loads, especially with inefficient designs.
++B3b A1|Long-lived steel plants can sustain demand for power from captive coal stations.
++C1a D1|Extending settlement boundaries can replace nearby forest.
++C2a A3|Fast fulfillment can increase round-the-clock warehouse energy use.
++C3a C1|High electric vehicle costs can prolong petrol car use even where total travel stays flat.
++D1a C2|Road access can shift regional freight from waterways to trucks.
++D2a E2|Higher output prices can justify more fertilizer spending.
++D2b D3|Dry peat is more prone to persistent fires.
++D3a A3|A hot dry season can raise demand for cooling and pumping.
++E1a D1|In some regions, demand for cattle and feed can make clearing forest profitable.
++E2b D2|A subsidy tied to cultivated acreage can raise returns to draining additional land.
++E3a A3|Underpriced irrigation water may encourage electricity-intensive pumping.
+# Extreme poverty
+@Low earnings|coins|Income below the cost of essentials leaves little room for savings or recovery.
+Insecure work|Day contracts|Off seasons|Short contracts and seasonal slowdowns leave gaps in household earnings.
+Low pay|Weak bargaining|Job scarcity|Few employers and little negotiating power can hold pay below basic living costs.
+Lost work time|Long journeys|Care duties|Travel and unpaid care remove hours available for paid work.
+@High costs|receipt|A household can face a severe local shortfall even if its income exceeds a global poverty threshold.
+Housing costs|Rent increases|Deposit rules|High rents and deposits absorb cash that could cover other needs.
+Food costs|Price spikes|Market distance|Sudden staple price increases and costly travel reduce what a household can buy.
+Debt payments|High interest|Late fees|Expensive debt consumes future income and makes the next emergency harder to absorb.
+@Shocks|cloud-rain|When income stops unexpectedly, households may sell productive assets to meet immediate needs.
+Illness|Health fees|No sick pay|Treatment bills and missed pay can arrive in the same week.
+Crop failure|Dry spells|Flood damage|Droughts and floods can erase an entire season of earnings.
+Job loss|Plant closures|Local recession|A local downturn may eliminate a job and nearby alternatives at once.
+@Exclusion|landmark|Barriers to public support and finance can turn a temporary loss into prolonged hardship.
+Benefit gaps|ID barriers|Office hours|Missing documents and limited opening hours can prevent eligible families from applying.
+Credit gaps|No collateral|Thin records|Households without assets or bank histories may be pushed toward costly lenders.
+Service gaps|Remote homes|Language gaps|Distance and language barriers can prevent access to basic public services.
+@Asset loss|wallet|Selling tools, losing secure tenure or withdrawing savings limits future earning power.
+Lost equipment|Distress sales|Repair bills|Urgent expenses can force a sale or leave essential equipment broken.
+Low savings|Income swings|Cash theft|Irregular pay and unsafe cash storage make reserves difficult to maintain.
+Land insecurity|Title disputes|Eviction risk|An uncertain right to remain can discourage investment in a home or farm.
++A1a D2|A lender may struggle to verify income earned through day work.
++A1b E2|A long stretch without earnings can exhaust a reserve.
++A2b B3|Limited employment alternatives can force a household to borrow for essentials.
++A3b D1|Caring responsibilities can prevent travel to a benefits office.
++B1a E2|Rent rises can absorb the surplus previously saved.
++B2a E1|Food price increases can force the sale of productive tools.
++B3a E2|High interest payments take priority over new deposits.
++C1a B3|An immediate bill may require an expensive emergency loan.
++C2a E1|A failed harvest can lead to the sale of farm machinery.
++C3b A2|Less competition for labor can reduce wage offers.
++D1a D2|Missing identification can also block a bank application.
++D3a A3|Remote households can spend longer reaching work.
++E2a B3|An income gap can trigger arrears and late fees.
++E3a D2|Disputed land may not be accepted as collateral.
+# Food insecurity
+@Low supply|sprout|When production falls, limited reserves or imports can turn a bad harvest into a local shortage.
+Crop losses|Heat waves|Rainfall gaps|Heat and poorly timed rain can reduce yields even if annual rainfall appears normal.
+Low inputs|Seed costs|Credit limits|Expensive seed and scarce credit can delay planting or reduce the area cultivated.
+Soil decline|Erosion|Nutrient loss|Erosion and repeated removal of nutrients reduce productive capacity over time.
+@High prices|coins|Prices may rise faster than wages, pricing families out of otherwise well-stocked markets.
+Import costs|Currency falls|Fuel prices|Currency depreciation and fuel prices can raise the local cost of imported food.
+Retail margins|Few traders|Stall fees|Limited competition or high operating fees can widen the farm-to-retail price gap.
+Market swings|Low reserves|Export limits|Thin reserves and unexpected restrictions on exports can amplify price spikes.
+@Income gaps|wallet|Families may skip meals when employment, transfers or farm earnings fall short.
+Variable pay|Seasonal work|Missed shifts|Irregular work can leave households short of money between paydays.
+Competing bills|Rent burden|Medical debt|Fixed obligations can squeeze the share of income available for food.
+Support gaps|Delayed aid|Benefit rules|Delayed or restricted support may miss the period of greatest need.
+@Distribution|truck|Food can be lost or delayed between harvest and purchase even when enough is grown.
+Spoilage|Cold storage|Power cuts|Limited refrigeration and outages shorten the time fresh produce can reach buyers.
+Transport delays|Bad roads|Flooded routes|Damaged and flooded roads can isolate otherwise productive areas.
+Storage loss|Leaky roofs|Pests|Poor grain storage reduces the supply that survives to the lean season.
+@Diet quality|utensils|Affordable calories can still leave people without the variety and nutrients they need.
+Low diversity|Few suppliers|Crop incentives|Limited product choice and staple-focused incentives can narrow diets.
+Cooking barriers|Fuel access|Water quality|Unsafe water and expensive fuel can make nutritious ingredients unusable.
+Unequal intake|Care workload|Meal sharing|Time pressures and unequal distribution within households can leave some members underfed.
++A1a D1|Higher temperatures accelerate spoilage in transit.
++A1b B3|When several harvests fail together, reserves can be depleted quickly.
++A2b C1|Farmers unable to finance planting may hire less seasonal labor.
++B1b D2|Expensive fuel can reduce the frequency of deliveries.
++B2a E1|A small number of traders may stock only the fastest-selling staples.
++B3b B1|Export limits can raise the price of imports from remaining suppliers.
++C1a A2|Low off-season cash can restrict investment before planting.
++C2a E1|A strained food budget can push households toward low-cost staples.
++C3a E3|A late transfer can cause adults to skip meals to feed children.
++D1b E2|Power outages also disrupt electric cooking.
++D2a B2|Poor roads raise traders’ costs and reduce competition.
++D3b B3|Damaged stocks leave fewer reserves to absorb shocks.
++E1b A3|Repeated planting of a single subsidized crop can deplete soil nutrients.
++E2a C2|Unexpected fuel purchases can crowd out food spending.
+# Water insecurity
+@Availability|droplets|Even intact distribution networks fail when source water runs low or withdrawals exceed replenishment.
+Low recharge|Paved land|Dry seasons|Pavement reduces infiltration and prolonged dry weather limits recharge.
+Overuse|Cheap pumping|Heavy irrigation|Low pumping costs and irrigation demand can accelerate groundwater depletion.
+Storage gaps|Silt buildup|Seasonal peaks|Silt reduces reservoir capacity just when seasonal needs increase.
+@Water quality|flask-conical|A source may be physically accessible and still be unsafe to drink.
+Waste leakage|Sewer leaks|Unsafe pits|Leaking sewers and poorly placed pits can contaminate nearby water sources.
+Runoff|Farm chemicals|Storm flows|Heavy runoff can carry pollutants into rivers and reservoirs.
+Treatment gaps|Filter costs|Power cuts|Deferred filter replacement and outages can interrupt treatment.
+@Delivery|network|Pressure, leaks and intermittent schedules determine whether usable water reaches the tap.
+Pipe failures|Old mains|Ground shifts|Aging mains and unstable ground make breaks more likely.
+Low pressure|Peak use|Pump failures|Demand peaks and pump breakdowns reduce service at the far end of a network.
+Slow repairs|Missing parts|Crew shortages|A lack of components or trained workers lengthens outages.
+@Affordability|coins|Fees, tanker prices and collection time can place safe water beyond household budgets.
+Entry fees|Deposit rules|Permit costs|Upfront payments can exclude families even where pipes pass their homes.
+Tanker prices|Long routes|Few vendors|Long trips and limited competition can drive up the cost of backup supplies.
+Time costs|Long queues|Distant taps|Time spent collecting water reduces time for work, school and care.
+@Governance|landmark|Funding rules, reporting systems and unclear responsibility can leave unreliable service uncorrected.
+Budget gaps|Capital bias|Unpaid bills|Construction grants and low collections can leave little for routine upkeep.
+Weak reporting|Sparse meters|Testing gaps|Incomplete monitoring can hide unreliable or unsafe service.
+Unclear roles|Agency overlap|Tenure disputes|Overlapping responsibilities and disputed tenure can leave repairs without an owner.
++A1b D2|Low source levels can force tankers to travel farther.
++A2a C2|Cheap power for private pumps can reduce pressure for nearby users.
++A3b C2|Peak withdrawals strain pumps and mains.
++B1a C1|Sewage near broken mains can make repairing water pipes more urgent and complex.
++B2b A3|Stormwater carries sediment into reservoirs.
++B3b C2|The same outages can stop distribution pumps.
++C1a E1|Repeated breaks on aging mains can consume repair budgets.
++C2b D3|A failed pump can move users to a distant public tap.
++C3a D2|A longer interruption raises demand for trucked water.
++D1a E1|Large deposits may keep potential paying users off the network.
++D3b C2|Many households at a few shared taps can create localized pressure drops.
++E1a C3|Funds restricted to construction may leave no route for buying spare parts.
++E2a A2|Absent metering makes excessive withdrawals harder to identify.
++E3b D1|Uncertain tenure may require additional documentation for a connection.
+# Deforestation
+@Agriculture|wheat|The near-term returns from pasture and crops can outweigh private returns from standing forest.
+Pasture growth|Beef demand|Grazing leases|Beef markets and low-cost grazing rights can increase returns to pasture conversion.
+Cash crops|Export prices|Mill access|Strong export prices and nearby mills can make new plantations profitable.
+Farm expansion|Low yields|Credit terms|Low yields and short loan horizons can encourage expansion instead of soil improvement.
+@Extraction|axe|Timber, fuel and mineral demand can create new openings and routes into forest areas.
+Timber demand|Building boom|Wood prices|Construction and rising prices can increase pressure to harvest beyond regrowth.
+Fuelwood use|Energy poverty|Stove costs|Limited access to alternative energy can increase reliance on wood.
+Mining|Mineral prices|Concessions|Higher prices and new leases can make forest conversion for mining profitable.
+@Access|route|New routes reduce the cost of moving people and goods into previously isolated forest.
+Road expansion|Route planning|Public finance|Infrastructure decisions can open new frontiers even when forest loss is not their intended outcome.
+Settlement|Land claims|Housing costs|Land policies and expensive urban housing can encourage settlement at the forest edge.
+Market links|Port capacity|Freight costs|Increased port capacity and cheaper freight can raise the return on exporting commodities.
+@Fire risk|flame|Repeated burns can prevent regrowth and turn a temporary opening into lasting loss.
+Dry conditions|Drought|Hotter seasons|Drier and hotter seasons can turn a small ignition into widespread damage.
+Land burning|Labor costs|Clearing rules|Cheap burning may replace slower clearing practices where rules and support are weak.
+Slow regrowth|Repeat burns|Soil damage|Repeated damage to seedlings and soils limits forest recovery.
+@Land rights|landmark|Unclear rights and poorly aligned incentives weaken the case for long-term stewardship.
+Tenure gaps|Missing titles|Boundary gaps|Customary rights can be overlooked when official maps and registries are incomplete.
+Weak oversight|Limited staff|Remote sites|Sparse field capacity makes it difficult to confirm land-use change or respond to local reports.
+Payment gaps|Short grants|High fees|Short funding periods and high administrative fees reduce returns to stewardship.
++A1a C1|Growing demand for cattle transport can increase pressure for roads.
++A2a B1|Clearing plantation land can bring commercial timber to market.
++A3b E3|Short loan schedules make delayed conservation payments less attractive.
++B1a C2|Construction demand and new settlements can grow together.
++B2a A3|Energy scarcity can limit processing that would raise returns from existing farms.
++B3b C1|New concessions can require access roads.
++C1a A2|Route location changes the economics of shipping crops to mills.
++C2a E1|Overlapping claims can make tenure less secure.
++C3b B1|Cheaper freight can broaden the timber market.
++D1a A3|Heat and drought can motivate expansion when yields fall.
++D2b E2|Complex clearing rules can stretch limited monitoring capacity.
++D3a E3|Repeat fires can jeopardize payments tied to tree survival.
++E1a C2|Where occupation establishes title, missing records can encourage new settlement.
++E3a A1|A long grazing lease may appear more secure than a brief conservation grant.
+# Energy poverty
+@Connection|plug-zap|A service area may be officially electrified while many households still lack a usable connection.
+Remote homes|Low density|Rough terrain|Sparse settlement and difficult terrain raise the upfront cost of reaching a household.
+Upfront fees|Deposit rules|Wiring costs|Deposits and internal wiring can exceed a family’s savings.
+Land access|Permit delays|Tenure gaps|Rights of way and uncertain tenure can hold up the last stretch of a line.
+@Reliability|activity|Frequent interruptions undermine the value of a connection for families and businesses.
+Weak networks|Old equipment|Peak loads|Old transformers and simultaneous peak demand can lead to frequent outages.
+Supply gaps|Dry reservoirs|Fuel shortages|A lack of water for hydropower or fuel for generators can reduce available capacity.
+Slow recovery|Repair crews|Spare parts|Long journeys by repair teams and unavailable parts extend interruptions.
+@Affordability|coins|A connection helps little if using it requires sacrificing another basic need.
+Billing stress|Irregular pay|Fixed charges|Monthly minimums can be hard to meet when income arrives seasonally.
+High tariffs|Import costs|Network losses|Fuel import bills and power lost in distribution can raise costs per unit delivered.
+Device costs|Loan terms|Appliance tax|Financing and import duties can make useful equipment unaffordable.
+@Service fit|lightbulb|Supply must match the timing, power and equipment needed for daily work.
+Low capacity|Small systems|Load limits|A basic lighting system may be unable to run tools or refrigeration.
+Timing gaps|Evening peaks|Daylight hours|Unmatched generation and demand can leave homes without power after dark.
+Cooking gaps|Cookware cost|Kitchen space|A household may lack suitable appliances or a safe place to use them.
+@Upkeep|wrench|Without long-term funding and repair capacity, new connections can fail after installation.
+Funding gaps|Short grants|Unpaid bills|Installations may outlast grants while payment arrears erode maintenance income.
+Skill gaps|Training cost|Staff turnover|The expense of training and loss of experienced staff constrain repair capacity.
+Vendor lock-in|Closed parts|Warranty rules|Proprietary components or restrictive repair terms can limit local maintenance.
++A1a B3|Long distances between customers increase travel time for service crews.
++A2b C3|Upfront wiring expenditure reduces the cash available for appliances.
++A3b E1|Informal areas may be omitted from long-term maintenance budgets.
++B1a C2|Aging distribution equipment can increase technical losses.
++B2b D2|A limited fuel supply can shorten daily operating hours.
++B3b E3|Scarcity is more costly when only one supplier makes the part.
++C1a E1|Irregular income can disrupt fee collection.
++C2a B2|Currency pressures can limit the volume of fuel a utility can import.
++C3a D3|Poor credit terms can keep electric cooking equipment out of reach.
++D1a B1|Small systems may be overloaded as demand grows.
++D2a B1|Simultaneous evening use strains local transformers.
++E1a A1|Short funding cycles can make long rural extensions impractical.
++E2b B3|Frequent staff turnover slows repairs.
++E3a C2|Proprietary parts may raise service costs that are recovered in tariffs.
+# Air pollution
+@Transport|car|Road transport contributes exhaust particles, road dust and gases that form particles in the atmosphere.
+Vehicle exhaust|Old engines|Diesel fleets|Older engines and heavy diesel use can increase emissions along busy corridors.
+Road dust|Unpaved roads|Heavy trucks|Large vehicles passing over loose surfaces lift dust into the air.
+Congestion|Long commutes|Idling time|Long journeys and stationary engines extend local exposure near roads.
+@Industry|factory|Industrial heat, material processing and power plants can affect communities far beyond a site boundary.
+Stack emissions|Old boilers|Fuel quality|Older combustion equipment and dirty fuel increase particle emissions.
+Process dust|Open storage|Dry handling|Exposed piles and dry processing release material into surrounding air.
+Power plants|Coal supply|Peak demand|Where coal supplies extra power, demand peaks can raise emissions.
+@Households|house|Fuels used for cooking and warmth can contribute to neighborhood outdoor exposure as well as indoor smoke.
+Cooking smoke|Wood reliance|Stove prices|Cheap wood and expensive alternatives sustain smoky cooking practices.
+Winter heating|Cold spells|Drafty homes|Cold days and heat loss increase the amount burned for warmth.
+Backup power|Grid outages|Generator age|Unreliable power can prompt prolonged operation of older portable generators.
+@Land & waste|flame|Open burning and soil disturbance can create severe but seasonal peaks in exposure.
+Crop burning|Short seasons|Labor costs|A short interval between crops and expensive alternatives can encourage residue burning.
+Waste fires|Missed pickups|Disposal fees|Where collection is unreliable or costly, households may resort to burning waste.
+Wildfire smoke|Drought|Extreme heat|Long, dry periods increase the risk of smoke exposure downwind.
+@Exposure|wind|Weather and where people spend time determine the concentration that reaches them.
+Stagnant air|Low wind|Inversions|Still conditions and inversions can trap pollution close to people.
+Nearby sources|Land prices|Zoning rules|Cheaper homes near industrial corridors can place more people close to sources.
+Street trapping|Narrow roads|Tall buildings|Poor ventilation between tall buildings can concentrate pollution at street level.
++A1b B2|Freight traffic at industrial sites can disturb stored material.
++A2b A1|Heavy vehicles can add exhaust as well as road dust.
++A3a E2|Longer journeys can mean more time alongside busy roads.
++B1b C2|Low-quality fuel may also be widely used in local heating.
++B2a A2|Loose material from storage yards can spill onto roads.
++B3b C3|Power demand beyond available capacity can trigger generator use.
++C1a D3|In dry regions, loss of woodland can change fire behavior near settlements.
++C2a E1|Some cold, clear nights create inversions that trap emissions.
++C3a B3|Utilities may restore service by calling on older backup plants.
++D1b D2|Expensive collection labor can reduce the frequency of waste pickup.
++D3a A2|Dry road surfaces can release more loose dust.
++E1a D3|Low wind can allow nearby smoke to linger.
++E2b A3|Separating housing from jobs can lengthen commutes.
++E3a A3|Narrow routes without alternatives can concentrate traffic queues.
+# Housing insecurity
+@Supply|building-2|The stock of safe housing near work and services may grow more slowly than the number of people needing it.
+Land constraints|Zoning limits|Utility gaps|Land without permission or service connections is difficult to build on.
+Slow building|Permit queues|Labor scarcity|Long reviews and limited crews delay the arrival of suitable homes.
+Lost homes|Demolition|Flood damage|Housing can disappear faster than replacement units are delivered.
+@Living costs|coins|Rent, deposits, commuting and utilities compete for a limited household budget.
+Rent burden|Rent growth|Low wages|When rents rise faster than earnings, even a small shock can lead to arrears.
+Move-in costs|Deposit rules|Broker fees|Large upfront payments can lock families out of otherwise affordable homes.
+Utility bills|Poor insulation|Price spikes|Heat loss and high tariffs can make a cheap unit expensive to occupy.
+@Tenure|landmark|Families without predictable rights to stay have less protection against displacement.
+Eviction risk|Short leases|Rent arrears|Short rental terms and missed payments can make tenure fragile.
+Unclear title|Missing records|Boundary claims|Disputed or absent records can prevent residents from proving their rights.
+Legal gaps|Hearing costs|No advice|Fees and lack of advice can put dispute resolution beyond reach.
+@Location|map-pin|A home far from work and support networks can force a household into unsustainable trade-offs.
+Travel burden|Transit cuts|Distant jobs|Fewer routes and remote work sites increase the cost of commuting.
+Service gaps|School access|Childcare cost|Expensive care and long school journeys can make a move impossible.
+Unsafe sites|Flood exposure|Slope risk|Land with greater environmental risk may be the only affordable option available.
+@Investment|chart-no-axes-combined|The rules for financing and rewarding construction shape which kinds of homes get built.
+Credit limits|Interest rates|Income checks|High borrowing costs and strict documentation restrict access to credit.
+Speculation|Vacant lots|Holding costs|When carrying costs are low, waiting for land prices to rise may pay more than building.
+Upkeep gaps|Repair debt|Weak oversight|Long repair backlogs can remove units from the usable housing stock.
++A1a D1|A shortage of sites near jobs can push housing farther away.
++A2a E1|Long approval times increase the cost of financing construction.
++A3b D3|Recent flood losses can further reduce the number of safe sites available.
++B1b C1|Low earnings leave little protection against missed payments.
++B2a D1|A high deposit near work can force a more distant move.
++B3b C1|A sudden utility bill can force households to delay rent.
++C1a E3|Short tenures can discourage landlords and tenants from investing in upkeep.
++C2a E1|Uncertain title can block a secured loan.
++C3b C2|A lack of legal support makes title disputes harder to settle.
++D1a B1|Higher transport costs leave less money for rent.
++D2b B1|More spending on care reduces the budget available for shelter.
++D3a A3|Flood-prone sites face repeated losses.
++E1a A2|Higher rates can delay construction projects.
++E2a A1|Withheld sites reduce the land available for current use.
++E3a B3|Delayed repairs can leave roofs and windows inefficient.
+# Child mortality
+@Early care|baby|Risks around birth and the first weeks of life depend on timely, appropriate professional care.
+Birth care|Travel time|Staff gaps|Long trips and shortages of skilled personnel can delay care at birth.
+Newborn care|Equipment gaps|Power outages|Missing equipment and power interruptions can limit care for vulnerable newborns.
+Follow-up|Short stays|Distance|Early discharge without accessible follow-up can leave a gap in support.
+@Nutrition|wheat|Insufficient nutrition can make children more vulnerable to illness and slow recovery.
+Food shortages|Crop losses|Food prices|Loss of a harvest or a price spike can reduce the quantity of food available.
+Diet quality|Market access|Income gaps|Limited income and access to diverse foods restrict nutritional variety.
+Care support|Work schedules|Leave policies|Rigid work and limited leave can restrict caregivers’ time and access to support.
+@Environment|droplets|Unsafe water, sanitation and polluted air increase exposure to preventable health risks.
+Water safety|Broken pipes|Unsafe storage|Disrupted supplies and unsafe storage can increase the risk of waterborne illness.
+Sanitation|Shared access|Waste leakage|Poorly maintained facilities and leaks can expose children to waste.
+Air quality|Cooking smoke|Traffic fumes|Fine particles from homes and traffic can increase respiratory risks.
+@Access|ambulance|Families may recognize illness promptly yet still be unable to reach appropriate care.
+Travel delays|Road quality|Night transport|Poor roads and limited overnight transport can prolong the journey to care.
+Cost barriers|Upfront fees|Lost wages|An unaffordable fee or missed income can delay a visit.
+Referral gaps|Phone coverage|Shift changes|Poor communications or incomplete handovers can disrupt referrals.
+@Care capacity|hospital|Staffing, essential supplies and continuity affect what happens after a family reaches a facility.
+Staff shortages|Training gaps|Turnover|Training shortages and high turnover can leave shifts without adequate coverage.
+Supply gaps|Late deliveries|Budget delays|Unreliable deliveries and funding gaps can interrupt essential services.
+Continuity|Missing records|Clinic hours|Fragmented records and limited hours can prevent timely follow-up.
++A1a D2|Long journeys can increase both fares and time away from paid work.
++A2b D3|An outage can disrupt communications needed for referral.
++A3b B3|Distance can limit access to caregiver support.
++B1b D2|Higher food bills may leave cash short for transport.
++B2b C1|Income gaps can prevent families from buying safe backup water.
++B3a A3|Rigid shifts can make a follow-up visit hard to attend.
++C1a C2|A water interruption can also make sanitation facilities unusable.
++C3a B3|Collecting fuel and cooking can place extra demands on caregivers.
++D1a E2|Road closures can delay scheduled supply runs.
++D2a A1|Unexpected payment requirements can delay access to birth care.
++D3a A3|Poor coverage can block follow-up calls.
++E1b D3|Rapid staff changes can interrupt established referral relationships.
++E2b A2|Delayed funding can postpone equipment repairs.
++E3b D1|A closed local clinic can mean a longer trip to another facility.
+# Sanitation gaps
+@Facilities|house|Households need usable, private and safe facilities that can be maintained throughout the year.
+Space limits|Crowded lots|Shared yards|Dense housing can leave too little room for a household facility.
+Unsafe design|Flood risk|Poor access|Flood-prone or inaccessible facilities can become unusable for vulnerable residents.
+Disrepair|Broken fittings|Missing water|A broken lock or missing water can make a nominal facility unusable.
+@Affordability|coins|Upfront and recurring costs may prevent households from obtaining or maintaining basic service.
+Build costs|Material prices|Labor rates|High input costs can put installation beyond household savings.
+Service fees|Travel charges|Irregular pay|Collection charges can be difficult to meet during low-income periods.
+Credit gaps|No collateral|High interest|Households without affordable credit may postpone essential improvements.
+@Collection|truck|Facilities become unusable when waste cannot be removed safely and on time.
+Access routes|Narrow lanes|Weak bridges|Street geometry and unsafe bridges can prevent service vehicles from reaching homes.
+Fleet gaps|Vehicle age|Repair delays|Frequent breakdowns and long repairs delay pickups.
+Low coverage|Remote homes|Missed rounds|Long routes and missed visits leave gaps in household service.
+@Treatment|waves|Safe containment and treatment are essential beyond the household boundary, even when basic access is counted.
+Capacity limits|Urban growth|Peak flows|Rapid growth and seasonal surges can exceed design capacity.
+Operating gaps|Power supply|Staff shortages|Unstable electricity and limited staffing threaten continuous operation.
+Disposal gaps|Long distances|Site fees|Long travel and high site charges weaken incentives for safe disposal.
+@Governance|landmark|Fragmented budgets and unclear responsibilities can leave entire settlements unserved.
+Funding gaps|Short grants|Low revenue|Funding construction without ongoing maintenance creates a long-term gap.
+Tenure gaps|Informal leases|No records|People without formal documents can be left off service registers.
+Oversight gaps|Weak reporting|Agency overlap|Poor reporting and divided roles make failures hard to detect or resolve.
++A1a C1|High-density plots may leave little room for vehicle access.
++A2a D1|Floodwater can also overwhelm treatment capacity.
++A3b D2|Water shortages can disrupt treatment processes.
++B1a A3|Expensive replacement materials can prolong disrepair.
++B2a C3|Travel surcharges may cause remote households to postpone service.
++B3b A2|The cost of credit can lead families to defer safety improvements.
++C1a B2|Narrow routes can require additional trips in smaller vehicles.
++C2b D3|A shortage of working vehicles can interrupt delivery to treatment sites.
++C3a D3|Remote households may be far from approved facilities.
++D1a A1|Rapid urban growth can also reduce space for household toilets.
++D2b E3|Limited staffing may leave service reports incomplete.
++D3b B2|Disposal fees may be passed through to households.
++E1a C2|Funding cycles may end before major vehicle repairs come due.
++E2a B3|A missing formal lease can prevent a household from borrowing for improvements.
++E3b D2|Overlapping responsibilities can delay essential operating decisions.
