@@ -11,12 +11,21 @@ function rememberRoute() {
     if (listMode) params.set('list', '1')
     hash = '#atlas/' + active + (params.size ? '?' + params : '')
   } else if (current.caseId != null) {
-    hash = '#case/' + current.caseId + '/' + (current.step === 8 ? 'conclusion' : current.step + 1)
-    if (current.step >= 6 && selectedNumber(current)) hash += '?if=' + selectedNumber(current)
+    hash = '#case/' + current.caseId + '/' + (lensKeys[current.step] || 'conclusion')
+    if (current.step >= lensAt.bottlenecks && selectedNumber(current)) hash += '?if=' + selectedNumber(current)
   } else hash = '#analysis'
   try {
     history.replaceState(null, '', hash)
   } catch {}
+}
+// Links name a lens. Older links numbered the eight that came before the
+// minority rule, and each of those still opens the lens it was made for.
+function stepFrom(name) {
+  if (name === 'conclusion') return lensAt.end
+  if (lensKeys.includes(name)) return lensAt[name]
+  const numbered = lensKeys.filter((key) => key !== 'minority'),
+    n = Math.max(0, Math.trunc(Number(name) || 0) - 1)
+  return n < numbered.length ? lensAt[numbered[n]] : lensAt.end
 }
 function loadRoute() {
   const [key, search] = location.hash.slice(1).split('?')
@@ -26,11 +35,7 @@ function loadRoute() {
     resume(store.index)
   } else if (section === 'case') {
     const params = new URLSearchParams(search)
-    openCase(
-      n,
-      step === 'conclusion' ? 8 : Math.min(8, Math.max(0, Number(step) - 1 || 0)),
-      params.has('if') ? Number(params.get('if')) : undefined,
-    )
+    openCase(n, stepFrom(step), params.has('if') ? Number(params.get('if')) : undefined)
     if (step === 'evidence') studyNotes(n, Number(params.get('study')) || 0)
   } else {
     const options = new URLSearchParams(search)
@@ -102,6 +107,6 @@ window.addEventListener('keydown', (e) => {
     selectMark(-1)
     return
   }
-  if (e.key === 'ArrowRight' && current.step < 8) goStep(current.step + 1)
+  if (e.key === 'ArrowRight' && current.step < lensAt.end) goStep(current.step + 1)
   if (e.key === 'ArrowLeft' && current.step > 0) goStep(current.step - 1)
 })

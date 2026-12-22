@@ -2,6 +2,7 @@
 What outlasts a power plant?|Why has dispatchable power kept its role?|What would a fair renewal tell us?
 Why keep a plant that rarely runs?|Who bears the risk of a wrong call?|What insurance does the plant buy?
 What does a cheap kilowatt-hour leave out?|When are three forecasts really one?|Which prediction should earn our trust?
+Who can hold up the replacement?|Why do the others stay home?|How could a hearing reflect the whole town?
 Who can move demand voluntarily?|What happens when appeals wear off?|How could a grid buy flexibility fairly?
 Can a utility charge twice for the same service?|How would we price genuine readiness?|Who stands to lose from open bidding?
 Who knows why the unit actually ran?|Which local exception could overturn the model?|What would block a retirement decision?
@@ -11,6 +12,7 @@ What keeps the next contract in place?|When would a cheaper shift raise emission
 Why is a neighbor sometimes faster than a bank?|Which shocks defeat the local safety net?|Does the family need money sooner or more of it?
 Why choose day work over training?|How can an asset change the jobs on offer?|When can costly borrowing prevent a worse loss?
 Where did the story of waste come from?|What spending escapes notice?|What should replace the anecdote?
+Which bill refuses to wait?|Why do patient lenders count for so little?|Whose strictness could be eased first?
 Who closes a gap before payday?|When can a new check interrupt aid?|What could a simpler renewal preserve?
 Where does an approved benefit shrink?|Which fees cover a real service?|How might tighter fee rules backfire?
 Whose failed attempt is missing from the list?|Can an approved payment still be inaccessible?|What must work when identification fails?
@@ -20,6 +22,7 @@ What must survive a region-wide shock?|Does early support prevent a loss or dela
 Who turns one harvest into a year of food?|Why sell cheaply and buy back later?|Would a new warehouse solve the problem?
 Which traders can survive the lean season?|How can reliability become market power?|What keeps the last bag on sale?
 Can a full silo coexist with hunger?|Which local reports are independent?|Who eats last when a basket costs more?
+Who cannot use cash at all?|Why would everyone else accept the same basket?|When do two formats beat one?
 When will a higher price attract another truck?|Who loses under a binding price cap?|How can a program check supply before issuing vouchers?
 How could a vendor capture part of the transfer?|Which costs justify a price premium?|What if smaller shops stop participating?
 Who sees the first loss of a nutritious meal?|How can diet quality fall while meal counts hold?|Which substitutes could cost families more?
@@ -29,6 +32,7 @@ What makes a voucher worth its printed value?|Who gains when market prices fall?
 Why keep a tank after the pipe arrives?|Do households stop storing water when service improves?|Is the tank a sign of failure or a precaution?
 Which households can absorb an interruption?|How can private reserves hide a public failure?|What would families lose without storage?
 What can a connection register actually tell us?|Are the water studies independent?|Can cleaner taps coexist with unchanged illness rates?
+Who refuses to wait for pressure?|Why does one pump invite the next?|What would make a pump pointless?
 Who knows when a tap is working?|Why can more trips mean little relief?|What would help the last block on the line?
 When could a trip payment reward unnecessary trips?|What does it cost to keep a tanker ready?|What if the hardest routes become unprofitable?
 Whose experience differs from the network map?|Where can water stop after reaching a building?|What would justify withdrawing backup?
@@ -38,6 +42,7 @@ Which bills survive a pipe repair?|Who benefits from one more safe day of servic
 What keeps a shared forest standing?|Would the rules survive a new road?|Is a grant changing the fate of the forest?
 Why can a quick harvest beat a higher future return?|Who can afford to wait for conservation money?|What else can clearing secure?
 Do tree counts measure habitat recovery?|What does each observer know independently?|How would we distinguish regrowth from replacement?
+Which buyers refuse, and what exactly?|Why would growers follow a rule few of them chose?|Where does a strict buyer make a payment unnecessary?
 When can native trees return on their own?|What disappears if planting funds end?|Where would active planting add value?
 How could a project overstate prevented loss?|Which fees protect people and habitat?|How might sponsors react to a stricter baseline?
 Who can authorize a change in forest use?|Whose livelihood appears only in a drought year?|Which claims must be settled first?
@@ -47,6 +52,7 @@ Can conservation compete on timing?|How much forest survives because of the cont
 Why does a household keep several fuels?|What changed a year after electrification?|How can we distinguish backup from preference?
 Why buy costly fuel in small amounts?|What does the local seller offer beyond fuel?|What must a cleaner alternative preserve?
 What can a village connection count hide?|Do independent studies find rapid income gains?|What should we expect a connection to change?
+Who on the line cannot do without power?|Why does one switch decide for everybody?|Which line should get the clinic?
 How do households bridge a pay gap?|What does prepayment make invisible?|Can billing follow income without raising costs?
 Where can interest hide in an appliance lease?|Which premium buys dependable service?|How could a supplier recover a lost fee?
 Who can explain a lost evening of power?|Was it a fault, an empty balance or poor voltage?|What would make a billing change unsafe?
@@ -56,6 +62,7 @@ Who funds service when the grant ends?|What is a fair comparison of usable power
 What need keeps a familiar fuel in use?|Why does the old stove survive an upgrade?|What would separate preference from necessity?
 Which equipment survives a disrupted supply?|Who pays for the smoke from a useful service?|What benefit must survive a cleaner replacement?
 Why does the busiest road get blamed?|Are the sensors seeing the same plume?|When is a local contribution credible?
+Which stop refuses dirty engines?|When is one fleet simpler than two?|How far does a strict gate reach?
 Why does the bus arrive early?|How can drivers adapt around a restriction?|What would reduce the need to wait?
 Who benefits from a repeat inspection?|How can we price legitimate testing?|How could an inspection rule change behavior?
 Whose exposure lasts longest?|What does a schedule miss at the curb?|Which safety checks come before a restriction?
@@ -65,6 +72,7 @@ What resources keep each option working?|How do we count time in polluted air?|W
 Why do families build one room at a time?|How long can a move disrupt informal insurance?|How can we tell whether location is decisive?
 Why can a small room beat a subsidized flat?|What gives an informal landlord an advantage?|Which useful features should a safe unit retain?
 What is missing from a handover list?|Whose account can challenge the occupancy figures?|How do we count families who had to leave?
+Who comes to every hearing?|Why do most residents stay home?|When can a few tenants protect the whole block?
 Which services come with a neighborhood?|What requires collective investment?|When is it worth improving the existing home?
 Who receives the value of a public repair?|Which rent changes reflect genuine costs?|What if a rent limit turns into a new fee?
 Whose home is missing from the title deed?|How can one room support an entire livelihood?|What would stop a discretionary redevelopment?
@@ -74,6 +82,7 @@ Who will pay for the bus when the project ends?|What does the household really s
 Why do families use a nearby contact first?|Does referral mean the same thing across settings?|What could make an extra step unnecessary?
 When does a familiar contact become a gate?|Can every team meet its target while a child waits?|How can trusted support remain available?
 What does the hospital clock leave out?|Whose records cover the missing journey?|What evidence would support an awareness gap?
+Which team asks for one more step?|Why does every clinic follow the strictest team?|How can a strict habit save time?
 Which help can neighbors provide immediately?|Where might a family have to repeat a request?|Which work could happen in parallel?
 Where could the same trip be billed twice?|What does a quiet night shift still cost?|Could fee removal eliminate night service?
 Whose journey ended before arrival?|Where could responsibility have lapsed?|What must be resolved by clinical leaders?
@@ -83,6 +92,7 @@ Which services must be ready together?|Why might a cheap trip be a poor measure?
 Why build locally before a sewer arrives?|What changes as plots become more crowded?|Has a space advantage become a service problem?
 Why does the cheapest installation win?|Who receives the first large bill?|What should survive an upgrade to shared facilities?
 What can a building count establish?|Did improved coverage change childhood illness?|Which records independently confirm safe service?
+Which homes can no truck reach?|When does the hardest lane decide for all?|What should the strictest site demand?
 What can neighbors organize themselves?|When does a rota conceal an unpaid burden?|Which duties require dependable public support?
 When are similar prices worth investigating?|What costs vary between collection routes?|What if a low bid conceals extra charges?
 Who is missing from the collection log?|How can two service schedules be incompatible?|What would rule out a route change?

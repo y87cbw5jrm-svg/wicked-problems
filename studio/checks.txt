@@ -1,5 +1,5 @@
 # Climate change
-A1a A2 A2a A3 A1 A2a A2b A2a
+A1a A2 A2a A2b A3 A1 A2a A2b A2a
 Compare models that use different weather years, power plant outages and transmission assumptions. A common input file can make their results look deceptively independent.
 Match each hour of peak demand to available generation. A low annual average price says little about what the grid can supply on its hardest night.
 Check actual interruptions against the model. Separate a lack of generating capacity from local failures in lines and substations.
@@ -8,7 +8,7 @@ Ask how crews restore service when two pieces of equipment fail together. Compar
 Ask people who depend on powered devices how they receive warnings and where backup support can fail. Protect private health information.
 Outages avoided are worth measuring. A standby contract can also extend fuel use when a cleaner reserve could cover the same hours.
 # Extreme poverty
-E2 A1a D1 D1b D3a D1a D1 E1a
+E2 A1a D1 B3 D1b D3a D1a D1 E1a
 Ask participants to record debts paid and missed payments as well as visible purchases. Protect the privacy of individual households.
 Look for an evaluation that compares similar eligible families over the same period and measures well-being beyond spending.
 Use anonymous sales totals to check timing. A shop cannot see payments made to a landlord or relatives.
@@ -17,7 +17,7 @@ Ask how much paid work, travel and childcare a second visit costs. Include time 
 Check how often a payment point has enough cash for everyone in line, especially late in the day.
 Daily work can limit time spent training for more stable employment. Compare the gains with the cost of missing rent.
 # Food insecurity
-B3a B2a C1 D2 B2b D1 D3 E1
+B3a B2a C1 C3b D2 B2b D1 D3 E1
 Visit more than one market at opening and closing time. Check whether a trader can replace the last bag at the same price.
 With consent, track meals missed by each household member during the lean season. Food in a shop can still be unaffordable.
 Compare the same basket of food with wages actually received, including weeks without paid work.
@@ -26,7 +26,7 @@ Ask growers to trace one spoiled batch and identify the first moment when it cou
 Ask cooks what they substitute when a delivery fails. A full pot may contain less protein or fewer vegetables.
 A high margin can cover seasonal losses or reflect limited competition. Compare suppliers with similar storage and spoilage risks.
 # Water insecurity
-A3 C2 E2b D2 D2b C2a C1 C3a
+A3 C2 E2b C2 D2 D2b C2a C1 C3a
 Sample points near the source and at the end of the network through a full supply cycle. Use qualified testing services.
 Ask households to record when water actually flows, its appearance and any purchases from other suppliers.
 Compare flow records with household diaries at the same hours. A meter can register flow without confirming safety.
@@ -35,7 +35,7 @@ Walk the collection route with permission. Count return trips when a tap runs dr
 Ask tenants who can clean or replace a shared storage tank and whether the landlord controls access.
 A private tank may protect one household while unsafe storage introduces a new hazard. Check both hours of supply and water quality.
 # Deforestation
-E1 A3b D3 D3a E3b E1b E1 E3a
+E1 A3b D3 A2b D3a E3b E1b E1 E3a
 Compare native species and age profiles across plots with similar rainfall and soil. New tree cover can hide a change in habitat.
 Ask rights holders what grew on the land before the survey. Agree on consent and ownership of the record first.
 Review several dates around a clearing event. A single green image can conceal repeated harvest and replanting.
@@ -44,7 +44,7 @@ Ask which seasonal resources are essential to livelihoods and how a change in ac
 Check for nearby seed sources, soil damage and recurring fires before interpreting slow regrowth.
 A short income cycle can bring cash quickly at the expense of habitat. Check whether the land actually regenerates before the next clearing.
 # Energy poverty
-B2 C1a A2 C1b C3a B3 A2 C1
+B2 C1a A2 B1 C1b C3a B3 A2 C1
 Look for installed meters with little or no use. Ask whether connection charges or appliance costs keep demand low.
 Count service hours during the evening peak and the time it takes to restore power after an interruption.
 Include homes outside the customer register. Ask about bills, cooking fuels and service in the most difficult season.
@@ -53,7 +53,7 @@ Check which hours of trade are lost during outages and whether battery costs mak
 Ask people who rely on powered equipment how they get dependable backup. Avoid recording personal medical details.
 A small fuel purchase may keep a meal on the table while increasing smoke exposure. Check whether a replacement remains affordable during income gaps.
 # Air pollution
-C1a C3a E1 A3b A1 E1a E2 A3b
+C1a C3a E1 A1b A3b A1 E1a E2 A3b
 Compare upwind and roadside readings at the same time. A regional plume can affect both locations.
 Check whether particle composition points to exhaust, wood smoke or another source. Look for an independent sampling campaign.
 With consent, compare exposure during travel and at home. A roadside peak may account for little of the total day.
@@ -62,7 +62,7 @@ Ask vendors where winds or queues concentrate smoke through the day. Compare the
 Ask which wind directions or weather conditions make this monitor unrepresentative of the surrounding streets.
 The repairable stove helps a household keep warm. Compare smoke exposure and heating reliability during a fuel disruption.
 # Housing insecurity
-A2 B2a D1 C1 B1a C2 A1 D3a
+A2 B2a D1 A1a C1 B1a C2 A1 D3a
 Check whether the intended households still live in the completed units after a year. Include anyone who had to leave.
 Compare fares and commuting time with rent savings at both locations. Include travel to school and childcare.
 Use confidential interviews to find costs, informal rent increases or lost support that official occupancy figures omit.
@@ -71,7 +71,7 @@ Ask which nearby customers and suppliers make a home-based business viable at th
 Walk the block after rain with residents. Ask which repairs or raised entrances keep homes usable.
 A low rent can conceal overcrowding or unsafe rooms. Compare the risk with the cost and travel time of feasible alternatives.
 # Child mortality
-A3 D1 D2 D3 D2a D3b D1b D3
+A3 D1 D2 D3 D3 D2a D3b D1b D3
 Under local privacy safeguards, include journeys that ended before arrival. Separate the decision to seek care from the ability to travel.
 Compare anonymized departure and travel times across shifts, including calls when no vehicle was available.
 Match referral, arrival and handover times. Include incomplete records in the review to avoid counting successes alone.
@@ -80,7 +80,7 @@ Ask which routes are unavailable at night or in bad weather and how delays are r
 Ask where communication between teams breaks down at a shift change. Review anonymized cases with clinical leadership.
 A trusted first contact may speed up a referral or add a delay. A clinical review can distinguish these pathways using anonymized timelines.
 # Sanitation gaps
-A1 B1 E3a A3 B2a A2b C1a D1
+A1 B1 E3a C1a A3 B2a A2b C1a D1
 Ask about usable hours, privacy and safety using anonymous reports. Include people who cannot use the nearest facility.
 Compare collection dates with service requests and missed rounds. A receipt can document pickup without documenting delivery.
 Match anonymized pickup records to treatment intake on the same route. Investigate gaps with workers before attributing blame.

@@ -8,13 +8,13 @@ def scenarios(b, folder):
   const flags=[]
   const fail=(test,name,i,j)=>{if(!test) flags.push([name,i,j])}
   for (const [i,c] of cases.entries()){
-   for(let j=0;j<8;j++){
+   for(let j=0;j<lenses.length;j++){
     openCase(i,j)
     fail($$('.answerRow h4').every((h,k)=>h.textContent===c.prompts[j*3+k]),'questions',i,j)
     fail($$('.answerRow p').every((h,k)=>h.textContent===c.answers[j*3+k]),'case',i,j)
     fail($('.heroHeading p').textContent===c.headings[j],'heading',i,j)
    }
-   openCase(i,8)
+   openCase(i,lensAt.end)
    studyNotes(i)
    fail($$('.refEntry',modal).length===c.sources.length,'study count',i)
    fail($$('.eBar',modal).length===c.graphic.rows.length,'result chart',i)
@@ -49,8 +49,10 @@ def scenarios(b, folder):
   return flags
  }""")
  assert not issues, issues
- print('Checked 240 prompts, 36 studies, 30 alternative decisions and 10 starting cases.',flush=True)
- p.evaluate("openCase(0,6)")
+ prompts,studies,choices=(sum(len(c[key]) for c in load_cases()) for key in ('prompts','sources','options'))
+ assert (prompts,studies,choices)==(270,44,30)
+ print(f'Checked {prompts} prompts, {studies} studies, {choices} alternative decisions and 10 starting cases.',flush=True)
+ p.evaluate("openCase(0,lensAt.bottlenecks)")
  p.click('[data-option="2"]')
  p.click('.jumpDecision')
  assert p.inner_text('.endHero h1')==load_cases()[0]['options'][1]['title']
@@ -66,7 +68,7 @@ def scenarios(b, folder):
  assert p.locator('.compareTable section').count()==3
  p.locator('.compareTable section .link').last.click()
  assert p.get_attribute('[data-option="3"]','aria-pressed')=='true'
- p.evaluate("goStep(7)")
+ p.evaluate("goStep(lensAt.leverage)")
  p.click('.reportHero button:has-text("Lens guide")')
  assert 'Housing approvals' not in p.inner_text('dialog')
  p.keyboard.press('Escape')
@@ -81,7 +83,7 @@ def scenarios(b, folder):
  assert '30 a year in continuing costs' in p.inner_text('.decision')
  p.click('.studyButton')
  p.locator('.refJump').last.click()
- assert 'Holland' in p.inner_text('.refEntry.pointed')
+ assert 'Stokes' in p.inner_text('.refEntry.pointed')
  p.keyboard.press('Escape')
  assert 'Keep this judgment 0' in p.input_value('.personal textarea')
  p.evaluate('window.print=()=>{};printReport()')
@@ -96,7 +98,8 @@ def scenarios(b, folder):
 def upgrade(b,folder):
  p=new(b,folder,reduced=True)
  p.evaluate("""()=>{
-  const c=cases[0], saved={...newCase(0),...c.previous,edition:undefined,notes:{A2b:{status:'disputed',text:'My note',source:'My interview'}},conclusion:'Personal verdict.',step:7,scenario:{initial:300,annual:60},traced:'A2b'}
+  // The public version from before the minority rule: 24 answers, and leverage as step 7.
+  const c=cases[0], saved={...newCase(0),...c.previous,answers:c.previous.answers.filter((_,k)=>k<9||k>11),edition:undefined,notes:{A2b:{status:'disputed',text:'My note',source:'My interview'}},conclusion:'Personal verdict.',step:7,scenario:{initial:300,annual:60},traced:'A2b'}
   saved.title='Local energy system'
   saved.answers[1]='My own earlier note with < and >'
   const personal={...blank('My own problem','Context'),verified:true,conclusion:'Undecided'}
@@ -106,7 +109,7 @@ def upgrade(b,folder):
  p.click('.summaryLink')
  state=p.evaluate("""()=>{
   let a=store.items[0],c=cases[0]
-  return [a.answers[1],a.answers[0]===c.answers[0],a.answers[23]===c.answers[23],a.context===c.context,a.conclusion,a.title,a.notes.A2b.text,a.traced,scenarioFor(a),store.items[1].conclusion,store.items[1].verified]
+  return [a.answers[1],a.answers[0]===c.answers[0],a.answers.length===27&&a.answers[26]===c.answers[26],a.context===c.context,a.conclusion,a.title,a.notes.A2b.text,a.traced,scenarioFor(a),store.items[1].conclusion,store.items[1].verified]
  }""")
  assert state==['My own earlier note with < and >',True,True,True,'Personal verdict.','Local energy system','My note','A2b',{'initial':300,'annual':60,'carry':0},'Undecided',True],state
  assert 'conflicting' in p.inner_text('.noteSignal')
@@ -141,7 +144,7 @@ def mobile_branch(b,folder):
   issues=p.evaluate("""()=>{
    let bad=[]
    for(let i=0;i<10;i++){
-    openCase(i,8)
+    openCase(i,lensAt.end)
     for(let o=0;o<=3;o++){
      setOption(o)
      for (const el of $$('.optionBar,.optionButtons button,.endHero,.researchPair,.assumed,.eChart')){

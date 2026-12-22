@@ -1,6 +1,18 @@
 // The evidence, the conditional choices and readers' own observations have
 // different provenance. A what-if never promotes a note to verified evidence.
-const caseRevision = 3
+const caseRevision = 4
+// Work saved before the minority rule has 24 answers. Its own three go in the
+// fourth place, so that every other note stays under its own question.
+function addMinorityNotes(item) {
+  if (!Array.isArray(item.answers) || item.answers.length !== 3 * (lenses.length - 1)) return item
+  const at = answerAt('minority', 0)
+  const fresh =
+    cases[item.caseId]?.answers.slice(at, at + 3) ||
+    lenses[lensAt.minority].slice(5).map(([, , sample]) => (item.example ? sample : ''))
+  item.answers.splice(at, 0, ...fresh)
+  if (item.step >= lensAt.minority) item.step += 1
+  return item
+}
 function mergeEdition(item) {
   const c = cases[item.caseId]
   if (!c || item.edition >= caseRevision || !Array.isArray(item.answers)) return item
@@ -74,6 +86,17 @@ function scopePanel(n) {
   const c = cases[n]
   return `<section class="studyScope"><div><span class="eLabel">${icon('scan-search')}The decision</span><h3>${esc(c.question)}</h3></div><div><p>${esc(c.scope)}</p><button class="link" onclick="studyNotes(${n})">Read the ${c.sources.length} sources ${icon('arrow-up-right')}</button></div></section>`
 }
+const shareAdvice = [
+  'No fixed share makes the rule work.',
+  'The essay that made it popular speaks of three or four in a hundred. Studies of social conventions report larger shares that vary widely.',
+  'A single refusal can be enough where going along costs the others almost nothing. Check that cost in your own case first.',
+]
+function sharePanel() {
+  const link = (name, url) =>
+    `<a class="paperLink" href="${url}" target="_blank" rel="noopener noreferrer">${esc(name)}${icon('arrow-up-right')}</a>`
+  return `<section class="studyScope shareScope"><div><span class="eLabel">${icon('scan-search')}How few is few</span><h3>${shareAdvice[0]}</h3>${link(...shareEssay)}</div>
+    <div><p>${shareAdvice.slice(1).join(' ')}</p>${shareStudies.map(([who, doi, finding]) => `<p>${link(who, articleURL({ doi }))}<br>${finding}</p>`).join('')}</div></section>`
+}
 function evidencePanel(n) {
   const c = cases[n],
     index = c.graphic.which - 1,
@@ -111,7 +134,7 @@ function optionBar(item) {
   <div class="optionButtons" role="group" aria-label="Explore a hypothetical finding">${['Unresolved', ...c.options.map((o) => o.label)].map((t, j) => `<button type="button" data-option="${j}" aria-pressed="${n === j}" onclick="setOption(${j})"><span aria-hidden="true">${j === 0 ? icon('circle-help') : String.fromCharCode(64 + j)}</span>${esc(t)}</button>`).join('')}</div>
   <p class="assumed">${opt ? '<strong>Assume this finding</strong> ' + esc(opt.observed) : '<strong>Evidence needed</strong> ' + esc(c.comparison)}</p>
   <details class="mixed"><summary>${icon('layers')}When several causes fit ${icon('chevron-down')}</summary><p>${esc(c.system.overlap)}</p></details>
-  ${item.step === 6 ? `<button class="link jumpDecision" onclick="goStep(8)">${icon('lightbulb')}${opt ? 'See how this changes the conclusion' : 'Review the starting conclusion'} ${icon('arrow-right')}</button>` : ''}
+  ${item.step === lensAt.bottlenecks ? `<button class="link jumpDecision" onclick="goStep(${lensAt.end})">${icon('lightbulb')}${opt ? 'See how this changes the conclusion' : 'Review the starting conclusion'} ${icon('arrow-right')}</button>` : ''}
   </div>`
 }
 function setOption(j, fromModal = false) {
@@ -119,10 +142,10 @@ function setOption(j, fromModal = false) {
   const restore = window.scrollY
   current.hypothesis = j
   saveWork()
-  if (fromModal || current.step === 8) {
+  if (fromModal || current.step === lensAt.end) {
     modal.close()
     if (fromModal) {
-      goStep(8)
+      goStep(lensAt.end)
       return
     }
     resetLens()
@@ -145,9 +168,9 @@ function costPanel(n) {
 function additionalCaseMaterial(a) {
   const n = a.caseId
   if (n == null) return ''
-  if (a.step === 0) return scopePanel(n)
-  if (a.step === 2) return evidencePanel(n)
-  if (a.step === 8) {
+  if (a.step === lensAt.lindy) return scopePanel(n)
+  if (a.step === lensAt.crowds) return evidencePanel(n)
+  if (a.step === lensAt.end) {
     const c = cases[n],
       sys = c.system,
       node = figureFactor(a)
@@ -158,8 +181,8 @@ function additionalCaseMaterial(a) {
       evidencePanel(n)
     )
   }
-  if (a.step === 6) return optionBar(a)
-  if (a.step === 7) return costPanel(n)
+  if (a.step === lensAt.bottlenecks) return optionBar(a)
+  if (a.step === lensAt.leverage) return costPanel(n)
   return ''
 }
 function evidenceBlocks(c) {

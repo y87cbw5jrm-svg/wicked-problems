@@ -5,7 +5,7 @@ def personal(b,url):
  p=new(b,url,reduced=True)
  p.click('.new');p.fill('input[name="problem"]','Public transport')
  p.click('#problemForm button')
- for step in range(7):
+ for step in range(LENSES-1):
   for j in range(3):p.locator('.answerRow textarea').nth(j).fill('Transport '+str(j)+' · Local changes over three years')
   assert p.locator('.lensPlot .plotMark').count()==3
   p.locator('.lensPlot [data-mark="1"] text').first.click()
@@ -28,7 +28,7 @@ def personal(b,url):
  assert '5 years' in data and '250 upfront' in data
  p.evaluate('window.print=()=>{};printReport()')
  p.emulate_media(media='print')
- assert p.locator('#printSheet .figurePlate').count()==9
+ assert p.locator('#printSheet .figurePlate').count()==LENSES+1
  doc=fitz.open(stream=p.pdf(prefer_css_page_size=True,print_background=True),filetype='pdf')
  text=' '.join(s for i in doc for s in i.get_text().split())
  assert '5 years' in text and '250 upfront' in text
@@ -51,7 +51,7 @@ def bound(b,url):
   bad=p.evaluate("""()=>{
     const issues=[]
     for(const i of [0,5,7]){
-      for(let j=0;j<=8;j++){
+      for(let j=0;j<=lensAt.end;j++){
         openCase(i,j)
         if(document.documentElement.scrollWidth>innerWidth+2) issues.push(['page',i,j])
         const r=$('.lensFigure').getBoundingClientRect()

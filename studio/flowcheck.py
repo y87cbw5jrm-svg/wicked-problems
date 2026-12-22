@@ -73,13 +73,22 @@ def inspect_lenses(b,url,mobile):
     def pick(label):
         text=p.locator(label+' text').first
         text.tap() if mobile else text.click()
-    for s in range(9):
+    for s,lens in enumerate(p.evaluate("[...lensKeys,'end']")):
         selector='#currentFigure'
+        compared=lens in ['minority','daoist','bottlenecks']
         assert p.is_visible(selector+' .lensPlot')
-        if s in [3,6]:
+        if compared:
            act('.plotSwitch button:nth-child(2)')
            assert p.get_attribute('.plotSwitch button:nth-child(2)','aria-pressed')=='true'
-        if s==7:
+        if lens=='minority':
+           p.locator('[aria-label^="Example share"]').fill('10')
+           assert '10 in 100 won’t bend' in p.inner_text('.plotFoot') and 'from 7 neighbors' in p.inner_text('.sensitivity')
+           p.reload()
+           assert p.input_value('[aria-label^="Example share"]')=='10'
+           act('.shareControls button')
+           assert '3 in 100' in p.inner_text('.plotFoot') and 'from 23 neighbors' in p.inner_text('.sensitivity')
+           act('.plotSwitch button:nth-child(2)')
+        if lens=='leverage':
            p.locator('[data-cost="initial"]').fill('250');p.locator('[data-cost="annual"]').fill('50')
            assert '5 years' in p.inner_text('.plotReading')
            p.reload()
@@ -88,14 +97,14 @@ def inspect_lenses(b,url,mobile):
            assert 'No break-even' in p.inner_text('.plotReading')
            act('.costControls button')
            assert '4 years' in p.inner_text('.plotReading')
-        if s!=8:
+        if lens!='end':
            pick('[data-mark="0"]')
            assert p.is_visible('.pickedPart')
            act('.chartMapLink')
            assert p.is_visible('.details') and p.is_visible('.toFigure')
            act('.toFigure')
            assert p.is_visible('.pickedPart')
-           if s in [3,6]:assert p.get_attribute('.plotSwitch button:nth-child(2)','aria-pressed')=='true'
+           if compared:assert p.get_attribute('.plotSwitch button:nth-child(2)','aria-pressed')=='true'
            act('[aria-label="Clear visual selection"]')
         else:
            pick('[data-mark="2"]')
@@ -112,9 +121,9 @@ def inspect_lenses(b,url,mobile):
            assert b'NaN' not in svg and b'undefined' not in svg
            assert b'Wicked Problems' in svg
            assert all('onclick' not in node.attrib for node in content.iter())
-        if s!=8:act('.reportFoot .primary')
+        if lens!='end':act('.reportFoot .primary')
         print('Interaction',w,s+1,'OK',flush=True)
-    p.evaluate('goStep(8)')
+    p.evaluate('goStep(lensAt.end)')
     pick('[data-mark="2"]');act('.visitLens')
     assert 'Wisdom of Crowds' in p.title()
     pick('[data-mark="2"]')

@@ -7,9 +7,9 @@ import sys
 import zipfile
 
 if __package__:
-    from .dossier import parse as parse_case, STUDIES
+    from .dossier import parse as parse_case, STUDIES, LENSES
 else:
-    from dossier import parse as parse_case, STUDIES
+    from dossier import parse as parse_case, STUDIES, LENSES
 
 HERE = Path(__file__).parent.resolve()
 ROOT = HERE.parent
@@ -85,10 +85,11 @@ def load_cases():
             current=figures.setdefault(row[2:],[])
         elif row.strip():
             parts=row.split('|')
-            assert len(parts)==[4,5,7,7,7,8,6,7][len(current)],parts
+            assert len(parts)==[4,5,7,7,7,7,8,6,7][len(current)],parts
             current.append(parts)
-    # The previous public version stored copies of all 24 answers. Retain the
+    # An earlier public version stored copies of all 24 answers. Retain the
     # precise defaults as the merge base for readers who edited only some of them.
+    # It had no minority rule yet, so that lens stays empty in fourth place.
     lines=read(ROOT/'cases.txt').splitlines()
     cases=[]
     assert len(lines)==90 and len(maps)==len(STUDIES)==10
@@ -96,6 +97,7 @@ def load_cases():
         title,slug,metric,unit,color,x,y,context,first_step=lines[j].split('|')
         answers=[t for l in lines[j+1:j+9] for t in l.split('|')]
         assert len(answers)==24
+        answers[9:9]=['']*3
         if slug=='water':
             series=[[int(d['date']),d['value']] for d in json.loads(read(DATA/'water.json'))[1][::-1] if d['value'] is not None]
             url='https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS'
@@ -106,12 +108,12 @@ def load_cases():
             citation=json.loads(read(DATA/(slug+'.meta.json')))['citation'].replace(';',',')+' via Our World in Data'
         authored = parse_case(STUDIES[j//9])
         assert authored['title']==title
-        assert len(questions[title])==24
+        assert len(questions[title])==len(authored['answers'])==len(answers)==3*LENSES
         authored['prompts']=questions[title]
         authored['system']=systems[title]
-        assert len(figures[title])==8
+        assert len(figures[title])==LENSES
         factor_ids=checks[title][0].split()
-        assert len(checks[title])==8 and len(factor_ids)==8
+        assert len(checks[title])==8 and len(factor_ids)==LENSES
         assert all(k in maps[title]['nodes'] for k in factor_ids)
         cases.append(dict(**authored, metric=metric, unit=unit,
                           previous=dict(context=context,lead=first_step,answers=answers),

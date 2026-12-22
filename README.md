@@ -2,7 +2,7 @@
 
 [Open the interactive atlas](https://parallax-wicked-problems.vanawesome.chatgpt.site/) · [Read the field guide](app/Wicked-Problems-field-guide.pdf) · [Download the offline edition](https://parallax-wicked-problems.vanawesome.chatgpt.site/Wicked-Problems.zip)
 
-Explore ten global challenges through interactive dependency maps, eight analytical lenses, and decisions that change with the evidence. The app runs in a browser with no account, backend, or API keys.
+Explore ten global challenges through interactive dependency maps, nine analytical lenses, and decisions that change with the evidence. The app runs in a browser with no account, backend, or API keys.
 
 [![Wicked Problems showing a three-level climate dependency map, the ten global challenges and a chart of fossil CO₂ emissions.](docs/preview.png)](https://parallax-wicked-problems.vanawesome.chatgpt.site/)
 
@@ -11,7 +11,7 @@ Explore ten global challenges through interactive dependency maps, eight analyti
 A gas plant can burn less fuel each year and still win a new contract. What would the grid need to replace its last few hours of service?
 
 1. [Trace the climate dependencies](https://parallax-wicked-problems.vanawesome.chatgpt.site/#atlas/0?view=flow). Choose **Orbit**, **Flow**, or **List**, then select a factor. Each case has five direct drivers, fifteen underlying conditions, and thirty upstream pressures. Ribbon width counts paths through the displayed levels.
-2. [Start with the Lindy effect](https://parallax-wicked-problems.vanawesome.chatgpt.site/#case/0/1). Follow the eight lenses from persistence and selection through independent judgment, organic behavior, value extraction, local knowledge, incentives, and long-term costs.
+2. [Start with the Lindy effect](https://parallax-wicked-problems.vanawesome.chatgpt.site/#case/0/1). Follow the nine lenses from persistence and selection through independent judgment, the few who won’t bend, organic behavior, value extraction, local knowledge, incentives, and long-term costs.
 3. [Read the studies](https://parallax-wicked-problems.vanawesome.chatgpt.site/#case/0/evidence?study=2). Check the design and limits of each source before applying a finding to a different setting.
 4. [Change the assumed finding](https://parallax-wicked-problems.vanawesome.chatgpt.site/#case/0/conclusion?if=2). Compare what to try first, which observation could overturn the recommendation, and where that condition appears on the map.
 
@@ -49,7 +49,7 @@ python bundle.py
 
 On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in PowerShell. If Chromium is already on your path, skip the browser download. Set `CHROMIUM_PATH` to select a specific executable.
 
-The tests cover all ten cases, touch and keyboard use, saved notes, accessibility, chart geometry, and exports. The bundle command rebuilds the HTML, produces a 142-page field guide, and checks the offline ZIP, including 110 SVGs and 40 CSVs. The release files go in `app/`. Local copies and diagnostic screenshots go in the ignored `shared/` and `test-results/` folders.
+The tests cover all ten cases, touch and keyboard use, saved notes, accessibility, chart geometry, and exports. The bundle command rebuilds the HTML, produces a 152-page field guide, and checks the offline ZIP, including 120 SVGs and 40 CSVs. The release files go in `app/`. Local copies and diagnostic screenshots go in the ignored `shared/` and `test-results/` folders.
 
 ## Edit the atlas
 
@@ -58,7 +58,7 @@ The tests cover all ten cases, touch and keyboard use, saved notes, accessibilit
 | [studio/cases/](studio/cases/) | Decisions, lens answers, research findings, alternative explanations, and conclusions |
 | [studio/dossier.py](studio/dossier.py) and [references.json](studio/references.json) | Validate each case and match citations to the bibliography |
 | [networks.txt](studio/networks.txt), [paths.js](studio/paths.js), and [curves.json](studio/curves.json) | Define dependencies, guided paths, and cached link coordinates |
-| [questions.txt](studio/questions.txt), [figures.txt](studio/figures.txt), and [checks.txt](studio/checks.txt) | Supply the 240 prompts, chart labels, and local checks |
+| [questions.txt](studio/questions.txt), [figures.txt](studio/figures.txt), and [checks.txt](studio/checks.txt) | Supply the 270 prompts, chart labels, and local checks |
 | [scale.txt](studio/scale.txt) and [overlap.txt](studio/overlap.txt) | Describe effects at scale and the order of decisions when several explanations fit |
 | [studio/build.py](studio/build.py) and [template.html](studio/template.html) | Assemble the self-contained page from the CSS, JavaScript, data, fonts, and icons |
 | [data/](data/) | Store the indicator snapshots used by the build |

@@ -1,5 +1,6 @@
 // Every diagram is a reading of one case. Quantitative scales are reserved for
-// the measured series, explicit route counts, or an editable cost scenario.
+// the measured series, explicit route counts, the calculated reach of a few, or
+// an editable cost scenario.
 const ink = {
   ground: '#0a1c2e',
   black: '#051b2b',
@@ -18,6 +19,7 @@ const figureTypes = [
   'Historical record',
   'Selection pressures',
   'Evidence paths',
+  'Reach of a few',
   'Organic and forced behavior',
   'Payment flows',
   'Local knowledge',
@@ -29,6 +31,7 @@ const visualHints = [
   'Move across the timeline to inspect a year.',
   'Select a bubble to see why a practice survives and who bears its costs.',
   'Trace a repeated claim or follow an independent check.',
+  'Compare the few spread out with the few kept together.',
   'Select a path to compare what continues with and without pressure.',
   'Follow the payment. Each branch is a cost to investigate.',
   'Select a person to see what they could reveal about this system.',
@@ -37,10 +40,37 @@ const visualHints = [
   'Choose a lens to revisit the finding behind the recommendation.',
 ]
 const scenarioStart = { initial: 120, annual: 70, carry: 0 }
+// Two figures calculate something from a reader's own numbers, so they also work
+// for an analysis without a case behind it.
+const ownFigures = {
+  minority: [
+    'Can a few set the rule for everyone?',
+    'The few',
+    'Everyone else',
+    'Groups with at least one who won’t bend',
+    'person~people',
+    'Another option',
+    'If the few live or work together, everyone else can carry on as before.',
+  ],
+  leverage: [
+    'When would an alternative pay for itself?',
+    'Current plan',
+    'Alternative',
+    'Current resources',
+    'Alternative costs',
+  ],
+}
+const isTool = (step) => !!ownFigures[lensKeys[step]]
+const comparisons = {
+  minority: ['Spread out', 'Kept together'],
+  daoist: ['Current system', 'Remove pressure'],
+  bottlenecks: ['Current queue', 'Ease constraint'],
+}
 const inquiryLabels = [
   ['Lasting practice', 'Shocks survived', 'Staying power'],
   ['Survivors', 'Advantage', 'Useful role'],
   ['Common claim', 'Independence', 'Evidence test'],
+  ['The few', 'Cost to the rest', 'Way out'],
   ['Organic action', 'Outside pressure', 'Simpler option'],
   ['Who benefits', 'Fair cost', 'Resistance'],
   ['Practitioners', 'Hidden work', 'Open questions'],
@@ -107,17 +137,8 @@ function dot(x, y, r, fill, attrs = '') {
 }
 function makeDrawing(a, step, state = {}, slim = false, prefix = 'lens', staticView = false) {
   const c = cases[a.caseId],
-    data =
-      c?.figures[step] ||
-      (step === 7
-        ? [
-            'When would an alternative pay for itself?',
-            'Current plan',
-            'Alternative',
-            'Current resources',
-            'Alternative costs',
-          ]
-        : null),
+    data = c?.figures[step] || ownFigures[lensKeys[step]] || null,
+    notes = a.answers.slice(step * 3, step * 3 + 3),
     W = slim ? 420 : 720
   let H = 356,
     body = '',
@@ -126,7 +147,7 @@ function makeDrawing(a, step, state = {}, slim = false, prefix = 'lens', staticV
   const marks = [],
     { mint, cyan, blue, violet, coral, gold, white, grey, line, ground, black } = ink
   const selected = state.selected ?? -1
-  const isNotes = step < 8 && ((!c && step !== 7) || state.notebook)
+  const isNotes = step < lensAt.end && ((!c && !isTool(step)) || state.notebook)
   let title = data?.[0] || '',
     readout = '',
     note = '',
@@ -159,9 +180,9 @@ function makeDrawing(a, step, state = {}, slim = false, prefix = 'lens', staticV
   }
   const part = (name, detail, index, shade, content, options = {}) => {
     const id = marks.length
-    if (!isNotes && step === 2 && id >= 2 && id < 5) detail = c.checks[id - 2]
-    if (!isNotes && step === 5 && id < 3) detail = c.checks[id + 3]
-    if (!isNotes && step === 1 && id === 3) detail = c.checks[6]
+    if (!isNotes && step === lensAt.crowds && id >= 2 && id < 5) detail = c.checks[id - 2]
+    if (!isNotes && step === lensAt.tacit && id < 3) detail = c.checks[id + 3]
+    if (!isNotes && step === lensAt.selection && id === 3) detail = c.checks[6]
     marks.push({ name, detail, index, shade, ...options })
     if (staticView) return content
     content = content.replaceAll('</text>', '</text> ')
@@ -186,6 +207,7 @@ function makeDrawing(a, step, state = {}, slim = false, prefix = 'lens', staticV
     step,
     c,
     data,
+    notes,
     W,
     slim,
     state,
@@ -207,6 +229,7 @@ function makeDrawing(a, step, state = {}, slim = false, prefix = 'lens', staticV
       drawHistory,
       drawSelection,
       drawSources,
+      drawMinority,
       drawDao,
       drawPayments,
       drawLocal,
@@ -237,11 +260,11 @@ function numberLabel(value) {
 }
 const isChanged = (a, s) =>
   a.caseId != null &&
-  s < 8 &&
+  s < lensAt.end &&
   a.answers.slice(s * 3, s * 3 + 3).some((q, j) => q !== cases[a.caseId].answers[s * 3 + j])
 function figureFrame(a) {
   const s = a.step,
-    editable = isChanged(a, s) || (a.caseId == null && s === 7)
+    editable = isChanged(a, s) || (a.caseId == null && isTool(s))
   return `<figure id="currentFigure" class="lensFigure" aria-label="${esc((lenses[s]?.[1] || 'Conclusion') + ' illustration')}">
    <div class="visualHead row"><span class="visualKind"></span><div class="row plotTools push">
      ${editable ? '<button class="link switchDrawing" onclick="switchDrawing()">My notes</button>' : ''}
@@ -254,7 +277,7 @@ function figureCaption(model, mark) {
     const href =
       mark.lens != null
         ? `<button class="link visitLens" onclick="goStep(${mark.lens})">Open lens</button>`
-        : model.isNotes
+        : model.isNotes || (current?.caseId == null && model.chartType === 'share')
           ? `<button class="link visitLens" onclick="openAnswer(${mark.index})">Edit answer</button>`
           : ''
     const color = mark.shade || ink.mint
@@ -275,26 +298,21 @@ function drawFigure(target = $('#currentFigure'), opts = {}) {
   plotted = model
   $('.visualKind', target).textContent = model.kind
   const swap = $('.switchDrawing', target)
-  if (swap)
-    swap.textContent = lensState.notebook ? (step === 7 ? 'Compare costs' : 'Case diagram') : 'My notes'
+  const back = { minority: 'Compare groups', leverage: 'Compare costs' }[lensKeys[step]] || 'Case diagram'
+  if (swap) swap.textContent = lensState.notebook ? back : 'My notes'
   const selected = model.marks[lensState.selected]
-  const options =
-    step === 3
-      ? ['Current system', 'Remove pressure']
-      : step === 6
-        ? ['Current queue', 'Ease constraint']
-        : null
+  const options = comparisons[lensKeys[step]]
   let switcher =
     options && !model.isNotes
       ? `<div class="plotSwitch row" role="group" aria-label="Compare scenarios">${options.map((name, i) => `<button aria-pressed="${lensState.alternate === !!i}" onclick="changeAlternative(${i})">${name}</button>`).join('')}</div>`
       : ''
-  const cost = step === 7 && !model.isNotes
+  const slider = { minority: shareSlider, leverage: costSliders }[lensKeys[step]]
   const source =
-    step === 0 && !model.isNotes
+    step === lensAt.lindy && !model.isNotes
       ? `<button class="link plotSource" onclick="source(${a.caseId})">${icon('info')}Source</button>`
       : ''
   $('.figureBody', target).innerHTML =
-    `<h2 class="visualTitle">${esc(model.title)}</h2>${switcher}<div class="plotPresentation">${model.svg}</div>${cost ? costSliders(a) : ''}<figcaption><div aria-live="polite" class="plotReading">${figureCaption(model, selected)}</div><div class="plotFoot"><span>${esc(model.note)}</span>${source}</div>${factorLinkFor(a)}</figcaption>`
+    `<h2 class="visualTitle">${esc(model.title)}</h2>${switcher}<div class="plotPresentation">${model.svg}</div>${slider && !model.isNotes ? slider(a) : ''}<figcaption><div aria-live="polite" class="plotReading">${figureCaption(model, selected)}</div><div class="plotFoot"><span>${esc(model.note)}</span>${source}</div>${factorLinkFor(a)}</figcaption>`
   installFigureInput(target, model)
   highlightMark(target)
 }
@@ -319,6 +337,23 @@ function selectMark(index, force = false) {
   lensState.selected = !force && lensState.selected === index ? -1 : index
   const mark = plotted.marks[lensState.selected]
   $('.plotReading', box).innerHTML = figureCaption(plotted, mark)
+  highlightMark(box)
+}
+// Redraw while a slider moves. The slider itself stays in place under the finger.
+function redrawPlot(box) {
+  lensState.selected = -1
+  const model = makeDrawing(
+    current,
+    current.step,
+    lensState,
+    box.clientWidth < 510,
+    box.id === 'currentFigure' ? 'live' : 'wide',
+  )
+  plotted = model
+  $('.plotPresentation', box).innerHTML = model.svg
+  installFigureInput(box, model)
+  $('.plotReading', box).innerHTML = figureCaption(model)
+  $('.plotFoot span', box).textContent = model.note
   highlightMark(box)
 }
 function changeAlternative(index) {
@@ -365,12 +400,12 @@ function mountFigure() {
   watchFigure.observe(box)
 }
 function redrawNotes() {
-  if (!current || current.step === 8) return
+  if (!current || current.step === lensAt.end) return
   const s = current.step,
     box = $('#currentFigure')
   if (!box) return
   const edited = !!$('.switchDrawing', box)
-  if ((isChanged(current, s) || (current.caseId == null && s === 7)) !== edited) {
+  if ((isChanged(current, s) || (current.caseId == null && isTool(s))) !== edited) {
     if (!isChanged(current, s)) lensState.notebook = false
     box.outerHTML = figureFrame(current)
     mountFigure()
@@ -386,6 +421,7 @@ function saveLens() {
   let extra = picked ? picked.name + ' · ' + picked.detail : ''
   if (m.chartType === 'history') extra = cases[item.caseId].citation + ' · ' + cases[item.caseId].url
   if (m.chartType === 'cost') extra = costText(item)
+  if (m.chartType === 'share') extra = m.description
   const notes = extra ? wrapWords(extra, 685, 15, 500) : []
   const top = 81 + rows.length * 26,
     h = top + m.H + 56 + sub.length * 18 + notes.length * 19
@@ -400,7 +436,7 @@ let readingBookmark
 function figureFactor(a) {
   const c = cases[a.caseId]
   if (!c) return null
-  if (a.step === 8) return decisionOption(a) ? c.system.keys[selectedNumber(a) - 1] : examples[a.caseId][0]
+  if (a.step === lensAt.end) return decisionOption(a) ? c.system.keys[selectedNumber(a) - 1] : examples[a.caseId][0]
   return c.factorIds[a.step]
 }
 function factorLinkFor(a) {
@@ -417,7 +453,7 @@ function visitFactor() {
   selected = id
   walk = null
   depth = 3
-  isolated = current.step === 8
+  isolated = current.step === lensAt.end
   listMode = false
   view = { x: 0, y: 0, z: 1 }
   returnToMap()

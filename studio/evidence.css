@@ -691,6 +691,26 @@
   .moneySlide input {
     width: 100%;
   }
+  .shareControls .moneySlide {
+    grid-column: 1/-1;
+  }
+  .shareScope p {
+    margin-bottom: 13px;
+  }
+  .shareScope .paperLink {
+    font-size: 14px;
+    font-weight: 650;
+    color: #6ee6d7;
+    text-decoration: none;
+  }
+  .shareScope .paperLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .shareScope h3 + .paperLink {
+    display: inline-block;
+    margin-top: 6px;
+  }
   .moneySlide {
     min-width: 0;
   }
@@ -838,16 +858,24 @@
     margin-top: 2pt;
     font-size: 9.55pt;
   }
+  #printSheet.book .refCount5 {
+    padding: 10mm 15mm 8mm;
+  }
+  #printSheet.book .refCount5 .eBars {
+    padding: 5px 0 8px;
+  }
   #printSheet.book .refCount5 .refEntry {
-    padding: 5.5pt 0;
+    padding: 4pt 0;
   }
   #printSheet.book .refCount5 .refEntry p {
-    font-size: 9.25pt;
-    margin-top: 1.5pt;
+    font-size: 9.1pt;
+    line-height: 1.32;
+    margin-top: 1pt;
   }
   #printSheet.book .refCount5 .refEntry .bibliography {
-    margin-top: 2pt;
-    font-size: 8.25pt;
+    margin-top: 1pt;
+    font-size: 8.1pt;
+    line-height: 1.24;
   }
   .choiceRow {
     padding: 9pt 0 5pt;
@@ -930,7 +958,7 @@
     margin-bottom: 8pt;
     padding-top: 7pt;
   }
-  #printSheet.book .verdictPage .plate8 .lensPlot {
+  #printSheet.book .verdictPage .plate-end .lensPlot {
     width: 80%;
   }
 }
@@ -1034,12 +1062,15 @@
     width: 80%;
   }
   #printSheet.book .refCount4 .refEntry {
-    padding: 6pt 0;
+    padding: 5pt 0;
   }
-  #printSheet.book .verdictPage .plate8 .lensPlot {
-    width: 78%;
+  #printSheet.book .verdictPage .plate-end .lensPlot {
+    width: 72%;
   }
-  #printSheet.book .lensPage .plate0 .lensPlot {
+  #printSheet.book .lensPage .plate-minority .lensPlot {
+    width: 86%;
+  }
+  #printSheet.book .lensPage .plate-lindy .lensPlot {
     width: 88%;
   }
 }

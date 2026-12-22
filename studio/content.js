@@ -66,6 +66,28 @@ const lenses = [
     ],
   ],
   [
+    'anchor',
+    'Minority Rule',
+    'The Minority Rule',
+    'Find the few who won’t bend, and check whether everyone else ends up following them.',
+    'A small group can set the rule for all when it refuses the alternative, going along costs the others little, and nearly every setting includes at least one of them. Check all three. Some of the few won’t bend and others can’t. Minority here means few in number. The rule can hold a bad habit in place or spread a better one.',
+    [
+      'Who won’t bend, and how few are they?',
+      'Name the group, its size and what it refuses…',
+      'Four households appeal every plan above two floors. They are fewer than 1 in 100 residents.',
+    ],
+    [
+      'What does it cost everyone else to go along?',
+      'Small costs spread over many people rarely meet resistance…',
+      'Redrawing a plan costs less than a six-month appeal. Most builders now propose two floors everywhere.',
+    ],
+    [
+      'What would break the rule, or turn it to good use?',
+      'Give the few their own option, or back a better rule…',
+      'Offer the four households an early say on drainage. Two streets already insist on runoff figures, and builders now supply them with every plan.',
+    ],
+  ],
+  [
     'waves',
     'Daoist Lens',
     'The Daoist Lens',
@@ -174,6 +196,40 @@ const lenses = [
       'Include a measure, a stop condition, and a rollback plan…',
       'After verifying maps, shadow a checklist for four weeks. Stop if it misses any hazard. Keep all existing reviews.',
     ],
+  ],
+]
+// The screens of an analysis in reading order. A lens gets its number from its
+// place in this list, and links use its name. The last screen is the conclusion.
+const lensKeys = [
+  'lindy',
+  'selection',
+  'crowds',
+  'minority',
+  'daoist',
+  'extraction',
+  'tacit',
+  'bottlenecks',
+  'leverage',
+]
+const lensAt = Object.fromEntries([...lensKeys, 'end'].map((key, j) => [key, j]))
+const lensWord = 'nine'
+const answerAt = (key, j) => 3 * lensAt[key] + j
+// The popular version of the minority rule comes with a percentage. These are
+// the studies behind the warning that no fixed share makes it work.
+const shareEssay = [
+  'Taleb · The Most Intolerant Wins',
+  'https://medium.com/incerto/the-most-intolerant-wins-the-dictatorship-ofthe-small-minority-3f1f83ce4e15',
+]
+const shareStudies = [
+  [
+    'Everall et al. · 2025',
+    '10.5194/esd-16-189-2025',
+    'A review of studies on social norms puts the tipping point near 25%, with a range of 10% to 43%. It describes change at that size as possible, not inevitable.',
+  ],
+  [
+    'Centola et al. · 2018',
+    '10.1126/science.aas8827',
+    'In an experiment with an established convention, minority groups overturned it once they reached a critical size. The authors expect that size to differ between settings.',
   ],
 ]
 const cycles = [

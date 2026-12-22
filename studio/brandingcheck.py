@@ -5,7 +5,7 @@ with sync_playwright() as pw, offline_document(OUTPUT) as folder:
     browser=launch(pw)
     page=new(browser,folder,reduced=True)
     windows=[320,355,356,357,360,375,380,381,390,400,430,450,451,480,600,760,761,768,820,858,859,940,1024,1090,1091,1100,1280,1440,1600,1920]
-    for action in ['atlas(0)','openCase(1,0)','goStep(8)']:
+    for action in ['atlas(0)','openCase(1,0)','goStep(lensAt.end)']:
         page.evaluate(action)
         assert page.title().endswith(' · Wicked Problems'),page.title()
         assert page.locator('#header .brand').inner_text()=='Wicked Problems'

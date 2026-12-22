@@ -477,14 +477,20 @@
     font-size: 10.7pt;
     line-height: 1.42;
   }
-  .verdictPage .plate8 {
-    margin: 9pt 0;
-    padding: 13px 22px;
+  #printSheet.book .verdictPage {
+    padding-bottom: 9mm;
   }
-  .verdictPage .plate8 .lensPlot {
+  .verdictPage .topLine {
+    margin-bottom: 13pt;
+  }
+  .verdictPage .plate-end {
+    margin: 8pt 0;
+    padding: 10px 22px;
+  }
+  .verdictPage .plate-end .lensPlot {
     width: 88%;
   }
-  .verdictPage .plate8 > strong {
+  .verdictPage .plate-end > strong {
     font-size: 12pt;
     margin-bottom: 5pt;
   }
@@ -495,11 +501,11 @@
   }
   .verdictPage .finalPoints,
   .verdictPage .bookPoint {
-    margin: 9pt 0;
+    margin: 6.5pt 0;
   }
   .verdictPage .questionCheck {
-    margin-top: 9pt;
-    padding: 9pt 12pt;
+    margin-top: 7pt;
+    padding: 7pt 12pt;
   }
   .verdictPage .bookPoint h4 {
     font-size: 10.8pt;

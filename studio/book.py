@@ -1,5 +1,8 @@
 from verify import *
 import fitz
+# A map, a flow, an indicator, the research, one page per lens, the alternatives and a conclusion.
+CASE_PAGES=LENSES+6
+PAGES=2+10*CASE_PAGES
 def make_pdf(b,url):
  p=new(b,url,reduced=True)
  p.emulate_media(media='print')
@@ -13,21 +16,21 @@ def make_pdf(b,url):
  data=p.pdf(prefer_css_page_size=True,print_background=True,tagged=True,outline=True)
  doc=fitz.open(stream=data,filetype='pdf')
  print('Length',len(doc),'pages')
- for idx in range(16):
+ for idx in range(2+CASE_PAGES):
   doc[idx].get_pixmap(matrix=fitz.Matrix(.94,.94)).save(str(RESULTS / f'page{idx}.png'))
- if len(doc)==142:
+ if len(doc)==PAGES:
   cases=load_cases()
   toc=[[1,'Wicked Problems',1],[1,'Explore the cases',2]]
   for n,c in enumerate(cases):
-   start=3+14*n
+   start=3+CASE_PAGES*n
    toc.append([1,c['title'],start])
    for j,title in enumerate(['Dependency map','Dependency flow','Indicator and guided path','Research and limits']+p.evaluate('lenses.map(l=>l[1])')+['Compare explanations','Conclusion']): toc.append([2,title,start+j])
   doc.set_toc(toc)
-  doc.set_metadata({'title':'Wicked Problems · Ten global case studies','author':'Wicked Problems','subject':'Dependency maps, eight analytical lenses and conclusions'})
+  doc.set_metadata({'title':'Wicked Problems · Ten global case studies','author':'Wicked Problems','subject':'Dependency maps, nine analytical lenses and conclusions'})
   doc.save(str(path),deflate=True,garbage=4)
  else:
   (RESULTS / 'draft.pdf').write_bytes(data)
-  raise ValueError(f'Expected 142 pages, got {len(doc)}. Inspect test-results/draft.pdf.')
+  raise ValueError(f'Expected {PAGES} pages, got {len(doc)}. Inspect test-results/draft.pdf.')
  finish(p)
 if __name__=='__main__':
  with sync_playwright() as pw,offline_document(OUTPUT) as url:make_pdf(launch(pw),url)

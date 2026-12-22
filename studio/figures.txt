@@ -2,6 +2,7 @@
 What keeps fossil power on the grid?|Fuel storage|Supply shocks|Reliable power
 Why a rarely used plant can survive|Peak demand|Gas backup|Fewer outages|More emissions
 Does cheap generation guarantee a reliable grid?|Cheap replacement|Cost model|Grid models|Hourly demand|Outage records|Peak reliability
+Can a few objectors decide for a whole grid?|Firm objectors|Quiet neighbors|Projects with at least one firm objector|neighbor~neighbors|Random survey|If the objectors all live around one site, other projects go ahead and the delay stays local.
 Who decides when to use power?|Flexible use|Peak relief|Fixed tariffs|Little reason to shift|Voluntary rewards|A household that cannot reschedule essential care still needs predictable bills.
 Where does a standby payment go?|Customers|Utility|Reserve power|Worker support|Excess return|Town budgets
 What the annual average hides|Peak reliability|Dispatchers|Voltage dips|Line crews|Local repairs|Medical users|Backup needs
@@ -11,6 +12,7 @@ What does it cost to cover a peak hour?|Gas backup|Load shifting|Fuel and standb
 Why families keep pooling money|Mutual aid|Income shocks|Quick relief
 Why daily pay can win over better wages|Rent due|Daily work|Cash on time|Lower earnings
 Do recipients waste their transfers?|Wasteful spending|One purchase|Spending diaries|Impact studies|Shop records|Household welfare
+Can one bill decide for the whole family?|Bill that can’t wait|Patient lenders|Families with at least one bill that can’t wait|bill a year~bills a year|Cover it first|If the strict bills all come from one lender, the family can settle with that lender and keep the tool.
 Who can respond fastest to a shock?|Family help|Rapid support|Repeat checks|Lost workdays|Simple renewal|Families without relatives nearby still need a reliable way to request support.
 What does the last mile cost?|Benefit fund|Payment agent|Cash delivery|Remote travel|Hidden fees|Loss of agents
 What a payment record misses|Missed benefits|Recipients|ID checks|Carers|Time in line|Local agents|Cash on hand
@@ -20,6 +22,7 @@ What does a missed payment cost?|Repeat checks|Early renewal|Staff and travel|In
 Why grain storage has endured|Stored grain|Crop failures|Seasonal supply
 Who can keep selling through a lean season?|Price swings|Large traders|Stable stocks|Costly margins
 Do full silos mean households can eat?|Enough food|Crop forecast|Market stocks|Meal diaries|Local wages|Food access
+Should a few homes set the format for all?|Homes without a shop|Homes fine with both|Relief lists with at least one home without a shop|home~homes|Two formats|If those homes share one remote village, food can go there and cash can serve the rest.
 How markets respond to scarcity|Trade reroutes|New deliveries|Price caps|Rationing|Route support|Families with little cash can still miss meals even when sellers return.
 Which markups keep food available?|Buyers|Market trader|Grain storage|Spoilage risk|License rents|Stall limits
 Where food disappears on the way to market|Food losses|Porters|Road delays|Growers|Spoilage|School cooks|Missed orders
@@ -29,6 +32,7 @@ Which option protects meals through the lean season?|Meal delivery|Food vouchers
 Why households still store water|Water tanks|Dry seasons|Supply buffer
 Who copes with intermittent supply?|Low pressure|Private tanks|Water reserves|Unsafe storage
 Can a connection count establish safety?|Safe service|Utility register|Tap tests|Supply diaries|Meter logs|Safe hours
+Can a few pumps set the rule for a street?|Homes with a pump|Homes that wait|Lines with at least one pump|home~homes|Steady pressure|If the pumps all sit on one separate line, the streets around it keep their pressure.
 What keeps households informed during an outage?|Shared updates|Working taps|Water trucking|Repeat dispatch|Outage reports|People at the end of the network may still need backup deliveries until service recovers.
 How much of a tanker bill is justified?|Water utility|Tanker vendor|Safe delivery|Standby costs|Repeat charges|Vendor contracts
 Where a pipe on a map stops being useful|Water at home|Plumbers|End pressure|Collectors|Time at tap|Tenants|Tank hygiene
@@ -38,6 +42,7 @@ What does a reliable hour at the tap cost?|Truck deliveries|Leak repairs|Fuel an
 Why informal forest rules endure|Shared forests|Legal changes|Local income
 How a short payback can favor clearing|Loan deadlines|Fast harvest|Farm income|Habitat loss
 Does a canopy map show forest recovery?|Full recovery|Canopy map|Species counts|Local histories|Satellite change|Native habitat
+Can a few buyers set the rule for every field?|Strict buyers|Most growers|Harvests with at least one strict buyer in reach|buyer~buyers|Land registers|If the strict buyers all serve one region, growers elsewhere still find a market for crops from new clearings.
 When can a forest recover on its own?|Seed dispersal|Regrowth|Planting quotas|Repeat planting|Assisted recovery|Regrowth can stall where seed trees are gone or repeated fires continue.
 How much funding reaches forest stewards?|Forest fund|Project manager|Monitoring|Rights defense|Hidden fees|Control of land
 Whose forest use is missing from the map?|Customary use|Rights holders|Consent|Gatherers|Seasonal use|Ecologists|Seed sources
@@ -47,6 +52,7 @@ Can restoration last through a drought?|Active planting|Regeneration|Water and l
 Why families rely on more than one fuel|Mixed fuels|Grid failures|Light and heat
 Why a flexible fuel supply survives|Uneven income|Small purchases|Meals on time|Indoor smoke
 Is every home in a connected village served?|Universal power|Grid register|Meter readings|Outage logs|Home surveys|Usable power
+Can one customer keep a whole line on?|Clinics and pumps|Homes nearby|Lines with at least one clinic or pump|customer~customers|Weak lines first|If the clinics all share one line, that line stays on and the others carry the outages.
 What changes when payments follow income?|Shared charging|Power access|Fixed billing|Disconnections|Flexible terms|Flexible schedules can help with timing but cannot close a gap in total income.
 Which lease costs protect rural service?|Households|Power vendor|Repairs|Default risk|Hidden interest|Reduced coverage
 What matters after the sun goes down?|Evening power|Technicians|Repair times|Vendors|Closing hours|Medical users|Safe backup
@@ -56,6 +62,7 @@ Which tariff keeps the lights on?|Fixed billing|Flexible tariff|Billing and loss
 Why familiar fuels survive a price shock|Wood burning|Price shocks|Reliable heat
 Why a repairable stove can outlast a cleaner one|Fuel shortage|Old stoves|Heat in outages|Smoke exposure
 Can one monitor identify the source?|Traffic alone|Road monitor|Upwind sensors|Source studies|Home readings|Local sources
+Can one strict school clean a whole fleet?|Strict school|Other stops|Fleets with at least one strict school|school~schools|One contract|If the strict schools all share one operator, the other fleets keep their older engines.
 Where might traffic move after a ban?|Route changes|Less exposure|Traffic bans|Spillover|Timed pickups|An unshaded waiting area can make it unsafe for a driver to turn off cooling.
 What does an inspection fee actually buy?|Operators|Inspection firm|Field visits|Calibration|Repeat fees|Lost work time
 What happens beyond the monitor?|Street exposure|Drivers|Idle time|Vendors|Smoke peaks|Technicians|Wind shifts
@@ -65,6 +72,7 @@ Can a shaded stop reduce exposure safely?|Engine idling|Shaded stop|Fuel and upk
 Why incremental building persists|Self-building|City growth|Access to work
 Why a small room close to work can win|High deposits|Subletting|Quick shelter|Unsafe rooms
 Do completed units mean secure homes?|Housing solved|Builder totals|Occupancy|Commute costs|Tenant interviews|Secure tenure
+Who decides where new homes go?|Regular objectors|Absent residents|Projects with at least one regular objector|neighbor~neighbors|Random panel|If the objectors all live in one district, homes near jobs can still be built in the others.
 Who keeps a neighborhood working?|Shared repairs|Safer homes|Evictions|Displacement|Resident upgrades|Where buildings are unsafe, residents still need technical support and temporary shelter.
 Who captures the gain from a public upgrade?|Public fund|Property owner|Repairs|Upkeep|Rent windfall|Lease changes
 What a housing survey can miss|Right to stay|Subtenants|Lease terms|Traders|Daily routes|Builders|Flood levels
@@ -74,6 +82,7 @@ Which housing option keeps work within reach?|Relocation|Local repairs|Travel an
 Why care often starts close to home|Local care|New facilities|Trusted advice
 How a familiar first contact can help|Travel costs|Local support|Early referral|Late transfer
 What can clinic records miss?|Low awareness|Clinic files|Family accounts|Travel logs|Referral times|Care barriers
+Can one strict team slow every referral?|Strict team|Sending clinics|Clinics that meet at least one strict team|referral~referrals|Call ahead|If only one hospital is strict, clinics that never refer there can leave the extra step out.
 What helps a family complete a referral?|Shared rides|Faster travel|Approvals|Repeat calls|Local coordination|Transport coordination still needs clinical oversight and a reliable receiving team.
 Which fees keep a referral service running?|Families|Care provider|Transport|Night staffing|Double charges|Staffing gaps
 Where referrals can fail after dark|Arrival at care|Caregivers|Travel cost|Drivers|Night routes|Midwives|Handover
@@ -83,6 +92,7 @@ What is the cost of a completed referral?|Usual transport|Coordination|Travel an
 Why on-site sanitation persists|Local systems|Urban growth|Gradual upgrades
 Why low-cost systems spread|Tight budgets|Shared toilets|Nearby access|Upkeep gaps
 Can a toilet count establish safe disposal?|Safe disposal|Building audit|User reports|Pickup receipts|Plant records|Safe treatment
+Should the narrowest lane choose the method?|Narrow lanes|Wide streets|Rounds with at least one narrow lane|lane~lanes|Two kinds of crew|If the narrow lanes lie together, one small crew can serve them and trucks can keep the rest.
 Who will maintain a shared facility?|Shared cleaning|Safer access|Build quotas|Idle facilities|Local schedules|Households still need supplies and safe ways to report failures.
 What does an emptying fee cover?|Households|Collector|Safe transport|Worker safety|Unverified fees|Reporting costs
 Who can use the service safely?|Safe access|Workers|Protection|Night users|Lighting|Disabled users|Entry routes

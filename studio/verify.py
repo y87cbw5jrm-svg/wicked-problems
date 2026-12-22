@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile,json,csv,io,os,re,sys,xml.etree.ElementTree as ET
 from zipfile import ZipFile
 from build import ROOT,OUTPUT,load_cases
+from dossier import LENSES
 from contextlib import contextmanager
 from browser_support import launch, RESULTS
 @contextmanager
@@ -92,7 +93,7 @@ def reports(b,url):
   p.click(f'.rail .caseChoice[data-index="{j}"]')
   assert p.inner_text('.overview h2')==c['title']
   p.click('.caseActions .primary')
-  for l in range(8):
+  for l in range(LENSES):
    assert p.locator('.answerRow').count()==3
    assert p.locator('.answerRow p').first.inner_text()==c['answers'][3*l]
    p.click('.reportFoot .primary')
@@ -111,12 +112,12 @@ def editing(b,url):
  print('Checking editing, storage, reloading, case changes, old example and deletion',flush=True)
  p=new(b,url,reduced=True)
  p.click('.new');p.fill('input[name="problem"]','Strained bus routes <Transit>');p.fill('textarea[name="context"]','Local trips');p.click('#problemForm button')
- for step in range(8):
-  for q in range(3):p.locator('.answerRow textarea').nth(q).fill(f'Lens {step} response {q}')
-  if step==5:assert not p.is_checked('#confirmLocal')
+ for lens in p.evaluate('lensKeys'):
+  for q in range(3):p.locator('.answerRow textarea').nth(q).fill(f'{lens} response {q}')
+  if lens=='tacit':assert not p.is_checked('#confirmLocal')
   p.click('.reportFoot .primary')
  assert 'Check the local' in p.inner_text('.endHero h1')
- assert 'Lens 7 response 2' in p.inner_text('.decision')
+ for note in ['minority response 0','minority response 2','leverage response 2']:assert note in p.inner_text('.decision'),note
  p.click('.verifyNote');p.check('#confirmLocal')
  p.click('.reportRail .lensItem:last-child')
  assert 'Start with one' in p.inner_text('.endHero h1')

@@ -28,17 +28,25 @@ inspect=r"""(dimensions)=>{
  }
  for(const [w,h] of dimensions){
   for(let n=0;n<10;n++){
+   // Half of the drawings of the few use a reader's own notes, with long words in them.
    const a=newCase(n)
+   const mine=blank('Own problem')
+   mine.answers.fill('Transportation representatives internationally refuse everything')
    const host=document.createElement('div')
    document.body.append(host)
    host.style.cssText='position:fixed;left:0;top:0;width:'+w+'px;background:#0a1c2e;z-index:100'
-   for(let j=0;j<=8;j++){
-    for(let i=0;i<([3,6].includes(j)?2:1);i++){
-     const pic=makeDrawing(a,j,{alternate:i===1},w<480,'test'+n+j)
+   for(let j=0;j<=lensAt.end;j++){
+    // The labels on the curve of the few move with the share, so try its limits as well.
+    for(const share of lensKeys[j]==='minority'?[3,1,8,15,25]:[3])
+    for(let i=0;i<(comparisons[lensKeys[j]]?2:1);i++){
+     const notes=lensKeys[j]==='minority'&&n%2&&share===8
+     const item=notes?mine:a
+     item.share=share
+     const pic=makeDrawing(item,j,{alternate:i===1},w<480,'test'+n+j)
      host.innerHTML=pic.svg
      const root=host.querySelector('svg'),bounds=root.getBoundingClientRect()
      const words=Array.from(root.querySelectorAll('text')).map(t=>[t.getBoundingClientRect(),t.textContent])
-     const id=w+'@'+n+'.'+j+(i?'a':'')
+     const id=w+'@'+n+'.'+j+(i?'a':'')+(share===3?'':'/'+share)
      if(host.innerHTML.includes('undefined')||host.innerHTML.includes('NaN'))add('nan',id)
      for(let k=0;k<words.length;k++){
        const [r,t]=words[k]

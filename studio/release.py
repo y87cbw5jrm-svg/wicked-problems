@@ -13,8 +13,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 import fitz
 from playwright.sync_api import sync_playwright
 from build import ROOT,OUTPUT,HERE,load_cases,bundle
-from book import make_pdf
-from verify import offline_document,artifact,launch,new,finish
+from book import make_pdf,CASE_PAGES,PAGES
+from verify import offline_document,artifact,launch,new,finish,LENSES
 
 README='''Wicked Problems
 
@@ -24,7 +24,7 @@ Choose a problem and select Levels 1, 2 or 3. Read the diagram from an outer pre
 
 Use / to search, 1, 2 and 3 to switch levels, and Escape to clear a selection. Use the zoom buttons or drag the canvas. You can also use Tab and Enter to inspect a node.
 
-Explore analysis walks through eight lenses. Select bubbles or streams to inspect an explanation. In Strategic Leverage, change the example upfront cost, new annual cost and old spending that must continue. The model uses a ten-year horizon without discounting.
+Explore analysis walks through nine lenses. Select bubbles or streams to inspect an explanation. In Minority Rule, change the example share of people who won’t bend, then compare them spread out and kept together. In Strategic Leverage, change the example upfront cost, new annual cost and old spending that must continue. The model uses a ten-year horizon without discounting.
 
 Open Studies or a numbered reference for the setting, findings and limits of each study. The cited papers include trials, reviews, observational studies and modeling. Study numbers restart for each case. The results chart in each list comes from the cited research.
 
@@ -43,15 +43,15 @@ def csv_bytes(rows):
 
 def check_pdf(path,cases):
     pdf=fitz.open(path)
-    assert len(pdf)==142
-    assert {x.get('page') for x in pdf[1].get_links()}=={2+14*j for j in range(10)}
-    assert len(pdf.get_toc())==152
+    assert len(pdf)==PAGES
+    assert {x.get('page') for x in pdf[1].get_links()}=={2+CASE_PAGES*j for j in range(10)}
+    assert len(pdf.get_toc())==2+10*(CASE_PAGES+1)
     for j,c in enumerate(cases):
-        pages=[pdf[2+14*j+i] for i in range(14)]
+        pages=[pdf[2+CASE_PAGES*j+i] for i in range(CASE_PAGES)]
         assert any(row.get('uri')==c['url'] for row in pages[2].get_links())
         for ref in c['sources']:
             assert any(row.get('uri')=='https://doi.org/'+ref['doi'] for row in pages[3].get_links()), ref['title']
-        assert all(' '.join(t['label'].split()) in ' '.join(pages[12].get_text().split()) for t in c['options'])
+        assert all(' '.join(t['label'].split()) in ' '.join(pages[-2].get_text().split()) for t in c['options'])
         text=' '.join(pages[-1].get_text().split())
         assert 'CONCLUSION' in text.replace(' ','') and 'Local knowledge check' in text
         assert ' '.join(c['summary'][0].split()) in text
@@ -59,7 +59,7 @@ def check_pdf(path,cases):
             t=p.get_text()
             assert len(t)>540 and 'undefined' not in t and 'NaN' not in t
             assert 'Wicked Problems' in t
-        for p in pages[4:12]:assert p.get_text().count('?')>=3
+        for p in pages[4:4+LENSES]:assert p.get_text().count('?')>=3
     pdf.close()
 
 def main():

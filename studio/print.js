@@ -1,14 +1,21 @@
 function paperVisual(a, step, prefix = 'bk') {
   const g = makeDrawing(a, step, {}, false, prefix + a.caseId + 'L' + step, true)
-  let meta = step === 7 ? costText(a) : g.note
-  if (step === 0 && a.caseId != null) meta += ' · ' + cases[a.caseId].citation
-  if (step === 3 && a.caseId != null) meta = 'If pressure stops · ' + cases[a.caseId].figures[step][6]
-  if (step === 6 && a.caseId != null)
+  const key = lensKeys[step] || 'end',
+    figure = cases[a.caseId]?.figures[step]
+  let meta = g.note
+  if (key === 'leverage') meta = costText(a)
+  if (key === 'end') meta = 'Each ribbon represents one lens. Faint paths have open questions.'
+  if (figure && key === 'lindy') meta += ' · ' + cases[a.caseId].citation
+  if (figure && key === 'minority') meta += ' ' + figure[6]
+  if (figure && key === 'daoist') meta = 'If pressure stops · ' + figure[6]
+  if (figure && key === 'bottlenecks')
     meta = 'The dots represent waiting work. The queue could shift to the second gate.'
-  if (step === 8) meta = 'Each ribbon represents one lens. Faint paths have open questions.'
-  return `<section class="figurePlate plate${step}"><strong>${esc(g.title)}</strong>${g.svg}<div class="plateNote">${esc(meta)}</div></section>`
+  return `<section class="figurePlate plate-${key}"><strong>${esc(g.title)}</strong>${g.svg}<div class="plateNote">${esc(meta)}</div></section>`
 }
 const twoDigits = (v) => String(v).padStart(2, '0')
+// Every case has a map, a flow, an indicator, its research, one page for each
+// lens, the alternatives and a conclusion.
+const casePages = lenses.length + 6
 function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
   const book = document.createElement('article')
   book.id = 'printSheet'
@@ -49,7 +56,9 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
     book.innerHTML =
       '<section class="leaf cover"><div class="bookBrand">' +
       emblem() +
-      'Problem atlas</div><div class="coverText"><div class="bkLabel">Field guide</div><h1>Wicked<br>Problems</h1><p>Ten global challenges through eight analytical lenses</p></div>' +
+      'Problem atlas</div><div class="coverText"><div class="bkLabel">Field guide</div><h1>Wicked<br>Problems</h1><p>Ten global challenges through ' +
+      lensWord +
+      ' analytical lenses</p></div>' +
       landscape(0).replaceAll('scene0', 'bookSky') +
       '</section>' +
       page(
@@ -65,12 +74,12 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
                 '<strong>' +
                 c.title +
                 '</strong><span>' +
-                twoDigits(3 + n * 14) +
+                twoDigits(3 + n * casePages) +
                 '</span></a>',
             )
             .join('') +
           '</div><div class="guideText"><h3>How to read the map</h3><p>Start at the outer ring. An upstream pressure can shape a condition on the middle ring, which can affect a direct driver on the inner ring. Each color identifies a branch. A line crossing between colors shows where a pressure might affect a second branch. The flow view counts the routes that follow these links. A pressure can belong to more than one route.</p>' +
-          '<h3>What each lens adds</h3><p>Look at what has endured and why it survived. Separate independent judgment from repeated claims. Ask where behavior arises naturally, where it takes constant effort and who gains from that effort. Check what local practitioners know before changing incentives, capacity or long-term commitments.</p>' +
+          '<h3>What each lens adds</h3><p>Look at what has endured and why it survived. Separate independent judgment from repeated claims. Find the few who won’t bend and see whether the rest follow. Ask where behavior arises naturally, where it takes constant effort and who gains from that effort. Check what local practitioners know before changing incentives, capacity or long-term commitments.</p>' +
           '<h3>How to weigh the evidence</h3><p>Each case follows one decision. Study numbers link to the original research and restart for each case. Global indicators and published findings describe different populations. Treat the maps and alternative conclusions as hypotheses. Cost inputs are illustrative. Case order does not indicate severity.</p></div>',
         'guidePage',
       )
@@ -224,7 +233,7 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
       ),
     )
     all.push(page(seq, paperResearch(item), 'researchPage refCount' + c.sources.length))
-    for (let j = 0; j < 8; j++) {
+    for (let j = 0; j < lenses.length; j++) {
       const [symbol, name, title, desc, guide, ...questions] = lenses[j]
       const editNotice = isChanged(item, j)
         ? '<p class="chartNotice">The graphic describes the original case. The notes below include your revisions.</p>'
@@ -238,11 +247,11 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
       all.push(
         page(
           seq,
-          `<div class="bkLabel">Lens ${j + 1} of 8 · ${figureTypes[j]}</div><h2>${esc(title)}</h2><p class="leadP">${esc(c.headings[j])}</p>` +
+          `<div class="bkLabel">Lens ${j + 1} of ${lenses.length} · ${figureTypes[j]}</div><h2>${esc(title)}</h2><p class="leadP">${esc(c.headings[j])}</p>` +
             paperVisual(item, j) +
             editNotice +
             qa +
-            (j === 7
+            (j === lensAt.leverage
               ? '<div class="costPrint"><strong>Long-term costs</strong> ' + esc(c.ledger) + '</div>'
               : ''),
           'lensPage',
@@ -269,13 +278,11 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
           '</h2><p class="leadP">' +
           cited(info.reason, n, true) +
           '</p>' +
-          paperVisual(item, 8) +
+          paperVisual(item, lensAt.end) +
           '<div class="finalPoints">' +
           info.points
             .filter(([title]) => !personalTitles.includes(title))
-            .map(([title, text], i) =>
-              gap(title, text, ['shield-check', 'target', 'compass', 'pencil'][i % 4]),
-            )
+            .map(([title, text]) => gap(title, text, pointIcon(title)))
             .join('') +
           '</div>' +
           '<div class="questionCheck"><b>Local knowledge check</b><p>' +

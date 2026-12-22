@@ -152,7 +152,7 @@ function walkPanel() {
     '</div>' +
     '<div id="walkExplanation" aria-live="polite"></div><div class="walkButtons row">' +
     iconBtn('arrow-left', 'Previous link', 'showWalkStep(walk-1)', 'secondary prevWalk') +
-    '<button class="primary flex" id="walkNext" onclick="walk===2?openCase(active,8):showWalkStep(walk+1)">Next link</button></div></section>'
+    '<button class="primary flex" id="walkNext" onclick="walk===2?openCase(active,lensAt.end):showWalkStep(walk+1)">Next link</button></div></section>'
   )
 }
 function showWalkStep(idx, save = true) {

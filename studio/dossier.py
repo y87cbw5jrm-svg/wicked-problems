@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).parent.resolve()
 BIBLIOGRAPHY = json.loads((HERE / 'references.json').read_text(encoding="utf-8"))
 STUDIES = sorted((HERE / 'cases').glob('*.txt'))
+LENSES = 9
 
 def parse(path):
     doc = path.read_text(encoding="utf-8")
@@ -24,9 +25,9 @@ def parse(path):
 
     title, = single('#',1)
     context,lead,question,scope = single('!',4)
-    summary = single('=',4)
+    summary = single('=',5)
     issue, comparison, ledger = single('?',3)
-    assert len(fields[':'])==8 and all(len(row)==4 for row in fields[':']), path
+    assert len(fields[':'])==LENSES and all(len(row)==4 for row in fields[':']), path
     assert len(fields['>'])==3 and all(len(row)==6 for row in fields['>']), path
     assert 3<=len(fields['@'])<=5
     headings = [row[0] for row in fields[':']]

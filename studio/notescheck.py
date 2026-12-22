@@ -21,10 +21,10 @@ with sync_playwright() as pw,offline_document(OUTPUT) as url:
  p.click('.export')
  p.click('dialog button:has-text("Print")')
  p.emulate_media(media='print')
- assert p.locator('.book .leaf').count()==15
+ assert p.locator('.book .leaf').count()==16
  pdf=fitz.open(stream=p.pdf(prefer_css_page_size=True,print_background=True),filetype='pdf')
- assert len(pdf)==15 and 'Community feedback' in pdf[13].get_text()
- assert 'conflicting' in pdf[14].get_text()
+ assert len(pdf)==16 and 'Community feedback' in pdf[14].get_text()
+ assert 'conflicting' in pdf[15].get_text()
  p.emulate_media(media='screen')
  p.click('.observation .routeNote')
  assert 'Grid delays' in p.inner_text('.details')

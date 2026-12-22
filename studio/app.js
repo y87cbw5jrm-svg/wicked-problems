@@ -156,7 +156,11 @@ function method() {
   dialog(
     'Sources & method',
     '<p>These ten cases were selected for their scale, persistence and connections with other systems. Their order does not imply a ranking.</p><h3>What is measured</h3><p>Each atlas timeline plots one world indicator from the earliest year shown through 2024. The poverty series stops in 2023 to exclude later projections. The percentage change is relative to the first value. Each chart has its own vertical scale. Hover or tap the line to inspect a year.</p>' +
-      '<h3>Case evidence</h3><p>Each case follows one decision within a larger problem. Open Studies for the setting, design, finding and limit of each source. Numbers in brackets refer to that case’s study list. The charts in these lists use published results. The selected studies illustrate a focused comparison. A systematic review would require a wider search.</p><h3>What would change the decision?</h3><p>On the conclusion page, switch between the three hypothetical findings. Each gives a different action, a test and a reason to stop. The starting view assumes the cause is unresolved. Your choice is saved in this browser. Check the evidence locally before acting. Your own writing is kept separately from these authored comparisons.</p><h3>Reading the lens graphics</h3><p>The history chart uses the series linked below. The diagrams trace possible mechanisms in each case. The cost comparison uses editable example values. The conclusion groups the eight lenses by the decisions they inform.</p><h3>What is interpreted</h3><p>The maps, feedback loops and eight lenses present hypotheses about mechanisms. A line indicates a possible influence. Its width cannot tell us the size of an effect. Local decisions need independent evidence and input from affected people.</p>' +
+      '<h3>Case evidence</h3><p>Each case follows one decision within a larger problem. Open Studies for the setting, design, finding and limit of each source. Numbers in brackets refer to that case’s study list. The charts in these lists use published results. The selected studies illustrate a focused comparison. A systematic review would require a wider search.</p><h3>What would change the decision?</h3><p>On the conclusion page, switch between the three hypothetical findings. Each gives a different action, a test and a reason to stop. The starting view assumes the cause is unresolved. Your choice is saved in this browser. Check the evidence locally before acting. Your own writing is kept separately from these authored comparisons.</p><h3>Reading the lens graphics</h3><p>The history chart uses the series linked below. The diagrams trace possible mechanisms in each case. The minority rule figure calculates the chance that a group includes at least one person who won’t bend, spread at random at a share you choose. The cost comparison uses editable example values. The conclusion groups the ' +
+      lensWord +
+      ' lenses by the decisions they inform.</p><h3>What is interpreted</h3><p>The maps, feedback loops and ' +
+      lensWord +
+      ' lenses present hypotheses about mechanisms. A line indicates a possible influence. Its width cannot tell us the size of an effect. Local decisions need independent evidence and input from affected people.</p>' +
       cases
         .map(
           (c, n) =>
@@ -582,7 +586,7 @@ function inspector() {
       '</button>' +
       '<div class="caseLinks">' +
       studyButton(active) +
-      '<button class="link summaryLink" onclick="openCase(active,8)">' +
+      '<button class="link summaryLink" onclick="openCase(active,lensAt.end)">' +
       icon('lightbulb') +
       'View conclusion</button></div></div></div></section>'
     chartControl()

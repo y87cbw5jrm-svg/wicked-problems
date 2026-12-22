@@ -2,7 +2,7 @@ const blank = (title, context = '') => ({
   title,
   context,
   step: 0,
-  answers: Array(24).fill(''),
+  answers: Array(3 * lenses.length).fill(''),
   verified: false,
 })
 const newCase = (n) => ({
@@ -15,7 +15,7 @@ let store = { items: [], index: 0 }
 try {
   const saved = JSON.parse(localStorage.getItem('parallax1'))
   if (saved && Array.isArray(saved.items)) {
-    saved.items.forEach(mergeEdition)
+    saved.items.forEach((item) => mergeEdition(addMinorityNotes(item)))
     store = saved
   }
 } catch {}
@@ -50,7 +50,9 @@ function library() {
                 esc(a.title) +
                 '<small>' +
                 lensCount(a) +
-                ' of 8 lenses · ' +
+                ' of ' +
+                lenses.length +
+                ' lenses · ' +
                 (lenses[a.step]?.[1] || 'Conclusion') +
                 '</small></span></button>' +
                 iconBtn('pencil', 'Edit title and context', 'editWork(' + j + ')') +
@@ -114,7 +116,7 @@ function editWork(idx = -1) {
       '</textarea></label><p class="small">' +
       (item.caseId != null
         ? 'The original atlas map and case conclusion stay connected to this analysis.'
-        : 'The eight lenses guide your inquiry. Your answers will form the basis of the closing assessment.') +
+        : `The ${lensWord} lenses guide your inquiry. Your answers will form the basis of the closing assessment.`) +
       '</p><button class="primary stretch">' +
       (idx === -1 ? 'Start analysis' : 'Save changes') +
       icon('arrow-right') +
@@ -176,9 +178,9 @@ function returnToMap() {
 }
 function goStep(step) {
   if (!current) return
-  current.step = Math.max(0, Math.min(8, Number(step) || 0))
+  current.step = Math.max(0, Math.min(lensAt.end, Number(step) || 0))
   resetLens()
-  writing = current.step < 8 && !lensComplete(current, current.step)
+  writing = current.step < lensAt.end && !lensComplete(current, current.step)
   renderWork()
   saveWork()
   rememberRoute()
@@ -201,9 +203,11 @@ function workSidebar() {
     '</button>' +
     '<div class="row reportProgress"><b class="tiny">Analysis lenses</b><span class="push">' +
     count +
-    ' / 8</span></div>' +
+    ' / ' +
+    lenses.length +
+    '</span></div>' +
     '<div class="progressbar"><span style="width:' +
-    count * 12.5 +
+    round((100 * count) / lenses.length) +
     '%"></span></div>' +
     '<div class="lensList">' +
     lenses
@@ -226,8 +230,10 @@ function workSidebar() {
       )
       .join('') +
     '<div class="divline"></div><button class="lensItem ' +
-    (idx === 8 ? 'here' : '') +
-    '" onclick="goStep(8)">' +
+    (idx === lensAt.end ? 'here' : '') +
+    '" onclick="goStep(' +
+    lensAt.end +
+    ')">' +
     icon('lightbulb') +
     'Conclusion' +
     icon('chevron-right') +
@@ -241,7 +247,7 @@ function renderWork() {
   const item = current,
     n = item.step,
     c = cases[item.caseId]
-  document.title = (n === 8 ? 'Conclusion' : lenses[n][1]) + ' · ' + item.title + ' · Wicked Problems'
+  document.title = (n === lensAt.end ? 'Conclusion' : lenses[n][1]) + ' · ' + item.title + ' · Wicked Problems'
   $('#workspace').innerHTML =
     '<div class="reportPage"><aside class="reportRail">' +
     workSidebar() +
@@ -249,7 +255,7 @@ function renderWork() {
     '<div class="row mobileStep"><button class="link" onclick="returnToMap()">' +
     icon('arrow-left') +
     'Atlas</button><button class="secondary push" onclick="stepChooser()">' +
-    (n === 8 ? 'Conclusion' : n + 1 + ' / 8 · ' + lenses[n][1]) +
+    (n === lensAt.end ? 'Conclusion' : n + 1 + ' / ' + lenses.length + ' · ' + lenses[n][1]) +
     icon('chevron-down') +
     '</button></div>' +
     '<div class="row caseBar"><span class="crumb">' +
@@ -273,7 +279,7 @@ function renderWork() {
         'Context</button>') +
     '</div>' +
     '<div id="decisionAnnounce" class="srOnly" role="status" aria-live="polite"></div>' +
-    (n === 8 ? summaryView(item) : questionView(item)) +
+    (n === lensAt.end ? summaryView(item) : questionView(item)) +
     '<div class="row reportFoot">' +
     (n
       ? '<button class="secondary" onclick="goStep(' +
@@ -282,12 +288,12 @@ function renderWork() {
         icon('chevron-left') +
         'Back</button>'
       : '<button class="secondary" onclick="returnToMap()">' + icon('arrow-left') + 'Atlas</button>') +
-    (n === 8
+    (n === lensAt.end
       ? '<button class="primary push" onclick="exportMenu()">' + icon('download') + 'Export analysis</button>'
       : '<button class="primary push" onclick="goStep(' +
         (n + 1) +
         ')">' +
-        (n === 7 ? 'View conclusion' : 'Next lens') +
+        (n + 1 === lensAt.end ? 'View conclusion' : 'Next lens') +
         icon('chevron-right') +
         '</button>') +
     '</div></section></div>'
@@ -323,16 +329,16 @@ function lensInfo() {
         '</p>' +
         link +
         '<div class="divline"></div><h3>' +
-        (next === 8 ? 'The final decision' : 'Next · ' + esc(lenses[next][1])) +
+        (next === lensAt.end ? 'The final decision' : 'Next · ' + esc(lenses[next][1])) +
         '</h3><p>' +
-        esc(next === 8 ? c.issue : c.headings[next]) +
+        esc(next === lensAt.end ? c.issue : c.headings[next]) +
         '</p>' +
         '<div class="row">' +
         studyButton(current.caseId) +
         '<button class="primary push" onclick="goStep(' +
         next +
         ')">' +
-        (next === 8 ? 'View conclusion' : 'Next lens') +
+        (next === lensAt.end ? 'View conclusion' : 'Next lens') +
         icon('chevron-right') +
         '</button></div>',
     )
@@ -379,7 +385,9 @@ function questionView(item) {
     icon(l[0]) +
     'Lens 0' +
     (k + 1) +
-    ' of 08</span><button class="link push" onclick="lensInfo()">' +
+    ' of 0' +
+    lenses.length +
+    '</span><button class="link push" onclick="lensInfo()">' +
     icon('book-open') +
     'Lens guide</button></div><div class="heroHeading"><div><h1>' +
     l[2] +
@@ -388,7 +396,7 @@ function questionView(item) {
     '</p></div><button class="primary advance" onclick="goStep(' +
     (k + 1) +
     ')">' +
-    (k === 7 ? icon('lightbulb') + 'View conclusion' : 'Next lens' + icon('chevron-right')) +
+    (k + 1 === lensAt.end ? icon('lightbulb') + 'View conclusion' : 'Next lens' + icon('chevron-right')) +
     '</button></div></div>' +
     (!c && k === 0 && item.context ? '<p class="contextLine">' + esc(item.context) + '</p>' : '') +
     '<div class="lensPair" data-stage="' +
@@ -436,16 +444,17 @@ function questionView(item) {
         )
       })
       .join('') +
-    (k === 5
+    (k === lensAt.tacit
       ? '<label class="confirmCheck"><input type="checkbox" id="confirmLocal" ' +
         (item.verified ? 'checked' : '') +
         ' onchange="current.verified=this.checked;saveWork();drawFigure()"><span>I’ve checked the local details with affected people and resolved the critical gaps for a small test.</span></label>'
       : '') +
     '</section></div>' +
+    (k === lensAt.minority ? sharePanel() : '') +
     additionalCaseMaterial(item) +
-    (c && k === 0 ? feedback(item.caseId) : '') +
-    ([5, 6].includes(k) ? noteCards(item) : '') +
-    (c && [6, 7].includes(k) ? mapPrompt(item) : '')
+    (c && k === lensAt.lindy ? feedback(item.caseId) : '') +
+    ([lensAt.tacit, lensAt.bottlenecks].includes(k) ? noteCards(item) : '') +
+    (c && [lensAt.bottlenecks, lensAt.leverage].includes(k) ? mapPrompt(item) : '')
   )
 }
 function mapPrompt(item) {
@@ -463,7 +472,7 @@ function mapPrompt(item) {
 }
 function writeAnswer(j, value) {
   current.answers[j] = value
-  if (j >= 15 && j < 18) {
+  if (Math.floor(j / 3) === lensAt.tacit) {
     current.verified = false
     if ($('#confirmLocal')) $('#confirmLocal').checked = false
   }
@@ -477,13 +486,14 @@ function toggleWriting() {
   if (writing) $('.answerRow textarea').focus()
 }
 const synthesisPairs = [
-  ['Why might the pattern persist?', 2, 4],
-  ['Does independent evidence support the need for pressure?', 8, 10],
-  ['Could removing a cost also remove a useful service?', 12, 5],
-  ['How might resistance shift the bottleneck?', 14, 18],
-  ['Can the alternative sustain its costs?', 19, 22],
-  ['Does the proposed test respect local knowledge?', 17, 23],
-]
+  ['Why might the pattern persist?', ['lindy', 2], ['selection', 1]],
+  ['Do most people want this, or do a few insist on it?', ['crowds', 0], ['minority', 0]],
+  ['Does independent evidence support the need for pressure?', ['crowds', 2], ['daoist', 1]],
+  ['Could removing a cost also remove a useful service?', ['extraction', 0], ['selection', 2]],
+  ['How might resistance shift the bottleneck?', ['extraction', 2], ['bottlenecks', 0]],
+  ['Can the alternative sustain its costs?', ['bottlenecks', 1], ['leverage', 1]],
+  ['Does the proposed test respect local knowledge?', ['tacit', 2], ['leverage', 2]],
+].map(([question, first, second]) => [question, answerAt(...first), answerAt(...second)])
 function compareNotes(a) {
   const rows = synthesisPairs.filter(([, x, y]) => a.answers[x].trim() || a.answers[y].trim())
   if (!rows.length) return ''
@@ -524,10 +534,10 @@ function localStatus(item) {
   const noteCheck = noteReview(item)
   if (noteCheck) return noteCheck
   const missing = lenses.filter((l, j) => !lensComplete(item, j)).map((l) => l[1])
-  if (!item.verified || !lensComplete(item, 5)) {
+  if (!item.verified || !lensComplete(item, lensAt.tacit)) {
     return (
-      (item.caseId != null && item.answers[17].trim()
-        ? item.answers[17].trim()
+      (item.caseId != null && item.answers[answerAt('tacit', 2)].trim()
+        ? item.answers[answerAt('tacit', 2)].trim()
         : 'Verify the local details with people who do the work and those affected before intervening.') +
       (missing.length ? ' Open lenses include ' + missing.join(', ') + '.' : '')
     )
@@ -538,14 +548,15 @@ function localStatus(item) {
 }
 function conclusionFor(item) {
   const c = cases[item.caseId]
-  const t = (i) => item.answers[i].trim()
+  const t = (i) => item.answers[i].trim(),
+    note = (key, j) => t(answerAt(key, j))
   const byUser = item.conclusion && item.conclusion !== c?.lead ? item.conclusion.trim() : ''
   const updated = c && item.answers.some((answer, i) => answer !== c.answers[i])
   let title,
     reason,
     points = []
   if (c) {
-    const [main, why, preserve, change] = c.summary
+    const [main, why, preserve, few, change] = c.summary
     const option = decisionOption(item)
     title = option?.title || main
     reason = option?.why || why
@@ -561,9 +572,10 @@ function conclusionFor(item) {
       ])
     }
     points.push(['What to preserve', preserve])
+    points.push(['Where a few could decide', few])
     points.push([
       'First reversible test',
-      option?.test || t(23) || 'Choose a test with an explicit stop condition before proceeding.',
+      option?.test || note('leverage', 2) || 'Choose a test with an explicit stop condition before proceeding.',
     ])
     points.push(['What would change the recommendation', option?.reverse || change])
   } else if (item.example) {
@@ -571,41 +583,46 @@ function conclusionFor(item) {
     reason =
       'Permit delays raise costs, yet the hearing process can reveal risks missing from digital maps. A faster decision is worthwhile only if it preserves that local knowledge.'
     points = [
-      ['What to verify', t(17)],
-      ['What to measure', t(22)],
-      ['First reversible test', t(23)],
+      ['What to verify', note('tacit', 2)],
+      ['Where a few could decide', note('minority', 2)],
+      ['What to measure', note('leverage', 1)],
+      ['First reversible test', note('leverage', 2)],
     ]
   } else {
     const count = lensCount(item),
-      localReady = item.verified && lensComplete(item, 5)
+      localReady = item.verified && lensComplete(item, lensAt.tacit)
     title =
       !count && !item.answers.some((ans) => ans.trim())
         ? 'Start with evidence of what has lasted.'
         : !localReady
           ? 'Check the local risks before making a change.'
-          : !t(18)
+          : !note('bottlenecks', 0)
             ? 'Identify the constraint before choosing a remedy.'
-            : !t(23)
+            : !note('leverage', 2)
               ? 'Define a reversible test before committing resources.'
-              : count < 8
+              : count < lenses.length
                 ? 'Resolve the remaining questions before testing.'
                 : 'Start with one reversible test at the constraint.'
     reason = !localReady
       ? 'A change could remove useful work that is easy to overlook. Confirm the local exceptions and hidden costs first.'
-      : count < 8
+      : count < lenses.length
         ? 'Use the answers below to identify which assumptions still need checking.'
         : 'Compare the proposed trial with the current approach using the same time horizon and costs. Preserve a working fallback until the result is clear.'
     const parts = [
-      ['What keeps the pattern in place', [2, 4]],
-      ['What to preserve', [5, 9]],
-      ['Evidence to check', [8, 17]],
-      ['Resistance and incentives', [14, 19]],
-      ['Where to focus', [18, 11]],
-      ['Long-term cost and capacity', [21, 22]],
-      ['First reversible test', [23]],
+      ['What keeps the pattern in place', ['lindy', 2], ['selection', 1]],
+      ['What to preserve', ['selection', 2], ['daoist', 0]],
+      ['Where a few could decide', ['minority', 0], ['minority', 2]],
+      ['Evidence to check', ['crowds', 2], ['tacit', 2]],
+      ['Resistance and incentives', ['extraction', 2], ['bottlenecks', 1]],
+      ['Where to focus', ['bottlenecks', 0], ['daoist', 2]],
+      ['Long-term cost and capacity', ['leverage', 0], ['leverage', 1]],
+      ['First reversible test', ['leverage', 2]],
     ]
-    for (const [name, idx] of parts) {
-      const answer = idx.map(t).filter(Boolean).join(' ')
+    for (const [name, ...from] of parts) {
+      const answer = from
+        .map(([key, j]) => note(key, j))
+        .filter(Boolean)
+        .join(' ')
       if (answer) points.push([name, answer])
     }
     if (!points.length && item.answers.some((ans) => ans.trim()))
@@ -623,6 +640,14 @@ function conclusionFor(item) {
   }
   return { title, reason, points: points.filter(([, t]) => t), updated, byUser, check: localStatus(item) }
 }
+const pointIcon = (title) =>
+  title.includes('preserve')
+    ? 'shield-check'
+    : title.includes('test')
+      ? 'target'
+      : title.includes('few')
+        ? 'anchor'
+        : 'compass'
 function summaryView(item) {
   const info = conclusionFor(item),
     n = item.caseId,
@@ -635,11 +660,13 @@ function summaryView(item) {
     (o ? 'Conditional conclusion' : 'Conclusion') +
     '</span>' +
     (c
-      ? '<button class="link reviewState" onclick="goStep(5)">' +
+      ? '<button class="link reviewState" onclick="goStep(' +
+        lensAt.tacit +
+        ')">' +
         icon('fingerprint') +
         (noteReview(item)
           ? 'Local evidence unresolved'
-          : !item.verified || !lensComplete(item, 5)
+          : !item.verified || !lensComplete(item, lensAt.tacit)
             ? 'Local review pending'
             : 'Local review marked complete') +
         '</button>'
@@ -652,22 +679,16 @@ function summaryView(item) {
     (noteReview(item)
       ? '<div class="noteSignal">' + icon('circle-help') + esc(noteReview(item)) + '</div>'
       : '') +
-    '<div class="lensPair conclusionPair" data-stage="8">' +
+    '<div class="lensPair conclusionPair" data-stage="' +
+    lensAt.end +
+    '">' +
     figureFrame(item) +
     '<section class="decision">' +
     info.points
       .map(
         ([title, text], i) =>
           '<div class="point"><span>' +
-          icon(
-            info.updated && i === 0
-              ? 'pencil'
-              : title.includes('preserve')
-                ? 'shield-check'
-                : title.includes('test')
-                  ? 'target'
-                  : 'compass',
-          ) +
+          icon(info.updated && i === 0 ? 'pencil' : pointIcon(title)) +
           '</span><div><h3>' +
           esc(title) +
           '</h3><p class="readable">' +
@@ -675,7 +696,9 @@ function summaryView(item) {
           '</p></div></div>',
       )
       .join('') +
-    '<button class="verifyNote" onclick="goStep(5)">' +
+    '<button class="verifyNote" onclick="goStep(' +
+    lensAt.tacit +
+    ')">' +
     icon('fingerprint') +
     '<span><b>Local knowledge check</b>' +
     esc(noteReview(item) ? 'Review the observations and assumptions before trying a change.' : info.check) +
@@ -767,7 +790,7 @@ function networkCSV(n) {
 function reportBlocks(a) {
   const b = [
     ['h1', a.title],
-    ['p', a.context || 'Wicked Problems · Eight-lens analysis'],
+    ['p', a.context || 'Wicked Problems · Analysis through ' + lensWord + ' lenses'],
   ]
   const c = cases[a.caseId],
     n = a.caseId
@@ -843,6 +866,16 @@ function reportBlocks(a) {
         ['h3', c?.prompts[3 * j + k] || l[5 + k][0]],
         ['p', a.answers[3 * j + k].trim() || 'Open question'],
       )
+    if (j === lensAt.minority)
+      b.push(
+        ['h3', 'How few is few'],
+        ['p', shareText(a, false) + ' ' + evenChance(a)],
+        ['p', shareAdvice.join(' ')],
+        ...shareStudies.map(([who, doi, finding]) => [
+          'p',
+          who + ' · ' + finding + '\n' + articleURL({ doi }),
+        ]),
+      )
   }
   if (c) b.push(...optionBlocks(a))
   if (factorNotes(a).length) {
@@ -883,7 +916,7 @@ function printReport() {
   sheet.innerHTML = reportBlocks(a)
     .map(([t, s]) => {
       const idx = t === 'h2' ? lenses.findIndex((l, i) => s === i + 1 + '. ' + l[2]) : -1
-      const panel = idx >= 0 ? idx : t === 'h2' && s === 'Conclusion' ? 8 : -1
+      const panel = idx >= 0 ? idx : t === 'h2' && s === 'Conclusion' ? lensAt.end : -1
       return (
         el(t, esc(s), panel >= 0 ? 'pagebreak' : '') + (panel >= 0 ? paperVisual(a, panel, 'personal') : '')
       )

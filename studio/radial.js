@@ -685,9 +685,9 @@ function detailPanel(id) {
           .join('') +
         '</div>'
       : '') +
-    '<button class="primary stretch" onclick="openCase(active,6)">Explore bottlenecks ' +
+    '<button class="primary stretch" onclick="openCase(active,lensAt.bottlenecks)">Explore bottlenecks ' +
     icon('arrow-right') +
-    '</button><button class="link stretch summaryLink" onclick="openCase(active,8)">' +
+    '</button><button class="link stretch summaryLink" onclick="openCase(active,lensAt.end)">' +
     icon('lightbulb') +
     'View conclusion</button></section>'
   )
