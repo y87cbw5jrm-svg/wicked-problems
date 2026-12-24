@@ -213,6 +213,12 @@ const lensKeys = [
 ]
 const lensAt = Object.fromEntries([...lensKeys, 'end'].map((key, j) => [key, j]))
 const lensWord = 'nine'
+// What the lenses help to find out together, with the color that stands for it.
+const findings = [
+  ['Persistence', 'coral', ['lindy', 'selection', 'minority', 'daoist']],
+  ['Evidence', 'blue', ['crowds', 'tacit']],
+  ['Intervention', 'mint', ['extraction', 'bottlenecks', 'leverage']],
+]
 const answerAt = (key, j) => 3 * lensAt[key] + j
 // The popular version of the minority rule comes with a percentage. These are
 // the studies behind the warning that no fixed share makes it work.

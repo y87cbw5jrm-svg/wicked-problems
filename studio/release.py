@@ -34,7 +34,7 @@ Work is saved locally when your browser allows it. Storage belongs to the browse
 
 Wicked-Problems-field-guide.pdf includes all ten cases, with linked research, competing explanations and conclusions. The Case studies folder contains the full text, indicator data, dependency tables, study notes and the three conditional decisions per case.
 
-Fonts are DM Sans and Manrope. Icons come from Lucide. License notices are included in the HTML file. The chart sources and limits are provided beside the indicators in the app, in the guide, and in the case files.
+The font is Instrument Sans. Icons come from Lucide. License notices are included in the HTML file. The chart sources and limits are provided beside the indicators in the app, in the guide, and in the case files.
 '''
 def csv_bytes(rows):
     out=io.StringIO()

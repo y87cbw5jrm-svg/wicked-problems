@@ -120,7 +120,7 @@ function walkPanel() {
   const route = walkRoute(active)
   const [id, title, ...steps] = examples[active]
   return (
-    '<section class="inspectorCard details walkthrough"><div class="row"><button class="link back" onclick="endWalk()">' +
+    '<section class="inspectorCard details walkthrough"><div class="row panelTop"><button class="link back" onclick="endWalk()">' +
     icon('arrow-left') +
     'Full map</button>' +
     iconBtn('x', 'Close walkthrough', 'endWalk()', 'push') +
@@ -239,10 +239,9 @@ function labelPath(keys) {
     const g = $('.factor[data-node="' + id + '"]')
     if (!g) continue
     const { e: x, f: y } = g.transform.baseVal.getItem(0).matrix
-    const w = widthOf(label(id), f, 660) + 15,
+    const w = widthOf(label(id), f, 600) + 17,
       h = dense ? 20 : 23
-    const side = x > 0 ? 1 : -1,
-      col = color(id, true)
+    const side = x > 0 ? 1 : -1
     const candidates = []
     for (const gap of [16, 22, 32, 45, 58]) {
       for (const mul of [side, -side]) {
@@ -284,9 +283,7 @@ function labelPath(keys) {
       [x + k * dx, y + k * dy] +
       'L' +
       [x + dx, y + dy] +
-      '" fill="none" stroke="' +
-      col +
-      '" opacity=".65" stroke-width="1"/>'
+      '" fill="none" stroke="var(--edge)" stroke-width="1"/>'
     fragment.push(
       connector +
         '<g transform="translate(' +
@@ -297,17 +294,13 @@ function labelPath(keys) {
         w +
         '" height="' +
         h +
-        '" rx="6" fill="#092236" stroke="' +
-        color(id) +
-        '" stroke-opacity=".62"/><text x="' +
+        '" rx="7" fill="var(--card)" stroke="var(--edge)"/><text x="' +
         w / 2 +
         '" y="' +
         (h / 2 + f * 0.34) +
-        '" fill="' +
-        col +
-        '" font-size="' +
+        '" fill="var(--ink)" font-size="' +
         f +
-        '" font-weight="680" text-anchor="middle">' +
+        '" font-weight="600" text-anchor="middle">' +
         esc(label(id)) +
         '</text></g>',
     )

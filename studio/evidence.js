@@ -50,7 +50,7 @@ function evidenceChart(n, print = false) {
     f = c.graphic,
     r = c.sources[f.which - 1]
   return `<figure class="eChart"><div class="eLabel">${icon('chart-column')}Study result · ${esc(r.year)}</div><h3>${esc(f.name)}</h3>
-    <div class="eBars">${f.rows.map(([label, val], j) => `<div class="eBar"><span>${esc(label)}</span><div class="eTrack"><i style="width:${((Number(val) * 100) / f.limit).toFixed(3)}%;--eColor:${['#69bfff', '#50e2c6', '#b19afa'][j]}" aria-hidden="true"></i></div><b>${esc(val + f.unit)}</b></div>`).join('')}</div>
+    <div class="eBars">${f.rows.map(([label, val]) => `<div class="eBar"><span>${esc(label)}</span><div class="eTrack"><i style="width:${((Number(val) * 100) / f.limit).toFixed(3)}%;" aria-hidden="true"></i></div><b>${esc(val + f.unit)}</b></div>`).join('')}</div>
     <figcaption>${esc(f.caption)} ${print ? sourceLink(r, f.which - 1) : `<button type="button" class="studyCredit" onclick="studyNotes(${n},${f.which})">${esc(refTag(r, f.which - 1))}${icon('arrow-up-right')}</button>`}</figcaption></figure>`
 }
 function studyNotes(n, target = 0) {

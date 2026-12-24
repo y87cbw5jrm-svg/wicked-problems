@@ -43,7 +43,6 @@ function customGraph(a, paths, index = 0, draft = false, still = false) {
   const dim = index !== -1
   const boxes = [{ x: 0, y: 0, w: 140, h: 44 }]
   const positions = model.rings.flatMap((ring) => [...ring.values()])
-  const strokeColors = ['#366ad1', '#b2443b', '#995e0a', '#0d795d', '#7842c5']
   const labelClip = (t, len) =>
     Array.from(t).length > len
       ? Array.from(t)
@@ -55,15 +54,15 @@ function customGraph(a, paths, index = 0, draft = false, still = false) {
     defs +=
       '<circle r="' +
       [69, 128, 187][k] +
-      '" fill="none" stroke="#cbcbe2" stroke-width="1.25" stroke-dasharray="4 4"/>'
+      '" fill="none" stroke="var(--rim)" stroke-width="1" stroke-dasharray="3 5"/>'
     for (const node of entries) {
       const chosen = node.paths.includes(index),
         bright = chosen || !dim
       nodes.set(node.key, node)
-      const col = strokeColors[node.branch % 5]
+      const hue = palette[node.branch % 5]
       const short = labelClip(node.name, k === 0 ? 13 : 15)
       const [x, y] = node.pos
-      const w = Math.min(118, widthOf(short, 12.5, 655) + 17),
+      const w = Math.min(118, widthOf(short, 12.5, 600) + 18),
         h = 26
       const enough = entries.length <= [3, 6, 9][k]
       const tx = k === 2 ? Math.max(-217 + w / 2, Math.min(217 - w / 2, x)) - x : 0
@@ -77,7 +76,7 @@ function customGraph(a, paths, index = 0, draft = false, still = false) {
       const visible = chosen || (enough && !overlaps && !obscures)
       if (visible) boxes.push({ x: x + tx, y, w, h })
       const squeeze =
-        widthOf(short, 12.5, 655) > w - 10
+        widthOf(short, 12.5, 600) > w - 10
           ? ' textLength="' + (w - 10) + '" lengthAdjust="spacingAndGlyphs"'
           : ''
       const idx = node.paths[(node.paths.indexOf(index) + 1) % node.paths.length]
@@ -106,9 +105,9 @@ function customGraph(a, paths, index = 0, draft = false, still = false) {
         esc(node.name) +
         '</title>' +
         '<circle r="' +
-        (chosen ? 12 : 9) +
-        '" stroke="white" stroke-width="3" fill="' +
-        col +
+        (chosen ? 11 : 9) +
+        '" stroke="var(--card)" stroke-width="3" fill="' +
+        tone(hue) +
         '"/>' +
         (visible
           ? '<g transform="translate(' +
@@ -118,11 +117,11 @@ function customGraph(a, paths, index = 0, draft = false, still = false) {
             '" y="-13" width="' +
             w +
             '" height="26" rx="8" fill="' +
-            (chosen ? col : '#fff') +
+            (chosen ? tone(hue) : 'var(--card)') +
             '" stroke="' +
-            col +
-            '" stroke-width="1.2"/><text y="4.3" font-size="12.5" font-weight="680" text-anchor="middle" fill="' +
-            (chosen ? 'white' : '#343254') +
+            tone(hue, 'l') +
+            '" stroke-width="1.2"/><text y="4.3" font-size="12.5" font-weight="600" text-anchor="middle" fill="' +
+            (chosen ? '#0b0b0f' : 'var(--ink)') +
             '"' +
             squeeze +
             '>' +
@@ -149,7 +148,7 @@ function customGraph(a, paths, index = 0, draft = false, still = false) {
       ' ' +
       to.pos +
       '" fill="none" stroke="' +
-      palette[from.branch % 5][0] +
+      (chosen && dim ? 'var(--wire)' : tone(palette[from.branch % 5], 'l')) +
       '" stroke-width="' +
       (chosen ? 2.8 : 1.75) +
       '" opacity="' +
@@ -160,13 +159,13 @@ function customGraph(a, paths, index = 0, draft = false, still = false) {
   }
   const shortTitle = labelClip(a.title, 17)
   const squeezeRoot =
-    widthOf(shortTitle, 13, 720) > 119 ? ' textLength="119" lengthAdjust="spacingAndGlyphs"' : ''
+    widthOf(shortTitle, 13, 600) > 119 ? ' textLength="119" lengthAdjust="spacingAndGlyphs"' : ''
   return (
     '<svg viewBox="-224 -220 448 440" class="userGraph" role="group" aria-label="Your dependency map">' +
     defs +
     lines +
     iconNodes +
-    '<rect fill="#292443" x="-67" y="-19" width="134" height="38" rx="19" stroke="white" stroke-width="3"/><text y="4.5" text-anchor="middle" font-weight="720" fill="#fff" font-size="13"' +
+    '<rect fill="var(--ink)" x="-67" y="-19" width="134" height="38" rx="13" stroke="var(--card)" stroke-width="3"/><text y="4.5" text-anchor="middle" font-weight="600" fill="var(--bg)" font-size="13"' +
     squeezeRoot +
     '>' +
     esc(shortTitle) +

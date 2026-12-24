@@ -130,18 +130,15 @@ def bundle():
     for icon in sorted(icons):
         paths[icon]=re.sub(r'\s+',' ',read(lucide/'icons'/(icon+'.svg')).split('>\n  <',1)[1].split('</svg>')[0])
         paths[icon]='<'+paths[icon]
-    licenses=[read(lucide/'LICENSE')]
-    fonts=[]
-    for f in ['dm-sans','manrope']:
-        pack=MODULES/'@fontsource-variable'/f
-        blob=base64.b64encode((pack/'files'/(f+'-latin-wght-normal.woff2')).read_bytes()).decode('ascii')
-        fonts.append(f'@font-face{{font-family:{f};font-weight:100 1000;src:url(data:font/woff2;base64,{blob}) format("woff2");font-display:swap}}')
-        licenses.append(read(pack/'LICENSE'))
+    pack=MODULES/'@fontsource-variable'/'instrument-sans'
+    blob=base64.b64encode((pack/'files'/'instrument-sans-latin-wght-normal.woff2').read_bytes()).decode('ascii')
+    font=f'@font-face{{font-family:"Instrument Sans";font-weight:400 700;src:url(data:font/woff2;base64,{blob}) format("woff2");font-display:swap}}'
+    licenses=[read(lucide/'LICENSE'),read(pack/'LICENSE')]
     script='\n'.join(read(HERE/(p+'.js')) for p in ['content','artwork','paths','app','radial','alluvial','evidence','report','custom','notes','figures','charts','print','events'])
-    css='\n'.join(read(HERE/(p+'.css')) for p in ['base','map','report','mobile','night','figures','print','evidence'])
+    css='\n'.join(read(HERE/(p+'.css')) for p in ['base','map','report','figures','print'])
     curves=json.loads(read(HERE/'curves.json'))
     assert all(x+'-'+y in curves for c in cases for x,y,z in c['network']['links'] if y!='root' and x[0]!=y[0])
-    html=read(HERE/'template.html').replace('/* STYLE */',''.join(fonts)+css).replace('/* SCRIPT */',f'const cases={dump(cases)}, curves={dump(curves)}, shapes={dump(paths)};\n'+script)
+    html=read(HERE/'template.html').replace('/* STYLE */',font+css).replace('/* SCRIPT */',f'const cases={dump(cases)}, curves={dump(curves)}, shapes={dump(paths)};\n'+script)
     html+='\n<!--\n'+'\n'.join(licenses)+'\n-->'
     OUTPUT.mkdir(exist_ok=True)
     (OUTPUT/'index.html').write_text(html,encoding='utf-8')

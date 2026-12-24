@@ -21,6 +21,24 @@ const iconBtn = (name, label, fn, classes = '') =>
   '">' +
   icon(name) +
   '</button>'
+// The branch picture of a factor: a tile in the color of its branch.
+const tile = (sym, tone, attr = '') =>
+  `<span class="tile" ${tone ? `style="--tone:${tone}"` : ''} ${attr}>${icon(sym)}</span>`
+// A drawing that leaves the page can't read the page's colors, so it takes the light ones along.
+function fixedColors(markup) {
+  const page = document.documentElement,
+    was = page.dataset.theme,
+    found = {}
+  page.dataset.theme = 'light'
+  const styles = getComputedStyle(page)
+  const result = markup.replace(
+    /var\((--[\w-]+)\)/g,
+    (_, name) => (found[name] ??= styles.getPropertyValue(name).trim()),
+  )
+  if (was) page.dataset.theme = was
+  else delete page.dataset.theme
+  return result
+}
 const modal = $('#dialog')
 const el = (tag, html, cn) => '<' + tag + ' class="' + cn + '">' + html + '</' + tag + '>'
 const caseIcons = [
@@ -35,26 +53,8 @@ const caseIcons = [
   'heart-pulse',
   'shower-head',
 ]
-const caseColors = [
-  '#56e6ce',
-  '#f4bd75',
-  '#efb369',
-  '#72baff',
-  '#5fd8a3',
-  '#fad473',
-  '#85b6fb',
-  '#cf9bff',
-  '#ff8a90',
-  '#7cdafa',
-]
-const palette = [
-  ['#38ddc9', '#62f1d9'],
-  ['#4da6ff', '#78c5ff'],
-  ['#ac90fa', '#c8aeff'],
-  ['#ff887d', '#ff9d90'],
-  ['#ffb654', '#ffca7b'],
-]
-const paperInks = ['#0f775f', '#2362ba', '#7544bd', '#b03836', '#965303']
+// Five branches, five hues. In this order, neighbors on the ring stay apart for color-blind readers too.
+const palette = ['turquoise', 'orange', 'blue', 'coral', 'lilac']
 const tiers = ['Focal problem', 'Direct driver', 'Underlying condition', 'Upstream pressure']
 const tierPlural = ['Problem', 'Direct drivers', 'Underlying conditions', 'Upstream pressures']
 const tierHelp = [
@@ -176,7 +176,7 @@ function method() {
   )
 }
 function caseBadge(n) {
-  return '<span class="caseBadge" style="--ink:' + caseColors[n] + '">' + icon(caseIcons[n]) + '</span>'
+  return '<span class="tile caseBadge">' + icon(caseIcons[n]) + '</span>'
 }
 function mobileNav() {
   dialog(
@@ -264,9 +264,7 @@ function caseList() {
           caseBadge(n) +
           '<span>' +
           c.title +
-          '</span>' +
-          (n === active ? icon('chevron-right') : '') +
-          '</button>',
+          '</span></button>',
       )
       .join('') +
     '<p class="emptySearch small" hidden>No matching problems</p></div>'
@@ -319,6 +317,8 @@ function sidebar() {
     'Collapse sidebar</button></div></aside>'
   )
 }
+const switcherLabel = () =>
+  caseBadge(active) + '<span>' + cases[active].title + '</span>' + icon('chevron-down')
 function mapLayout() {
   return (
     '<div class="atlas ' +
@@ -328,16 +328,14 @@ function mapLayout() {
     '">' +
     sidebar() +
     '<section class="canvasArea"><div class="mapTop row"><button class="secondary switcher" onclick="chooseDialog()">' +
-    caseBadge(active) +
-    cases[active].title +
-    icon('chevron-down') +
+    switcherLabel() +
     '</button>' +
     '<div class="mapTitle">' +
     iconBtn('panel-left', 'Show sidebar', 'toggleRail()', 'reopen secondary') +
     '<div><div class="row"><h1>Dependency map</h1>' +
     iconBtn('info', 'How to read the map', 'about()', 'mapInfo') +
     '</div><p class="statline"></p></div></div>' +
-    '<div class="row tools push"><div class="row toolset levelSwitch"><span>Levels</span>' +
+    '<div class="row tools push"><div class="toolset levelSwitch" role="group" aria-label="Levels"><span>Levels</span>' +
     [1, 2, 3]
       .map(
         (d) =>
@@ -357,7 +355,7 @@ function mapLayout() {
       )
       .join('') +
     '</div>' +
-    '<div class="viewTabs toolset row" role="group" aria-label="Map style">' +
+    '<div class="toolset viewTabs" role="group" aria-label="Map style">' +
     ['Orbit', 'Flow', 'List']
       .map((name, i) => {
         const on = (listMode ? 2 : flowMode ? 1 : 0) === i
@@ -365,27 +363,27 @@ function mapLayout() {
       })
       .join('') +
     '</div>' +
-    '</div></div>' +
-    '<div id="mapView" aria-label="Interactive dependency map" tabindex="0"><div id="plot"></div><div id="tip" role="tooltip" hidden></div></div><div id="tableView"></div>' +
-    '<div class="mapFoot"><div id="colorKey" hidden></div><div class="row toolset zoom">' +
-    iconBtn('minus', 'Zoom out', 'zoomBy(1/1.23)') +
-    '<button id="scaleBtn" title="Reset zoom and center" onclick="fit()">100%</button>' +
-    iconBtn('plus', 'Zoom in', 'zoomBy(1.23)') +
-    '</div>' +
-    iconBtn('scan', 'Fit to view', 'fit()', 'secondary fit') +
-    '<button class="mobileAnalysis" onclick="openCase(active,0)">' +
-    icon('layers') +
-    'Analysis</button>' +
-    '<button class="hint" onclick="if(walk!=null)endWalk();else if(selected)inspectNode(&quot;root&quot;);else beginWalk()">' +
-    icon('mouse-pointer-2') +
-    'Select a node to trace its path</button>' +
     iconBtn(
       expanded ? 'minimize-2' : 'maximize-2',
       expanded ? 'Exit expanded view' : 'Expand map',
       'expandMap()',
       'secondary fullMap',
     ) +
-    '</div></section>' +
+    '</div></div>' +
+    '<div id="mapView" aria-label="Interactive dependency map" tabindex="0"><div id="plot"></div><div id="tip" role="tooltip" hidden></div></div><div id="tableView"></div>' +
+    '<div class="mapFoot"><div id="colorKey" hidden></div><div class="floating"><div class="zoom">' +
+    iconBtn('minus', 'Zoom out', 'zoomBy(1/1.23)') +
+    '<button id="scaleBtn" title="Reset zoom and center" onclick="fit()">100%</button>' +
+    iconBtn('plus', 'Zoom in', 'zoomBy(1.23)') +
+    '</div>' +
+    iconBtn('scan', 'Fit to view', 'fit()', 'fit') +
+    '<button class="secondary hint" onclick="if(walk!=null)endWalk();else if(selected)inspectNode(&quot;root&quot;);else beginWalk()">' +
+    icon('route') +
+    'Trace a path</button>' +
+    '<button class="primary mobileAnalysis" onclick="openCase(active,0)">' +
+    icon('layers') +
+    'Analysis</button>' +
+    '</div></div></section>' +
     '<aside id="inspector" aria-label="Problem details"></aside></div>'
   )
 }
@@ -429,7 +427,7 @@ function pickProblem(n) {
   document.title = cases[active].title + ' · Wicked Problems'
   $('.rail .caseList').outerHTML = caseList()
   $('.rail input').value = ''
-  $('.switcher').innerHTML = caseBadge(active) + cases[active].title + icon('chevron-down')
+  $('.switcher').innerHTML = switcherLabel()
   setDiagram()
   inspector()
   rememberRoute()
@@ -503,15 +501,15 @@ function chart(c) {
     ' · ' +
     fmt(last[1], c) +
     '" tabindex="0">' +
-    '<svg viewBox="0 0 310 87" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#29e1c4" stop-opacity=".38"/><stop offset="1" stop-color="#34c8ea" stop-opacity=".03"/></linearGradient></defs>' +
+    '<svg viewBox="0 0 310 87" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--data)" stop-opacity=".24"/><stop offset="1" stop-color="var(--data)" stop-opacity="0"/></linearGradient></defs>' +
     [10, 42, 76]
-      .map((k) => '<path d="M0 ' + k + 'H310" fill="none" stroke="#2b455b" stroke-dasharray="3 4"/>')
+      .map((k) => '<path d="M0 ' + k + 'H310" fill="none" stroke="var(--line)"/>')
       .join('') +
     '<path d="' +
     d +
     'L310 87H0Z" fill="url(#area)"/><path d="' +
     d +
-    '" fill="none" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round" stroke="#50ebcf" vector-effect="non-scaling-stroke"/><path id="crosshair" stroke="#79d8d1" stroke-dasharray="3 3"/></svg>' +
+    '" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke="var(--data)" vector-effect="non-scaling-stroke"/><path id="crosshair" stroke="var(--edge)" vector-effect="non-scaling-stroke"/></svg>' +
     '<span id="chartPoint" style="left:100%;top:' +
     (p.at(-1)[1] / h) * 100 +
     '%"></span><span id="chartTip" hidden></span></div>' +
@@ -573,16 +571,24 @@ function inspector() {
     panel.innerHTML =
       '<section class="inspectorCard overview">' +
       landscape(active) +
-      '<div class="overviewContent"><div class="row"><h2>' +
+      '<div class="overviewContent"><div class="drivers" role="group" aria-label="Direct drivers">' +
+      Object.entries(network().nodes)
+        .filter(([id]) => tier(id) === 1)
+        .map(
+          ([id, [name, , sym]]) =>
+            `<button class="tile" style="--tone:${color(id)}" aria-label="${esc(name)}" title="${esc(name)}" onclick="inspectNode('${id}')">${icon(sym)}</button>`,
+        )
+        .join('') +
+      '</div><h2>' +
       c.title +
-      '</h2></div><p class="description">' +
+      '</h2><p class="description">' +
       overviewText[active] +
       '</p>' +
       chart(c) +
       '<div class="caseActions">' +
       resumeFigureButton() +
-      '<button class="primary stretch" onclick="openCase(active,0)">Explore analysis ' +
-      icon('layers') +
+      '<button class="primary stretch" onclick="openCase(active,0)">Explore analysis' +
+      icon('arrow-right') +
       '</button>' +
       '<div class="caseLinks">' +
       studyButton(active) +

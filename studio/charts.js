@@ -1,7 +1,7 @@
 // The SVG coordinate systems change on narrower screens. Text stays horizontal
 // and quantitative marks are calculated directly from the underlying series.
 function drawHistory({ a, c, data, notes, W, slim, state, add, height, describe, grad, part, staticView }) {
-  const { mint, cyan, grey, text, blue, line, violet, ground } = ink
+  const { measured, blue, coral, mint, grey, text, line, rim, ground } = ink
   const series = c.series,
     first = series[0],
     last = series.at(-1),
@@ -25,11 +25,11 @@ function drawHistory({ a, c, data, notes, W, slim, state, add, height, describe,
   ])
   const d = 'M' + pos.join('L'),
     yearValue = series[idx]
-  height(slim ? 412 : 398)
+  height(slim ? 420 : 404)
   const svgValue = fmt(yearValue[1], c),
     valY = slim ? 60 : 39
-  add(ftext(6, 23, c.metric, slim ? 17 : 18, text, 650, 'start', slim ? W - 12 : W - 263))
-  add(ftext(6, slim ? 59 : 47, 'World  ·  ' + first[0] + '–' + last[0], slim ? 16 : 15, grey, 540, 'start'))
+  add(ftext(6, 23, c.metric, slim ? 17 : 18, text, 600, 'start', slim ? W - 12 : W - 263))
+  add(ftext(6, slim ? 59 : 47, 'World  ·  ' + first[0] + '–' + last[0], slim ? 16 : 15, grey, 500, 'start'))
   add(
     ftext(
       W - 10 - (slim ? 124 : 141),
@@ -37,17 +37,17 @@ function drawHistory({ a, c, data, notes, W, slim, state, add, height, describe,
       yearValue[0],
       slim ? 17 : 19,
       grey,
-      600,
+      500,
       'end',
       70,
       'class="scanYear"',
     ),
   )
-  add(ftext(W - 8, valY, svgValue, slim ? 22 : 24, mint, 760, 'end', slim ? 120 : 134, 'class="scanValue"'))
+  add(ftext(W - 8, valY, svgValue, slim ? 22 : 24, text, 600, 'end', slim ? 120 : 134, 'class="scanValue"'))
   for (let i = 0; i <= n; i++) {
     const y = round(y1 - ((y1 - y0) * i) / n)
-    add(pathD(`M${x0} ${y}H${x1}`, line, 1, 1, i ? 'stroke-dasharray="4 5"' : ''))
-    add(ftext(x0 - 10, y + 5, numberLabel(low + i * step), slim ? 14 : 15, grey, 540, 'end', x0 - 11))
+    add(pathD(`M${x0} ${y}H${x1}`, i ? line : rim))
+    add(ftext(x0 - 10, y + 5, numberLabel(low + i * step), slim ? 14 : 15, grey, 500, 'end', x0 - 11))
   }
   const stops = slim ? 3 : 5
   for (let i = 0; i < stops; i++) {
@@ -57,20 +57,18 @@ function drawHistory({ a, c, data, notes, W, slim, state, add, height, describe,
         pos[j][0],
         y1 + 24,
         series[j][0],
-        slim ? 15 : 15,
+        15,
         grey,
-        530,
+        500,
         i === stops - 1 ? 'end' : i === 0 ? 'start' : 'middle',
       ),
     )
   }
-  add(`<path d="${d} L${x1} ${y1} H${x0}Z" fill="${grad(mint, blue, true, 0.34, 0.025)}"/>`)
-  add(pathD(d, grad(blue, mint), 3.7, 1, 'stroke-linejoin="round"'))
-  for (let i = 0; i < pos.length; i += 1)
-    add(dot(...pos[i], 1.8, i < pos.length / 2 ? cyan : mint, 'opacity=".72"'))
+  add(`<path d="${d} L${x1} ${y1} H${x0}Z" fill="${grad(measured, measured, true, 0.24, 0)}"/>`)
+  add(pathD(d, measured, 3, 1, 'stroke-linejoin="round"'))
   const [xx, yy] = pos[idx]
   add(
-    `<g class="scanPin" transform="translate(${xx} 0)">${pathD(`M0 ${y0 - 8}V${y1}`, '#9bfff2', 1.25, 0.78, 'stroke-dasharray="4 5"')}<g class="scanDot" transform="translate(0 ${yy})">${dot(0, 0, 13, mint, 'opacity=".19"') + dot(0, 0, 6.6, mint, 'stroke="#e8fffe" stroke-width="2.6"')}</g></g>`,
+    `<g class="scanPin" transform="translate(${xx} 0)">${pathD(`M0 ${y0 - 8}V${y1}`, 'var(--edge)', 1.25)}<g class="scanDot" transform="translate(0 ${yy})">${dot(0, 0, 8, measured, `stroke="${ground}" stroke-width="3"`)}</g></g>`,
   )
   if (!staticView)
     add(
@@ -85,7 +83,7 @@ function drawHistory({ a, c, data, notes, W, slim, state, add, height, describe,
       ),
     )
   const rowY = slim ? 341 : 335
-  const colors = [cyan, violet, mint]
+  const colors = [blue, coral, mint]
   add(pathD(`M4 ${rowY - 28}H${W - 4}`, line))
   for (const [j, label] of ['Endured', 'Survived', 'Purpose'].entries()) {
     const x = ((j + 0.5) * W) / 3,
@@ -101,23 +99,13 @@ function drawHistory({ a, c, data, notes, W, slim, state, add, height, describe,
           x - W / 6 + 4,
           rowY - 20,
           W / 3 - 8,
-          slim ? 78 : 70,
+          slim ? 92 : 84,
           'transparent',
-          6,
-          'class="rim" opacity=".7"',
+          12,
+          'class="rim"',
         ) +
-          ftext(
-            x,
-            rowY + 3,
-            label.toUpperCase(),
-            slim ? 13 : 14,
-            col,
-            700,
-            'middle',
-            W / 3 - 12,
-            'letter-spacing="1.2"',
-          ) +
-          multi(x, rowY + (slim ? 34 : 30), data[j + 1], W / 3 - 16, slim ? 16 : 17, text, 650),
+          tag(x, rowY + 3, label, col) +
+          multi(x, rowY + (slim ? 42 : 39), data[j + 1], W / 3 - 16, slim ? 16 : 17, text, 500),
       ),
     )
   }
@@ -219,7 +207,7 @@ function flowArrow(ax, ay, bx, by, bow, color, width = 14, alpha = 0.72, endR = 
   return `<g opacity="${alpha}">${pathD(`M${rx},${ry} Q${ctrlX},${ctrlY} ${hx},${hy}`, color, width, 1, 'style="stroke-linecap:butt"')}<path transform="translate(${tx} ${ty}) rotate(${(angle * 180) / Math.PI})" d="M1 0L${-width * 1.22} ${-r}V${r}Z" fill="${color}"/></g>`
 }
 function drawSelection({ data, notes, W, slim, add, height, describe, grad, part, wire, orb }) {
-  const { mint, cyan, violet, coral, white, grey, line } = ink
+  const { lilac, solid, mint, coral, grey, rim } = ink
   const [, p, s, b, c] = data,
     H = slim ? 484 : 395
   height(H)
@@ -242,19 +230,19 @@ function drawSelection({ data, notes, W, slim, add, height, describe, grad, part
     return wire([i, j], flowArrow(x, y, xx, yy, curve, color, slim ? 13 : 17, 0.8, rr + 8, r - 12))
   }
   add(
-    join(0, 1, slim ? -33 : -27, violet) +
+    join(0, 1, slim ? -33 : -27, lilac) +
       join(1, 2, slim ? 15 : -45, mint) +
       join(1, 3, slim ? -12 : 45, coral),
   )
   if (!slim) {
     add(
-      pathD('M196 82V285', line, 1, 0.65, 'stroke-dasharray="3 7"') +
-        pathD('M471 53V314', line, 1, 0.65, 'stroke-dasharray="3 7"'),
+      pathD('M196 82V285', rim, 1, 1, 'stroke-dasharray="3 7"') +
+        pathD('M471 53V314', rim, 1, 1, 'stroke-dasharray="3 7"'),
     )
   }
   const items = [
-    [p, 'Pressure', violet, 'funnel', 1],
-    [s, 'Survivor', white, 'dna', 0],
+    [p, 'Pressure', lilac, 'funnel', 1],
+    [s, 'Survivor', solid, 'dna', 0],
     [b, 'Benefit', mint, 'shield-check', 2],
     [c, 'Cost', coral, 'scale', 1],
   ]
@@ -268,7 +256,7 @@ function drawSelection({ data, notes, W, slim, add, height, describe, grad, part
         which,
         col,
         orb(x, y, r, word, col, sym, i === 1 ? (slim ? 19 : 22) : slim ? 15.7 : 16.5) +
-          ftext(x, sub, desc.toUpperCase(), 14, col, 710, 'middle', 2 * r + 14, 'letter-spacing="1.35"'),
+          ftext(x, sub, desc, 15.5, grey, 500, 'middle', 2 * r + 14),
       ),
     )
   }
@@ -280,7 +268,9 @@ function drawSelection({ data, notes, W, slim, add, height, describe, grad, part
 }
 
 function drawSources({ data, notes, W, slim, add, height, describe, part, wire, orb, grad }) {
-  const { mint, cyan, violet, coral, white, grey, line, ground } = ink
+  const { coral, solid, turquoise, orange, lilac, mint, text, line, ground } = ink
+  // One source repeats itself in one color. Checks that stand on their own each have theirs.
+  const own = [turquoise, orange, lilac]
   const [, claim, shared, ...checks] = data
   const h = slim ? 485 : 425,
     center = slim ? 111 : 110,
@@ -292,8 +282,8 @@ function drawSources({ data, notes, W, slim, add, height, describe, part, wire, 
     right = slim ? 349 : 614
   const r = slim ? 58 : 70,
     f = slim ? 15.7 : 17
-  add(ftext(6, 17, 'ONE SHARED SOURCE', 14, coral, 710, 'start', 240, 'letter-spacing="1.3"'))
-  add(ftext(6, cy - gap - 45, 'INDEPENDENT CHECKS', 14, mint, 710, 'start', 240, 'letter-spacing="1.3"'))
+  add(ftext(6, 17, 'One shared source', 15.5, text, 600, 'start', 240))
+  add(ftext(6, cy - gap - 45, 'Independent checks', 15.5, text, 600, 'start', 240))
   add(pathD(`M6 ${cy - gap - 76}H${W - 6}`, line))
   for (let i = 0; i < 3; i++) {
     const off = i - 1,
@@ -308,10 +298,10 @@ function drawSources({ data, notes, W, slim, add, height, describe, part, wire, 
       ),
     )
     add(
-      fRect(mid - 11, y - 13, 22, 26, '#1c344b', 3, `stroke="${coral}" stroke-width="1.3"`) +
+      fRect(mid - 11, y - 13, 22, 26, ground, 6, `stroke="${toned(coral, 'l')}" stroke-width="1.3"`) +
         fIcon(mid, y, 'align-left', 16, coral),
     )
-    const color = [cyan, violet, mint][i],
+    const color = own[i],
       ys = cy + gap * off
     const bx = slim ? 162 : 211
     add(wire([i + 2, 5], curveRibbon(bx, ys, right, cy + off * 19, slim ? 13 : 19, color, 0.71)))
@@ -330,13 +320,13 @@ function drawSources({ data, notes, W, slim, add, height, describe, part, wire, 
       'Repeated claim · ' + claim,
       notes[0],
       0,
-      white,
-      orb(right, center, r, claim, white, 'users', f),
+      solid,
+      orb(right, center, r, claim, solid, 'users', f),
     ),
   )
   for (let i = 0; i < 3; i++) {
     const y = cy + (i - 1) * gap,
-      color = [cyan, violet, mint][i],
+      color = own[i],
       bx = slim ? 162 : 211
     add(
       part(
@@ -344,9 +334,9 @@ function drawSources({ data, notes, W, slim, add, height, describe, part, wire, 
         notes[2],
         2,
         color,
-        fRect(4, y - gap / 2 + 5, bx - 9, gap - 10, 'transparent', 5, 'class="rim"') +
-          multi(bx - 19, y, checks[i], bx - 27, slim ? 16 : 17, white, 610, 'end') +
-          dot(bx, y, slim ? 9 : 11, color, 'stroke="#0a1c2e" stroke-width="3"'),
+        fRect(4, y - gap / 2 + 5, bx - 9, gap - 10, 'transparent', 12, 'class="rim"') +
+          multi(bx - 19, y, checks[i], bx - 27, slim ? 16 : 17, text, 500, 'end') +
+          dot(bx, y, slim ? 9 : 11, color, `stroke="${ground}" stroke-width="3"`),
       ),
     )
   }
@@ -376,33 +366,33 @@ const shareFor = (a) => a.share ?? shareStart
 const reachOf = (share, size) => 1 - (1 - share / 100) ** size
 const reachLabel = (value) => (value > 0.995 ? 'Over 99%' : Math.round(value * 100) + '%')
 function drawMinority({ a, c, data, notes, W, slim, alt, add, height, describe, grad, part, wire }) {
-  const { mint, cyan, gold, white, text, grey, line } = ink
+  const { orange, blue, mint, text, grey, line, rim, ground } = ink
   const [, few, rest, event, unit, way, whatIf] = data,
     [one, many] = unit.split('~'),
     share = shareFor(a)
   const size = slim ? 16 : 17,
     own = (j, fallback) => (!c && notes[j].trim() ? plain(notes[j], 34) : fallback),
     roles = [
-      ['Won’t bend', own(0, few), gold],
-      ['Hardly mind', own(1, rest), cyan],
+      ['Won’t bend', own(0, few), orange],
+      ['Hardly mind', own(1, rest), blue],
       ['Way out', own(2, way), mint],
-    ].map((role) => [...role, wrapWords(role[1], W / 3 - 16, size, 650)]),
+    ].map((role) => [...role, wrapWords(role[1], W / 3 - 16, size, 500)]),
     longer = Math.max(0, ...roles.map((role) => role[3].length - 2)) * size * 1.24
-  const title = slim ? wrapWords(event, W - 14, 17, 650) : [event],
+  const title = slim ? wrapWords(event, W - 14, 17, 600) : [event],
     rowY = (slim ? 357 : 341) + (title.length - 1) * 21,
-    H = Math.ceil(rowY + (slim ? 71 : 68) + longer),
+    H = Math.ceil(rowY + (slim ? 79 : 76) + longer),
     y0 = (slim ? 74 : 72) + (title.length - 1) * 21,
     y1 = y0 + (slim ? 136 : 138),
     x0 = slim ? 44 : 54,
     first = slim ? 78 : 122,
     last = W - (slim ? 54 : 78)
   height(H)
-  title.forEach((row, j) => add(ftext(6, 23 + j * 21, row, slim ? 17 : 18, text, 650, 'start', W - 12)))
+  title.forEach((row, j) => add(ftext(6, 23 + j * 21, row, slim ? 17 : 18, text, 600, 'start', W - 12)))
   const level = (value) => round(y1 - value * (y1 - y0)),
     spot = (step) => round(first + ((last - first) * step) / (groupSizes.length - 1))
   for (const [j, mark] of ['0%', '50%', '100%'].entries()) {
-    add(pathD(`M${x0} ${level(j / 2)}H${W - 4}`, line, 1, 1, j ? 'stroke-dasharray="4 5"' : ''))
-    add(ftext(x0 - 9, level(j / 2) + 5, mark, slim ? 13.5 : 14.5, grey, 540, 'end', x0 - 10))
+    add(pathD(`M${x0} ${level(j / 2)}H${W - 4}`, j ? line : rim))
+    add(ftext(x0 - 9, level(j / 2) + 5, mark, slim ? 13.5 : 14.5, grey, 500, 'end', x0 - 10))
   }
   // Each stop on the axis is four times the last, so the curve is exact between them.
   const curve = Array.from({ length: 37 }, (_, j) => j / 12).map((step) => [
@@ -415,9 +405,9 @@ function drawMinority({ a, c, data, notes, W, slim, alt, add, height, describe, 
     wire(
       [0, 2],
       alt
-        ? pathD(spread, gold, 1.6, 0.5, 'stroke-dasharray="3 7"') + pathD(together, gold, 3.7)
-        : `<path d="${spread}V${y1}H${first}Z" fill="${grad(gold, gold, true, 0.3, 0.02)}"/>` +
-            pathD(spread, gold, 3.7, 1, 'stroke-linejoin="round"'),
+        ? pathD(spread, orange, 1.6, 0.7, 'stroke-dasharray="3 7"') + pathD(together, orange, 3.4)
+        : `<path d="${spread}V${y1}H${first}Z" fill="${grad(orange, orange, true, 0.42, 0.04)}"/>` +
+            pathD(spread, orange, 3.4, 1, 'stroke-linejoin="round"'),
     ),
   )
   const pitch = slim ? 7 : 7.4,
@@ -432,15 +422,15 @@ function drawMinority({ a, c, data, notes, W, slim, alt, add, height, describe, 
     for (let k = 0; k < group; k++) {
       const px = round(x + ((k % side) - (side - 1) / 2) * pitch),
         py = round(mid + (Math.floor(k / side) - (side - 1) / 2) * pitch)
-      if (alt) firm += dot(px, py, 2.7, gold)
-      else if (k === at) firm += dot(px, py, 7.5, gold, 'opacity=".22"') + dot(px, py, 3.7, gold)
-      else crowd += dot(px, py, 2.5, cyan, 'opacity=".62"')
+      if (alt) firm += dot(px, py, 2.8, toned(orange, 'l'))
+      else if (k === at) firm += dot(px, py, 7.5, orange, 'opacity=".45"') + dot(px, py, 3.7, toned(orange, 'l'))
+      else crowd += dot(px, py, 2.7, blue)
     }
     if (crowd) add(wire([1], crowd))
     add(wire([0], firm))
     const inner = j > 0 && j < groupSizes.length - 1
     add(
-      dot(x, level(value), 6, gold, `stroke="${ink.ground}" stroke-width="2.2"`) +
+      dot(x, level(value), 7, toned(orange, 'l'), `stroke="${ground}" stroke-width="2.5"`) +
         (alt && inner
           ? ''
           : ftext(
@@ -448,8 +438,8 @@ function drawMinority({ a, c, data, notes, W, slim, alt, add, height, describe, 
               level(value) - 14,
               reachLabel(value),
               slim ? 17 : 19,
-              white,
-              740,
+              text,
+              600,
               j && !alt ? 'end' : 'middle',
             )) +
         ftext(
@@ -458,7 +448,7 @@ function drawMinority({ a, c, data, notes, W, slim, alt, add, height, describe, 
           group + ' ' + (group === 1 ? one : many),
           slim ? 14 : 15,
           grey,
-          560,
+          500,
           'middle',
           (last - first) / 3 - 6,
         ),
@@ -480,21 +470,11 @@ function drawMinority({ a, c, data, notes, W, slim, alt, add, height, describe, 
           W / 3 - 8,
           H - rowY + 13,
           'transparent',
-          6,
-          'class="rim" opacity=".7"',
+          12,
+          'class="rim"',
         ) +
-          ftext(
-            x,
-            rowY + 3,
-            label.toUpperCase(),
-            slim ? 13 : 14,
-            shade,
-            700,
-            'middle',
-            W / 3 - 12,
-            'letter-spacing="1.2"',
-          ) +
-          multi(x, rowY + 29 + ((rows.length - 1) / 2) * size * 1.24, rows, W / 3 - 16, size, text, 650),
+          tag(x, rowY + 3, label, shade) +
+          multi(x, rowY + 33 + ((rows.length - 1) / 2) * size * 1.24, rows, W / 3 - 16, size, text, 500),
       ),
     )
   }
@@ -534,7 +514,7 @@ function evenChance(a) {
 function shareSlider(a) {
   const share = shareFor(a),
     few = (cases[a.caseId]?.figures[lensAt.minority] || ownFigures.minority)[1]
-  return `<div class="costControls shareControls"><div class="row"><strong>Example share</strong><button class="link push" onclick="resetShare()">${icon('rotate-ccw')}Reset</button></div><div class="costInputs"><label class="moneySlide"><span>${esc(few)}<b data-preview="share">${share} in 100</b></span><input type="range" min="1" max="25" step="1" aria-label="Example share · ${esc(few)}, out of 100" value="${share}" oninput="shiftShare(this)"></label></div><p class="sensitivity">${esc(evenChance(a))}</p></div>`
+  return `<div class="costControls shareControls"><div class="row"><strong>Example share</strong><button class="link push" onclick="resetShare()">${icon('rotate-ccw')}Reset</button></div><div class="costInputs"><label class="moneySlide"><span>${esc(few)}<b data-preview="share">${share} in 100</b></span><input type="range" min="1" max="25" step="1" aria-label="Example share · ${esc(few)}, out of 100" value="${share}" style="--p:${round(((share - 1) / 24) * 100)}" oninput="shiftShare(this)"></label></div><p class="sensitivity">${esc(evenChance(a))}</p></div>`
 }
 function resetShare() {
   delete current.share
@@ -543,7 +523,10 @@ function resetShare() {
   const box = liveFigure()
   drawFigure(box, { prefix: box.id === 'currentFigure' ? 'live' : 'wide' })
 }
+const fillTrack = (input) =>
+  input.style.setProperty('--p', round((100 * (input.value - input.min)) / (input.max - input.min)))
 function shiftShare(input) {
+  fillTrack(input)
   const box = liveFigure()
   current.share = Number(input.value)
   saveWork()
@@ -552,7 +535,7 @@ function shiftShare(input) {
   redrawPlot(box)
 }
 function drawDao({ data, notes, W, slim, alt, add, height, describe, grad, part, wire, orb }) {
-  const { mint, cyan, violet, coral, white, grey, line } = ink
+  const { mint, lilac, solid, text, grey, ground, rim } = ink
   const [, natural, gain, forced, cost, test, whatIf] = data
   const H = slim ? 484 : 355,
     levels = slim ? [84, 240, 394] : [86, 271],
@@ -562,7 +545,7 @@ function drawDao({ data, notes, W, slim, alt, add, height, describe, grad, part,
   height(H)
   const paths = [
     [natural, gain, 'Organic', mint, 'leaf', 0],
-    [forced, cost, 'Sustained by pressure', violet, 'scale', 1],
+    [forced, cost, 'Sustained by pressure', lilac, 'scale', 1],
   ]
   const yTarget = slim ? 396 : 178,
     r = slim ? 66 : 76
@@ -603,30 +586,20 @@ function drawDao({ data, notes, W, slim, alt, add, height, describe, grad, part,
       inactive = alt && j === 1
     const lead = slim ? 3 : 12
     const x0 = slim ? 113 : 156
-    const titleY = slim ? y - 47 : y - 58
+    const titleY = slim ? y - 48 : y - 53
     const graphic =
-      fRect(lead, y - 34, x0 - 4, 69, '#0e2438', 9, `stroke="${c}" stroke-opacity=".5" class="rim"`) +
-      ftext(
-        lead,
-        titleY,
-        (inactive ? 'Pressure removed' : role).toUpperCase(),
-        slim ? 13.5 : 14.5,
-        c,
-        710,
-        'start',
-        slim ? 217 : 270,
-        'letter-spacing="1.1"',
-      ) +
-      multi(lead + x0 / 2 - 2, y, start, x0 - 16, slim ? 15.5 : 17, white, 660) +
-      fRect(x2 - 4, y - 64, 9, 56, c, 3) +
+      fRect(lead, y - 34, x0 - 4, 69, ground, 14, `stroke="${toned(c, 'l')}" stroke-width="1.5" class="rim"`) +
+      tag(lead, titleY, inactive ? 'Pressure removed' : role, c, 14, 'start') +
+      multi(lead + x0 / 2 - 2, y, start, x0 - 16, slim ? 15.5 : 17, text, 500) +
+      fRect(x2 - 4, y - 64, 9, 56, c, 4) +
       multi(
         slim ? 242 : x2,
         y + 22,
         inactive ? 'Recheck need' : end,
         slim ? 131 : 168,
         slim ? 16 : 17,
-        inactive ? grey : white,
-        650,
+        inactive ? grey : text,
+        500,
       )
     add(
       part(
@@ -643,11 +616,11 @@ function drawDao({ data, notes, W, slim, alt, add, height, describe, grad, part,
       'Trial · ' + test,
       notes[2],
       2,
-      white,
-      orb(x3, yTarget, r, test, white, 'waves', slim ? 16 : 17) +
+      solid,
+      orb(x3, yTarget, r, test, solid, 'waves', slim ? 16 : 17) +
         (!slim
-          ? ftext(x3, yTarget + r + 28, 'SMALL TEST', 14, white, 710, 'middle', 145, 'letter-spacing="1"')
-          : ftext(9, yTarget + 5, 'SMALL TEST', 14, white, 710, 'start', 113, 'letter-spacing="1"')),
+          ? ftext(x3, yTarget + r + 28, 'Small test', 15.5, grey, 500, 'middle', 145)
+          : ftext(9, yTarget + 5, 'Small test', 15.5, grey, 500, 'start', 113)),
     ),
   )
   describe({
@@ -657,7 +630,7 @@ function drawDao({ data, notes, W, slim, alt, add, height, describe, grad, part,
   })
 }
 function drawPayments({ data, notes, W, slim, add, height, describe, part, wire, orb, grad }) {
-  const { mint, cyan, violet, coral, white, grey, line, black, gold } = ink
+  const { blue, solid, mint, lilac, coral, orange, text, line, ground } = ink
   const [, payer, vendor, service, cost, extra, resist] = data,
     H = slim ? 516 : 382
   height(H)
@@ -668,8 +641,8 @@ function drawPayments({ data, notes, W, slim, add, height, describe, part, wire,
     r1 = slim ? 62 : 68,
     r2 = slim ? 76 : 86
   const width = slim ? 13 : 20
-  add(wire([0, 1], flowArrow(x, y, x2, y2, -4, cyan, width, 0.9, r2 + 9, r1 - 1)))
-  const cols = [mint, violet, coral]
+  add(wire([0, 1], flowArrow(x, y, x2, y2, -4, blue, width, 0.9, r2 + 9, r1 - 1)))
+  const cols = [mint, lilac, coral]
   const names = [service, cost, extra]
   for (let i = 0; i < 3; i++) {
     const color = cols[i],
@@ -686,11 +659,11 @@ function drawPayments({ data, notes, W, slim, add, height, describe, part, wire,
       [1, 4, 5],
       pathD(
         `M${slim ? 348 : 537} ${slim ? 351 : 253} Q${slim ? 348 : 536} ${base} ${slim ? 260 : 435} ${base} H${x + 45} Q${x} ${base} ${x} ${base - 40} V${y + r1 + 13}`,
-        gold,
+        orange,
         2,
-        0.75,
+        1,
         'stroke-dasharray="6 6"',
-      ) + `<path d="M${x} ${y + r1 + 6}l-6 12h12Z" fill="${gold}"/>`,
+      ) + `<path d="M${x} ${y + r1 + 6}l-6 12h12Z" fill="${toned(orange, 'l')}"/>`,
     ),
   )
   add(
@@ -698,8 +671,8 @@ function drawPayments({ data, notes, W, slim, add, height, describe, part, wire,
       'Payer · ' + payer,
       notes[0],
       0,
-      cyan,
-      orb(x, y, r1, payer, cyan, 'hand-coins', slim ? 15.5 : 16.5),
+      blue,
+      orb(x, y, r1, payer, blue, 'hand-coins', slim ? 15.5 : 16.5),
     ),
   )
   add(
@@ -707,8 +680,8 @@ function drawPayments({ data, notes, W, slim, add, height, describe, part, wire,
       'Recipient · ' + vendor,
       notes[0],
       0,
-      white,
-      orb(x2, y2, r2, vendor, white, 'landmark', slim ? 16 : 18),
+      solid,
+      orb(x2, y2, r2, vendor, solid, 'landmark', slim ? 16 : 18),
     ),
   )
   for (let i = 0; i < 3; i++) {
@@ -722,17 +695,17 @@ function drawPayments({ data, notes, W, slim, add, height, describe, part, wire,
           dy - 33,
           128,
           87,
-          '#102941',
-          10,
-          `stroke="${color}" stroke-opacity=".55" class="rim"`,
+          ground,
+          14,
+          `stroke="${line}" class="rim"`,
         ) +
-        fRect(dx - 12, dy - 44, 24, 8, color, 2) +
-        ftext(dx, dy - 9, role.toUpperCase(), 13.5, color, 690) +
-        multi(dx, dy + 20, names[i], 115, 15.7, white, 630)
-      : fRect(dx - 4, dy - 28, 8, 56, color, 2) +
-        fRect(dx + 6, dy - 37, 174, 74, 'transparent', 4, 'class="rim"') +
-        ftext(dx + 19, dy - 13, role.toUpperCase(), 13.5, color, 710, 'start', 153, 'letter-spacing="1"') +
-        multi(dx + 19, dy + 15, names[i], 156, 17, white, 640, 'start')
+        fRect(dx - 12, dy - 44, 24, 8, color, 3) +
+        tag(dx, dy - 9, role, color, 13.5) +
+        multi(dx, dy + 24, names[i], 115, 15.7, text, 500)
+      : fRect(dx - 4, dy - 28, 8, 56, color, 4) +
+        fRect(dx + 6, dy - 40, 174, 80, 'transparent', 12, 'class="rim"') +
+        tag(dx + 17, dy - 16, role, color, 13.5, 'start') +
+        multi(dx + 19, dy + 17, names[i], 156, 17, text, 500, 'start')
     add(part(role + ' · ' + names[i], notes[i === 2 ? 0 : 1], i === 2 ? 0 : 1, color, wrap))
   }
   const cx = slim ? 210 : 312
@@ -741,18 +714,10 @@ function drawPayments({ data, notes, W, slim, add, height, describe, part, wire,
       'Possible resistance · ' + resist,
       notes[2],
       2,
-      gold,
-      fRect(
-        cx - 110,
-        base - 32,
-        220,
-        67,
-        '#192a38',
-        10,
-        `stroke="${gold}" stroke-opacity=".54" class="rim"`,
-      ) +
-        ftext(cx, base - 7, 'POSSIBLE RESISTANCE', 13, gold, 720, 'middle', 207, 'letter-spacing=".8"') +
-        ftext(cx, base + 17, resist, 17, white, 665, 'middle', 205),
+      orange,
+      fRect(cx - 110, base - 33, 220, 69, ground, 14, `stroke="${line}" class="rim"`) +
+        tag(cx, base - 8, 'Possible resistance', orange, 13.5) +
+        ftext(cx, base + 22, resist, 17, text, 500, 'middle', 205),
     ),
   )
   describe({
@@ -763,7 +728,7 @@ function drawPayments({ data, notes, W, slim, add, height, describe, part, wire,
 }
 
 function drawLocal({ a, data, notes, W, slim, add, height, describe, part, wire, orb }) {
-  const { mint, cyan, violet, coral, white, grey, line } = ink
+  const { turquoise, orange, lilac, solid, mint, text, grey, line, rim } = ink
   const [, subject, ...views] = data,
     H = slim ? 501 : 375
   height(H)
@@ -779,12 +744,12 @@ function drawLocal({ a, data, notes, W, slim, add, height, describe, part, wire,
         [606, 84, 65],
         [564, 294, 66],
       ]
-  const cols = [cyan, mint, violet]
+  const cols = [turquoise, orange, lilac]
   const [xx, yy, rr] = center
   const extra = slim ? 104 : 140
   add(
-    dot(xx, yy, extra, 'none', 'stroke="#33536a" stroke-dasharray="3 7"') +
-      dot(xx, yy, extra + 24, 'none', 'stroke="#22435d" stroke-width="1" opacity=".8"'),
+    dot(xx, yy, extra, 'none', `stroke="${rim}" stroke-dasharray="3 7"`) +
+      dot(xx, yy, extra + 24, 'none', `stroke="${line}"`),
   )
   for (const [j, [x, y, r]] of pts.entries()) {
     add(
@@ -797,11 +762,11 @@ function drawLocal({ a, data, notes, W, slim, add, height, describe, part, wire,
       col = cols[j]
     const label = slim
       ? j === 2
-        ? multi(349, 426, observed, 111, 16, col, 650)
-        : multi(j ? 356 : 65, 181, observed, 108, 16, col, 650)
+        ? multi(349, 426, observed, 111, 16, col, 600)
+        : multi(j ? 356 : 65, 181, observed, 108, 16, col, 600)
       : j === 2
-        ? multi(400, y + 42, observed, 140, 16.5, col, 650)
-        : multi(x, y + r + 29, observed, 198, 16.5, col, 650)
+        ? multi(400, y + 42, observed, 140, 16.5, col, 600)
+        : multi(x, y + r + 29, observed, 198, 16.5, col, 600)
     add(
       part(
         who + ' · ' + observed,
@@ -817,21 +782,21 @@ function drawLocal({ a, data, notes, W, slim, add, height, describe, part, wire,
       'Before a change · ' + subject,
       notes[2],
       2,
-      white,
-      orb(xx, yy, rr, subject, white, 'fingerprint', slim ? 17 : 20),
+      solid,
+      orb(xx, yy, rr, subject, solid, 'fingerprint', slim ? 17 : 20),
     ),
   )
   if (!slim)
     add(
-      ftext(35, 292, 'LOCAL REVIEW', 13.5, grey, 655, 'start', 160, 'letter-spacing="1.3"') +
+      ftext(35, 292, 'Local review', 15.5, grey, 500, 'start', 160) +
         fIcon(46, 318, a.verified ? 'circle-check' : 'circle-dashed', 22, a.verified ? mint : grey) +
         ftext(
           65,
           324,
           a.verified ? 'Checked locally' : 'Pending',
           16,
-          a.verified ? mint : white,
-          655,
+          a.verified ? mint : text,
+          500,
           'start',
           165,
         ),
@@ -843,9 +808,9 @@ function drawLocal({ a, data, notes, W, slim, add, height, describe, part, wire,
   })
 }
 function drawConstraint({ data, notes, W, alt, slim, add, height, describe, part, wire, grad }) {
-  const { mint, cyan, blue, violet, coral, white, gold, line, grey, ground } = ink
+  const { mint, blue, coral, orange, text, line, ground } = ink
   const [, start, first, next, reward, action] = data,
-    H = slim ? 395 : 339
+    H = slim ? 405 : 350
   height(H)
   const entries = [start, first, next],
     x0 = slim ? 40 : 48,
@@ -860,16 +825,15 @@ function drawConstraint({ data, notes, W, alt, slim, add, height, describe, part
       cut = open ? 50 : 14,
       col = open ? mint : coral
     const y = cy + cut
-    const diag = fRect(x - 6, cy - 85, 12, 85 - cut, col, 4) + fRect(x - 6, y, 12, 85 - cut, col, 4)
-    const txt = alt ? (j === 1 ? 'EASED' : 'NEXT QUEUE') : j === 1 ? 'CONSTRAINT' : 'DOWNSTREAM'
+    const diag = fRect(x - 6, cy - 85, 12, 85 - cut, col, 5) + fRect(x - 6, y, 12, 85 - cut, col, 5)
+    const txt = alt ? (j === 1 ? 'Eased' : 'Next queue') : j === 1 ? 'Constraint' : 'Downstream'
     return (
-      fRect(x - 21, cy - 94, 42, 188, 'transparent', 5, 'class="rim"') +
+      fRect(x - 21, cy - 94, 42, 188, 'transparent', 12, 'class="rim"') +
       diag +
-      ftext(x, 17, txt, slim ? 13 : 14, col, 730, 'middle', slim ? 133 : 183, 'letter-spacing="1"') +
-      multi(x, slim ? 51 : 45, entries[j], slim ? 135 : 190, slim ? 16 : 17.5, white, 670)
+      tag(x, 18, txt, col, slim ? 13.5 : 14) +
+      multi(x, slim ? 54 : 49, entries[j], slim ? 135 : 190, slim ? 16 : 17.5, text, 500)
     )
   }
-  const cols = [violet, cyan, mint]
   const narrow = alt ? [42, 9] : [9, 42]
   for (let j = 0; j < 21; j++) {
     const off = j / 10 - 1,
@@ -881,52 +845,41 @@ function drawConstraint({ data, notes, W, alt, slim, add, height, describe, part
     const right = stop - x2,
       dx = round((x2 - x1) / 2)
     const d = `M12 ${s}C${x1 - 65} ${s} ${x1 - 62} ${aa} ${x1} ${aa}S${x1 + dx - 40} ${mid} ${x1 + dx} ${mid} S${x2 - 51} ${bb} ${x2} ${bb} S${stop - right * 0.39} ${end} ${stop} ${end}`
-    const col = cols[Math.floor(j / 7)]
-    add(wire([0, 1, 2], pathD(d, col, slim ? 2 : 2.6, 0.59 + (j % 7) * 0.043)))
+    add(wire([0, 1, 2], pathD(d, blue, slim ? 1.8 : 2.2, 0.4 + (j % 3) * 0.16)))
   }
   for (let j = 0; j < 5; j++) {
     const x = tc - 15 - j * (slim ? 11 : 15)
     for (let p = -j; p <= j; p += 2)
-      add(dot(x, cy + p * (slim ? 6 : 8), slim ? 3.5 : 4.7, gold, `stroke="#153047" stroke-width=".85"`))
+      add(dot(x, cy + p * (slim ? 6 : 8), slim ? 3.8 : 5, orange, `stroke="${ground}" stroke-width="1.2"`))
   }
   add(
     part(
       'Incoming · ' + start,
       notes[0],
       0,
-      cyan,
-      fRect(1, 0, slim ? 101 : 163, 72, 'transparent', 4, 'class="rim"') +
-        ftext(
-          x0 + 10,
-          17,
-          'INCOMING',
-          slim ? 13 : 14,
-          cyan,
-          730,
-          'middle',
-          slim ? 92 : 101,
-          'letter-spacing="1"',
-        ) +
-        multi(x0 + 10, slim ? 51 : 45, start, slim ? 100 : 109, slim ? 15 : 16, white, 660),
+      blue,
+      fRect(1, 1, slim ? 101 : 115, 74, 'transparent', 12, 'class="rim"') +
+        tag(x0 + 10, 18, 'Incoming', blue, slim ? 13.5 : 14) +
+        multi(x0 + 10, slim ? 54 : 49, start, slim ? 100 : 109, slim ? 15 : 16, text, 500),
     ),
   )
   add(part('First constraint · ' + first, notes[0], 0, alt ? mint : coral, gate(x1, 1)))
   add(part('Possible next queue · ' + next, notes[2], 2, alt ? coral : mint, gate(x2, 2)))
-  const y = H - (slim ? 98 : 68)
+  const y = H - (slim ? 104 : 76)
   add(pathD(`M4 ${y - 6}H${W - 4}`, line))
   for (const [j, m] of [reward, action].entries()) {
     const x = W * (0.25 + j * 0.5),
-      lbl = j === 0 ? 'INCENTIVE' : 'CHANGE TO TEST',
-      co = j ? mint : gold
+      lbl = j === 0 ? 'Incentive' : 'Change to test',
+      co = j ? mint : orange
     add(
       part(
         (j ? 'Change · ' : 'Incentive · ') + m,
         notes[j ? 2 : 1],
         j ? 2 : 1,
         co,
-        fRect((W * j) / 2 + 3, y, W / 2 - 6, H - y - 3, 'transparent', 5, 'class="rim"') +
-          ftext(x, y + 21, lbl, 14, co, 700, 'middle', W / 2 - 12, 'letter-spacing="1"') +
-          multi(x, y + (slim ? 54 : 48), m, W / 2 - 20, slim ? 16 : 17, white, 645),
+        fRect((W * j) / 2 + 3, y, W / 2 - 6, H - y - 3, 'transparent', 12, 'class="rim"') +
+          tag(x, y + 20, lbl, co) +
+          multi(x, y + (slim ? 59 : 53), m, W / 2 - 20, slim ? 16 : 17, text, 500),
       ),
     )
   }
@@ -1003,7 +956,7 @@ function costText(a) {
   )
 }
 function drawCosts({ a, data, notes, W, slim, add, height, describe, grad, part, wire }) {
-  const { mint, cyan, violet, coral, white, line, grey, ground, gold } = ink
+  const { blue, mint, coral, orange, text, grey, line, rim, ground } = ink
   const [, old, nw, base, setup, metric, stop] = data
   const { initial, running, total, net, breakeven, when } = computeScenario(a)
   const H = slim ? 340 : 295
@@ -1015,9 +968,8 @@ function drawCosts({ a, data, notes, W, slim, add, height, describe, grad, part,
     m = Math.ceil(Math.max(1000, total) / 500) * 500
   const x = (year) => x0 + ((x1 - x0) * year) / 10,
     y = (cost) => round(y1 - (cost / m) * (y1 - y0))
-  const col = mint
   for (const [i, name] of [old, nw].entries()) {
-    const shade = i ? col : violet
+    const shade = i ? mint : blue
     const px = slim ? 8 : 7 + i * 264,
       py = slim ? 18 + i * 33 : 19
     add(
@@ -1026,13 +978,13 @@ function drawCosts({ a, data, notes, W, slim, add, height, describe, grad, part,
         notes[i ? 1 : 0],
         i ? 1 : 0,
         shade,
-        fRect(px - 4, py - 15, slim ? 220 : 254, 30, 'transparent', 5, 'class="rim"') +
+        fRect(px - 4, py - 16, slim ? 220 : 254, 32, 'transparent', 10, 'class="rim"') +
           pathD(`M${px} ${py}h21`, shade, 3.8) +
-          ftext(px + 32, py + 5, name, slim ? 16 : 17, white, 660, 'start', slim ? 175 : 211),
+          ftext(px + 32, py + 5, name, slim ? 16 : 17, text, 500, 'start', slim ? 175 : 211),
       ),
     )
   }
-  add(ftext(W - 10, slim ? 20 : 23, '10-YEAR GAP', 13.5, grey, 700, 'end', 164, 'letter-spacing="1.25"'))
+  add(ftext(W - 10, slim ? 20 : 23, '10-year gap', 15, grey, 500, 'end', 164))
   add(
     ftext(
       W - 10,
@@ -1040,15 +992,15 @@ function drawCosts({ a, data, notes, W, slim, add, height, describe, grad, part,
       net === 0 ? 'Equal costs' : Math.abs(net) + (net > 0 ? ' less' : ' more'),
       22,
       net < 0 ? coral : mint,
-      740,
+      600,
       'end',
       183,
     ),
   )
-  add(ftext(5, y0 - 20, 'Total cost units', 15, grey, 560, 'start'))
+  add(ftext(5, y0 - 20, 'Total cost units', 15, grey, 500, 'start'))
   for (let i = 0; i <= m; i += m <= 1000 ? 250 : 500) {
-    add(pathD(`M${x0} ${y(i)}H${x1}`, line, 1, 1, i ? 'stroke-dasharray="4 5"' : ''))
-    add(ftext(x0 - 10, y(i) + 5, numberLabel(i), 14.5, grey, 535, 'end', x0 - 12))
+    add(pathD(`M${x0} ${y(i)}H${x1}`, i ? line : rim))
+    add(ftext(x0 - 10, y(i) + 5, numberLabel(i), 14.5, grey, 500, 'end', x0 - 12))
   }
   for (let j = 0; j <= 10; j += 2)
     add(
@@ -1058,13 +1010,13 @@ function drawCosts({ a, data, notes, W, slim, add, height, describe, grad, part,
         j === 0 ? 'Today' : j === 10 ? 'Year 10' : j,
         14.5,
         grey,
-        545,
+        500,
         !j ? 'start' : j === 10 ? 'end' : 'middle',
       ),
     )
   const p = `M${x0} ${y(0)}L${x1} ${y(1000)}L${x1} ${y(total)}L${x0} ${y(initial)}Z`
-  add(`<path d="${p}" fill="${grad(violet, net >= 0 ? mint : coral, false, 0.15, 0.29)}"/>`)
-  add(wire([0], pathD(`M${x0} ${y(0)}L${x1} ${y(1000)}`, violet, 3.5) + dot(x1, y(1000), 5, violet)))
+  add(`<path d="${p}" fill="${grad(blue, net >= 0 ? mint : coral, false, 0.12, 0.4)}"/>`)
+  add(wire([0], pathD(`M${x0} ${y(0)}L${x1} ${y(1000)}`, blue, 3.5) + dot(x1, y(1000), 5, toned(blue, 'l'))))
   add(
     wire(
       [1],
@@ -1074,16 +1026,15 @@ function drawCosts({ a, data, notes, W, slim, add, height, describe, grad, part,
         3.5,
         1,
         initial === 0 && running === 100 ? 'stroke-dasharray="8 8"' : '',
-      ) + dot(x1, y(total), 5, mint),
+      ) + dot(x1, y(total), 5, toned(mint, 'l')),
     ),
   )
   if (breakeven > 0 && breakeven <= 10) {
     const px = x(breakeven),
       py = y(breakeven * 100)
     add(
-      pathD(`M${px} ${py}V${y1}`, gold, 1.3, 0.77, 'stroke-dasharray="4 5"') +
-        dot(px, py, 12, gold, 'opacity=".17"') +
-        dot(px, py, 5.5, gold, 'stroke="#112539" stroke-width="1.5"'),
+      pathD(`M${px} ${py}V${y1}`, orange, 1.4, 1, 'stroke-dasharray="4 5"') +
+        dot(px, py, 7.5, orange, `stroke="${ground}" stroke-width="2.5"`),
     )
   }
   describe({
@@ -1102,7 +1053,7 @@ function costSliders(a) {
   ]
     .map(
       ([key, title, max]) =>
-        `<label class="moneySlide"><span>${title}<b data-preview="${key}">${calc[key]}</b></span><input type="range" min="0" max="${max}" step="${key === 'carry' ? 0.5 : 5}" aria-label="Alternative cost · ${title}" value="${calc[key]}" data-cost="${key}" oninput="shiftCost(this)"></label>`,
+        `<label class="moneySlide"><span>${title}<b data-preview="${key}">${calc[key]}</b></span><input type="range" min="0" max="${max}" step="${key === 'carry' ? 0.5 : 5}" aria-label="Alternative cost · ${title}" value="${calc[key]}" style="--p:${round((100 * calc[key]) / max)}" data-cost="${key}" oninput="shiftCost(this)"></label>`,
     )
     .join('')}</div><p class="sensitivity">${esc(sensitivity(a))}</p></div>`
 }
@@ -1114,6 +1065,7 @@ function resetCosts() {
   drawFigure(box, { prefix: box.id === 'currentFigure' ? 'live' : 'wide' })
 }
 function shiftCost(input) {
+  fillTrack(input)
   const key = input.dataset.cost
   const box = liveFigure()
   current.scenario = { ...scenarioFor(current), [key]: Number(input.value) }
@@ -1124,30 +1076,21 @@ function shiftCost(input) {
 }
 
 function drawConclusion({ a, c, W, slim, height, add, describe, part, wire, orb, grad }) {
-  const { mint, cyan, blue, violet, white, line, grey, ground, gold } = ink
+  const { yellow, text, grey, ground } = ink
   const H = slim ? 495 : 403
   height(H)
   const sum = conclusionFor(a)
-  const groups = [
-    {
-      name: 'Persistence',
-      color: cyan,
-      lenses: ['lindy', 'selection', 'minority', 'daoist'],
-      message: c && !isChanged(a, lensAt.lindy) ? c.answers[2] : a.answers[2] || sum.reason,
-    },
-    {
-      name: 'Evidence',
-      color: violet,
-      lenses: ['crowds', 'tacit'],
-      message: decisionOption(a)?.observed || c?.comparison || sum.check,
-    },
-    {
-      name: 'Intervention',
-      color: mint,
-      lenses: ['extraction', 'bottlenecks', 'leverage'],
-      message: sum.points.find(([title]) => title.includes('test'))?.[1] || sum.title,
-    },
-  ].map((g) => ({ ...g, lenses: g.lenses.map((key) => lensAt[key]) }))
+  const messages = [
+    c && !isChanged(a, lensAt.lindy) ? c.answers[2] : a.answers[2] || sum.reason,
+    decisionOption(a)?.observed || c?.comparison || sum.check,
+    sum.points.find(([title]) => title.includes('test'))?.[1] || sum.title,
+  ]
+  const groups = findings.map(([name, hue, keys], j) => ({
+    name,
+    color: ink[hue],
+    lenses: keys.map((key) => lensAt[key]),
+    message: messages[j],
+  }))
   // Marks are numbered in the order they are drawn: lenses, groups, decision.
   const groupMark = lenses.length,
     decisionMark = groupMark + groups.length
@@ -1174,8 +1117,8 @@ function drawConclusion({ a, c, W, slim, height, add, describe, part, wire, orb,
         'Leverage',
       ]
     : lenses.map((t) => t[1])
-  add(ftext(4, 17, lensWord.toUpperCase() + ' LENSES', 14, grey, 700, 'start', 185, 'letter-spacing="1.25"'))
-  add(ftext(x1 + 11, 17, 'FINDINGS', 14, grey, 700, 'end', 133, 'letter-spacing="1.25"'))
+  add(ftext(4, 17, lensWord[0].toUpperCase() + lensWord.slice(1) + ' lenses', 15.5, grey, 500, 'start', 185))
+  add(ftext(x1 + 11, 17, 'Findings', 15.5, grey, 500, 'end', 133))
   for (const j of order) {
     const gi = groups.findIndex((g) => g.lenses.includes(j)),
       grp = groups[gi]
@@ -1210,15 +1153,15 @@ function drawConclusion({ a, c, W, slim, height, add, describe, part, wire, orb,
         .reverse()
         .find((t) => t.trim()) || 'This lens still has open questions.'
     const draw =
-      fRect(0, cy - rowH * 0.47, x0 + 6, rowH * 0.94, 'transparent', 5, 'class="rim"') +
+      fRect(0, cy - rowH * 0.47, x0 + 6, rowH * 0.94, 'transparent', 10, 'class="rim"') +
       fIcon(left + 9, cy, done ? lenses[i][0] : 'circle-dashed', slim ? 17 : 19, col) +
       ftext(
         left + (slim ? 24 : 29),
         cy + 5.5,
         titles[i],
-        slim ? 16.5 : 16.5,
-        done ? white : grey,
-        580,
+        16.5,
+        done ? text : grey,
+        500,
         'start',
         x0 - left - (slim ? 39 : 45),
       ) +
@@ -1228,8 +1171,8 @@ function drawConclusion({ a, c, W, slim, height, add, describe, part, wire, orb,
         9,
         width + 8,
         done ? col : ground,
-        2,
-        `stroke="${col}" stroke-width="1"`,
+        3,
+        `stroke="${toned(col, 'l')}" stroke-width="1"`,
       )
     add(part(lenses[i][1], detail, null, col, draw, { lens: i }))
   }
@@ -1243,14 +1186,14 @@ function drawConclusion({ a, c, W, slim, height, add, describe, part, wire, orb,
         g.message,
         null,
         g.color,
-        fRect(x1 - 5, y - h / 2, 10, h, g.color, 2) +
-          fRect(xx - 135, y - 16, 135, 32, g.color, 5, 'class="rim"') +
-          ftext(xx - 67.5, y + 5.7, g.name, 16.9, ground, 745, 'middle', 126),
+        fRect(x1 - 5, y - h / 2, 10, h, g.color, 4) +
+          fRect(xx - 135, y - 18, 135, 36, g.color, 11, 'class="rim"') +
+          ftext(xx - 67.5, y + 5.7, g.name, 16.9, onFill(g.color), 600, 'middle', 126),
       ),
     )
   }
   if (!slim)
-    add(part('Recommendation', sum.title, null, white, orb(x2, endY, 72, 'Decision', white, 'lightbulb', 18)))
+    add(part('Recommendation', sum.title, null, text, orb(x2, endY, 72, 'Decision', yellow, 'lightbulb', 18)))
   describe({
     type: 'decision',
     kind: 'Synthesis · ' + lensCount(a) + (a.caseId != null ? ' lenses with notes' : ' of ' + lenses.length + ' complete'),
@@ -1262,9 +1205,9 @@ function drawConclusion({ a, c, W, slim, height, add, describe, part, wire, orb,
 // Personal analyses contain open-ended notes. Show verbatim excerpts rather
 // than treating a phrase from an answer as observed numeric evidence.
 function drawInquiry({ notes, step, W, slim, height, add, describe, part, wire, orb, grad }) {
-  const { mint, cyan, violet, white, line, grey, gold, coral } = ink
+  const { turquoise, orange, lilac, coral, text, line, rim, ground } = ink
   const words = inquiryLabels[step],
-    colors = [cyan, violet, mint],
+    colors = [turquoise, orange, lilac],
     key = lensKeys[step],
     filled = notes.map((s) => !!s.trim())
   const captions = [
@@ -1325,18 +1268,18 @@ function drawInquiry({ notes, step, W, slim, height, add, describe, part, wire, 
   if (key === 'lindy' && !slim) {
     const stops = [107, 356, 611]
     const y = 297
-    add(pathD('M46 297H685', line, 2))
+    add(pathD('M46 297H685', rim, 2))
     for (let j = 0; j < 3; j++)
       add(
         dot(stops[j], y, 6, colors[j]) +
-          ftext(stops[j], 327, ['Origin', 'Stress test', 'Today'][j], 16, colors[j], 650),
+          ftext(stops[j], 327, ['Origin', 'Stress test', 'Today'][j], 16, text, 500),
       )
   }
   if (key === 'tacit') {
     const [x, y, r] = positions[1]
     add(
-      dot(x, y, r + 20, 'none', 'stroke="#345871" stroke-dasharray="3 6"') +
-        dot(x, y, r + 38, 'none', 'stroke="#234159"'),
+      dot(x, y, r + 20, 'none', `stroke="${rim}" stroke-dasharray="3 6"`) +
+        dot(x, y, r + 38, 'none', `stroke="${line}"`),
     )
   }
   for (const [i, j] of route) {
@@ -1393,13 +1336,18 @@ function drawInquiry({ notes, step, W, slim, height, add, describe, part, wire, 
   }
   for (let i = 0; i < 3; i++) {
     const [x, y, r] = positions[i],
-      text = filled[i] ? plain(notes[i], 27) : words[i]
-    const fg = filled[i] ? colors[i] : '#173446'
+      shown = filled[i] ? plain(notes[i], 27) : words[i]
     const draw = filled[i]
-      ? orb(x, y, r, text, fg, null, slim ? 15.7 : 17)
-      : dot(x, y, r, fg, `stroke="${colors[i]}" class="rim" stroke-width="1.8" stroke-dasharray="6 5"`) +
+      ? orb(x, y, r, shown, colors[i], null, slim ? 15.7 : 17)
+      : dot(
+          x,
+          y,
+          r,
+          ground,
+          `stroke="${toned(colors[i], 'l')}" class="rim" stroke-width="1.8" stroke-dasharray="6 5"`,
+        ) +
         fIcon(x, y - r * 0.36, i === 1 ? lenses[step][0] : 'circle-dashed', 24, colors[i]) +
-        multi(x, y + r * 0.18, text, r * 1.65, slim ? 15.7 : 16.5, white, 635)
+        multi(x, y + r * 0.18, shown, r * 1.65, slim ? 15.7 : 16.5, text, 500)
     add(
       part(
         words[i],
@@ -1413,7 +1361,7 @@ function drawInquiry({ notes, step, W, slim, height, add, describe, part, wire, 
             filled[i] ? words[i] : 'Open question',
             15.5,
             colors[i],
-            640,
+            600,
             'middle',
             r * 2 + 10,
           ),

@@ -45,7 +45,7 @@ function library() {
                 '<div class="row bookRow"><button class="navrow flex" onclick="resume(' +
                 j +
                 ')">' +
-                (a.caseId != null ? caseBadge(a.caseId) : icon('file-text')) +
+                (a.caseId != null ? caseBadge(a.caseId) : tile('file-text', 'var(--you)')) +
                 '<span>' +
                 esc(a.title) +
                 '<small>' +
@@ -186,83 +186,59 @@ function goStep(step) {
   rememberRoute()
   window.scrollTo(0, 0)
 }
-function workSidebar() {
-  const item = current,
-    idx = item.step,
-    count = lensCount(item)
-  return (
-    '<button class="link toAtlas" onclick="returnToMap()">' +
-    icon('arrow-left') +
-    'Back to atlas</button>' +
-    '<button class="workName" onclick="editWork(store.index)">' +
-    (item.caseId != null ? caseBadge(item.caseId) : icon('file-text')) +
-    '<h3>' +
-    esc(item.title) +
-    '</h3>' +
-    icon('pencil') +
-    '</button>' +
-    '<div class="row reportProgress"><b class="tiny">Analysis lenses</b><span class="push">' +
-    count +
-    ' / ' +
-    lenses.length +
-    '</span></div>' +
-    '<div class="progressbar"><span style="width:' +
-    round((100 * count) / lenses.length) +
-    '%"></span></div>' +
-    '<div class="lensList">' +
-    lenses
-      .map(
-        ([sym, name], j) =>
-          '<button class="lensItem ' +
-          (idx === j ? 'here' : '') +
-          '" onclick="goStep(' +
-          j +
-          ')">' +
-          icon(sym) +
-          '<span>' +
-          name +
-          '</span>' +
-          icon(
-            lensComplete(item, j) ? 'circle-check' : 'circle-dashed',
-            'data-ok="' + lensComplete(item, j) + '"',
-          ) +
-          '</button>',
-      )
-      .join('') +
-    '<div class="divline"></div><button class="lensItem ' +
-    (idx === lensAt.end ? 'here' : '') +
-    '" onclick="goStep(' +
-    lensAt.end +
-    ')">' +
-    icon('lightbulb') +
-    'Conclusion' +
-    icon('chevron-right') +
-    '</button></div>'
-  )
+// Ten steps as stations on the red line: the lenses, each in the color of the finding it feeds, and your decision.
+const stepHue = (j) =>
+  j === lensAt.end ? 'var(--you)' : `var(--${findings.find(([, , keys]) => keys.includes(lensKeys[j]))[1]})`
+const stationWire = (j, later) =>
+  `<svg class="wire ${later ? 'later' : ''}" viewBox="0 0 18 24" aria-hidden="true"><path d="${j % 2 ? 'M0 0h2a7 7 0 0 1 7 7v10a7 7 0 0 0 7 7h2' : 'M0 24h2a7 7 0 0 0 7-7V7a7 7 0 0 1 7-7h2'}"/><circle cx="0" cy="${j % 2 ? 0 : 24}" r="3.5"/><circle cx="18" cy="${j % 2 ? 24 : 0}" r="3.5"/></svg>`
+function stations(item, strip = false) {
+  const own = item.caseId == null
+  return [...lenses, ['lightbulb', 'Conclusion']]
+    .map(([sym, name], j) => {
+      const open = j < lensAt.end && !lensComplete(item, j),
+        done = own && j < lensAt.end && !open
+      return `<button class="lensItem ${j === item.step ? 'here' : ''} ${open ? 'open' : ''}" ${j === item.step ? 'aria-current="step"' : ''} onclick="goStep(${j})">${strip && j ? stationWire(j, j > item.step) : ''}<span class="tile" style="--tone:${stepHue(j)}">${icon(sym)}${done ? '<span class="tick">' + icon('check') + '</span>' : ''}</span><span class="stepName">${name}</span>${own && j < lensAt.end ? '<span class="stepState">' + (done ? 'Answered' : 'Open') + '</span>' : ''}</button>`
+    })
+    .join('')
 }
 function stepChooser() {
-  dialog('Analysis lenses', workSidebar())
+  dialog('Analysis lenses', '<div class="stepList">' + stations(current) + '</div>')
+}
+// Where you are, in the bar that stays in view.
+function stepPlace(item) {
+  const n = item.step,
+    done = lensCount(item) + ' of ' + lenses.length + ' answered'
+  return (
+    '<b>' +
+    (n === lensAt.end ? 'Conclusion' : lenses[n][1]) +
+    '</b><span>' +
+    (item.caseId == null ? done : n === lensAt.end ? 'Your decision' : 'Lens ' + (n + 1) + ' of ' + lenses.length) +
+    '</span>'
+  )
 }
 function renderWork() {
   const item = current,
     n = item.step,
-    c = cases[item.caseId]
+    c = cases[item.caseId],
+    before = $('.lensList')?.scrollLeft
   document.title = (n === lensAt.end ? 'Conclusion' : lenses[n][1]) + ' · ' + item.title + ' · Wicked Problems'
   $('#workspace').innerHTML =
-    '<div class="reportPage"><aside class="reportRail">' +
-    workSidebar() +
-    '</aside><section class="pageBody">' +
-    '<div class="row mobileStep"><button class="link" onclick="returnToMap()">' +
+    '<div class="reportPage"><div class="row mobileStep"><button class="link" onclick="returnToMap()">' +
     icon('arrow-left') +
-    'Atlas</button><button class="secondary push" onclick="stepChooser()">' +
-    (n === lensAt.end ? 'Conclusion' : n + 1 + ' / ' + lenses.length + ' · ' + lenses[n][1]) +
+    'Atlas</button><button class="secondary push" onclick="stepChooser()">All steps' +
     icon('chevron-down') +
     '</button></div>' +
-    '<div class="row caseBar"><span class="crumb">' +
+    '<div class="row caseBar"><button class="link toAtlas" onclick="returnToMap()">' +
+    icon('arrow-left') +
+    'Atlas</button><button class="workName" title="Edit title and context" onclick="editWork(store.index)">' +
+    (c ? caseBadge(item.caseId) : tile('file-text', 'var(--you)')) +
+    '<span>' +
     esc(item.title) +
     '</span>' +
+    icon('pencil') +
+    '</button><div class="row caseTools push">' +
     (c
-      ? studyButton(item.caseId, 'push') +
+      ? studyButton(item.caseId) +
         '<button class="link" onclick="source(' +
         item.caseId +
         ')">' +
@@ -271,16 +247,18 @@ function renderWork() {
         item.caseId +
         ')">' +
         icon('network') +
-        '<span class="relatedLong">Related problems</span><span class="relatedShort">Related</span></button>'
-      : '<button class="link push" onclick="customMap()">' +
+        '<span class="longer">Related problems</span><span class="shorter">Related</span></button>'
+      : '<button class="link" onclick="customMap()">' +
         icon('orbit') +
         'Map dependencies</button><button class="link" onclick="editWork(store.index)">' +
         icon('pencil') +
         'Context</button>') +
-    '</div>' +
+    '</div></div><nav class="reportRail" aria-label="Analysis lenses"><div class="lensList">' +
+    stations(item, true) +
+    '</div></nav><section class="pageBody">' +
     '<div id="decisionAnnounce" class="srOnly" role="status" aria-live="polite"></div>' +
     (n === lensAt.end ? summaryView(item) : questionView(item)) +
-    '<div class="row reportFoot">' +
+    '<div class="reportFoot floating">' +
     (n
       ? '<button class="secondary" onclick="goStep(' +
         (n - 1) +
@@ -288,17 +266,33 @@ function renderWork() {
         icon('chevron-left') +
         'Back</button>'
       : '<button class="secondary" onclick="returnToMap()">' + icon('arrow-left') + 'Atlas</button>') +
+    '<div class="stepPlace">' +
+    stepPlace(item) +
+    '</div>' +
     (n === lensAt.end
-      ? '<button class="primary push" onclick="exportMenu()">' + icon('download') + 'Export analysis</button>'
-      : '<button class="primary push" onclick="goStep(' +
+      ? '<button class="primary" onclick="exportMenu()">' + icon('download') + '<span class="longer">Export analysis</span><span class="shorter">Export</span></button>'
+      : '<button class="primary advance" onclick="goStep(' +
         (n + 1) +
         ')">' +
-        (n + 1 === lensAt.end ? 'View conclusion' : 'Next lens') +
+        (n + 1 === lensAt.end
+          ? '<span class="longer">View conclusion</span><span class="shorter">Conclusion</span>'
+          : 'Next lens') +
         icon('chevron-right') +
         '</button>') +
     '</div></section></div>'
   if (modal.open) modal.close()
+  centerStation(before)
   mountFigure()
+}
+// On a narrow screen the line runs on past the edge. Bring the station you are at to the middle.
+function centerStation(from) {
+  const list = $('.lensList'),
+    here = $('.here', list)
+  if (from) list.scrollLeft = from
+  list.scrollTo({
+    left: here.offsetLeft - (list.clientWidth - here.offsetWidth) / 2,
+    behavior: from == null || reduced() ? 'instant' : 'smooth',
+  })
 }
 function lensInfo() {
   const l = lenses[current.step]
@@ -381,23 +375,21 @@ function questionView(item) {
     l = lenses[k],
     c = cases[item.caseId]
   return (
-    '<div class="reportHero"><div class="row"><span class="kicker">' +
+    '<article class="stepCard"><div class="reportHero"><span class="tile" style="--tone:' +
+    stepHue(k) +
+    '">' +
     icon(l[0]) +
-    'Lens 0' +
+    '</span><div class="row"><span class="kicker">Lens ' +
     (k + 1) +
-    ' of 0' +
+    ' of ' +
     lenses.length +
     '</span><button class="link push" onclick="lensInfo()">' +
     icon('book-open') +
-    'Lens guide</button></div><div class="heroHeading"><div><h1>' +
+    'Lens guide</button></div><div class="heroHeading"><h1>' +
     l[2] +
     '</h1><p>' +
     (c ? esc(c.headings[k]) : l[3]) +
-    '</p></div><button class="primary advance" onclick="goStep(' +
-    (k + 1) +
-    ')">' +
-    (k + 1 === lensAt.end ? icon('lightbulb') + 'View conclusion' : 'Next lens' + icon('chevron-right')) +
-    '</button></div></div>' +
+    '</p></div></div>' +
     (!c && k === 0 && item.context ? '<p class="contextLine">' + esc(item.context) + '</p>' : '') +
     '<div class="lensPair" data-stage="' +
     k +
@@ -406,7 +398,11 @@ function questionView(item) {
     '<section class="answers"><div class="row"><h3>' +
     (c ? 'Case analysis' : 'Guided inquiry') +
     '</h3>' +
-    (c ? '<span class="hypothesis">Case notes</span>' : '') +
+    (c
+      ? isChanged(item, k)
+        ? '<span class="hypothesis yours">Edited by you</span>'
+        : '<span class="hypothesis">Case notes</span>'
+      : '') +
     '<button class="link push" onclick="toggleWriting()">' +
     icon(writing ? 'check' : 'pencil') +
     (writing ? 'Done' : 'Edit notes') +
@@ -418,7 +414,9 @@ function questionView(item) {
           ans = item.answers[idx]
         if (c) q = c.prompts[idx]
         return (
-          '<div class="answerRow"><span class="number">' +
+          '<div class="answerRow ' +
+          (isYours(item, idx) ? 'yours' : '') +
+          '"><span class="number">' +
           (j + 1) +
           '</span><div><h4>' +
           q +
@@ -449,7 +447,7 @@ function questionView(item) {
         (item.verified ? 'checked' : '') +
         ' onchange="current.verified=this.checked;saveWork();drawFigure()"><span>I’ve checked the local details with affected people and resolved the critical gaps for a small test.</span></label>'
       : '') +
-    '</section></div>' +
+    '</section></div></article>' +
     (k === lensAt.minority ? sharePanel() : '') +
     additionalCaseMaterial(item) +
     (c && k === lensAt.lindy ? feedback(item.caseId) : '') +
@@ -457,6 +455,8 @@ function questionView(item) {
     (c && [lensAt.bottlenecks, lensAt.leverage].includes(k) ? mapPrompt(item) : '')
   )
 }
+// Your own words, as opposed to the notes that came with the case.
+const isYours = (item, j) => !!item.answers[j].trim() && item.answers[j] !== cases[item.caseId]?.answers[j]
 function mapPrompt(item) {
   const labels =
     item.traced && cases[item.caseId].network.nodes[item.traced] ? pathsToRoot(item.traced)[0].map(label) : []
@@ -477,7 +477,12 @@ function writeAnswer(j, value) {
     if ($('#confirmLocal')) $('#confirmLocal').checked = false
   }
   saveWork()
-  $('.reportRail').innerHTML = workSidebar()
+  const list = $('.lensList'),
+    left = list.scrollLeft
+  list.innerHTML = stations(current, true)
+  list.scrollLeft = left
+  $('.stepPlace').innerHTML = stepPlace(current)
+  $$('.answerRow')[j % 3].classList.toggle('yours', isYours(current, j))
   redrawNotes()
 }
 function toggleWriting() {
@@ -640,27 +645,36 @@ function conclusionFor(item) {
   }
   return { title, reason, points: points.filter(([, t]) => t), updated, byUser, check: localStatus(item) }
 }
-const pointIcon = (title) =>
+// What each finding is about: worth keeping or trying, what a few hold in place, what you added, what to look at.
+const pointLook = (title) =>
   title.includes('preserve')
-    ? 'shield-check'
+    ? ['shield-check', 'mint']
     : title.includes('test')
-      ? 'target'
+      ? ['target', 'mint']
       : title.includes('few')
-        ? 'anchor'
-        : 'compass'
+        ? ['anchor', 'coral']
+        : title.startsWith('Your')
+          ? ['scale', 'you']
+          : title.startsWith('What changed')
+            ? ['pencil', 'you']
+            : ['compass', 'blue']
 function summaryView(item) {
   const info = conclusionFor(item),
     n = item.caseId,
     c = cases[n],
     o = decisionOption(item)
   return (
+    '<article class="stepCard">' +
     (c ? optionBar(item) : '') +
-    '<div class="reportHero endHero"><div class="verdictHead"><span class="kicker">' +
+    '<div class="reportHero endHero"><span class="tile" style="--tone:' +
+    stepHue(lensAt.end) +
+    '">' +
     icon('lightbulb') +
+    '</span><div class="row verdictHead"><span class="kicker">' +
     (o ? 'Conditional conclusion' : 'Conclusion') +
     '</span>' +
     (c
-      ? '<button class="link reviewState" onclick="goStep(' +
+      ? '<button class="link reviewState push" onclick="goStep(' +
         lensAt.tacit +
         ')">' +
         icon('fingerprint') +
@@ -671,11 +685,11 @@ function summaryView(item) {
             : 'Local review marked complete') +
         '</button>'
       : '') +
-    '</div><h1>' +
+    '</div><div class="heroHeading"><h1>' +
     esc(info.title) +
     '</h1><p class="verdict">' +
     cited(info.reason, n) +
-    '</p></div>' +
+    '</p></div></div>' +
     (noteReview(item)
       ? '<div class="noteSignal">' + icon('circle-help') + esc(noteReview(item)) + '</div>'
       : '') +
@@ -686,10 +700,10 @@ function summaryView(item) {
     '<section class="decision">' +
     info.points
       .map(
-        ([title, text], i) =>
-          '<div class="point"><span>' +
-          icon(info.updated && i === 0 ? 'pencil' : pointIcon(title)) +
-          '</span><div><h3>' +
+        ([title, text]) =>
+          '<div class="point">' +
+          tile(pointLook(title)[0], 'var(--' + pointLook(title)[1] + ')') +
+          '<div><h3>' +
           esc(title) +
           '</h3><p class="readable">' +
           cited(text, n) +
@@ -704,7 +718,7 @@ function summaryView(item) {
     esc(noteReview(item) ? 'Review the observations and assumptions before trying a change.' : info.check) +
     '</span>' +
     icon('chevron-right') +
-    '</button></section></div>' +
+    '</button></section></div></article>' +
     additionalCaseMaterial(item) +
     (n != null
       ? '<button class="mapPrompt" onclick="beginWalk(' +
@@ -721,7 +735,9 @@ function summaryView(item) {
     noteCards(item) +
     compareNotes(item) +
     (n != null ? feedback(n) : '') +
-    '<section class="notes personal"><label><h3>Your final judgment</h3><p>' +
+    '<section class="notes personal">' +
+    tile('pencil', 'var(--you)') +
+    '<label><h3>Your final judgment</h3><p>' +
     (n != null
       ? 'The case and the selected scenario inform the recommendation. Record where your local evidence leads you to a different decision.'
       : 'Add your decision and the evidence that would lead you to revise it.') +
@@ -933,8 +949,9 @@ function printReport() {
 }
 function saveGraphic() {
   const frame = document.createElement('div')
-  frame.innerHTML = flowMode ? alluvialMarkup(1050, 900) : diagramMarkup(960, 960)
-  const svg = $('svg', frame)
+  frame.innerHTML = fixedColors(flowMode ? alluvialMarkup(1050, 900) : diagramMarkup(960, 960))
+  const svg = $('svg', frame),
+    red = fixedColors('var(--wire)')
   svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
   svg.setAttribute('width', flowMode ? '1680' : '1440')
   svg.setAttribute('height', '1440')
@@ -942,7 +959,7 @@ function saveGraphic() {
   $$('.focusRing,.innerText', svg).forEach((item) => item.remove())
   $$('.factor', svg).forEach((el) => {
     if (path && !path.keys.has(el.dataset.node)) el.remove()
-    else if (selected === el.dataset.node) el.querySelector('circle')?.setAttribute('stroke', color(selected))
+    else if (selected === el.dataset.node) el.querySelector('.body')?.setAttribute('stroke', red)
   })
   $$('.edge', svg).forEach((el) => {
     if (path && !path.routes.has(el.dataset.key)) el.remove()
@@ -955,11 +972,11 @@ function saveGraphic() {
     y: flowMode ? -450 : -480,
     width: flowMode ? 1050 : 960,
     height: flowMode ? 900 : 960,
-    fill: '#071523',
+    fill: '#ffffff',
   }))
     rect.setAttribute(k, v)
   svg.prepend(rect)
-  $('g#viewport', svg).setAttribute('font-family', 'Arial, sans-serif')
+  $('g#viewport', svg).setAttribute('font-family', "'Instrument Sans', Arial, sans-serif")
   download(
     cases[active].title + (flowMode ? ' - flow level ' : ' - orbit level ') + depth + '.svg',
     new XMLSerializer().serializeToString(svg),

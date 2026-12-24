@@ -60,6 +60,7 @@ The tests cover all ten cases, touch and keyboard use, saved notes, accessibilit
 | [networks.txt](studio/networks.txt), [paths.js](studio/paths.js), and [curves.json](studio/curves.json) | Define dependencies, guided paths, and cached link coordinates |
 | [questions.txt](studio/questions.txt), [figures.txt](studio/figures.txt), and [checks.txt](studio/checks.txt) | Supply the 270 prompts, chart labels, and local checks |
 | [scale.txt](studio/scale.txt) and [overlap.txt](studio/overlap.txt) | Describe effects at scale and the order of decisions when several explanations fit |
+| [base.css](studio/base.css), [map.css](studio/map.css), [report.css](studio/report.css), [figures.css](studio/figures.css), and [print.css](studio/print.css) | Set the look: colors and type first, then the atlas, the analysis, the drawings, and the printed guide |
 | [studio/build.py](studio/build.py) and [template.html](studio/template.html) | Assemble the self-contained page from the CSS, JavaScript, data, fonts, and icons |
 | [data/](data/) | Store the indicator snapshots used by the build |
 

@@ -1,142 +1,18 @@
 // Original line and silhouette artwork. All geometry is seeded so exports are repeatable.
 const scenes = new Map()
+// The mark is a face with its eyes open, the same one as in the Agent harness and Meeting.
 function emblem() {
-  return `<svg viewBox="0 0 42 42" aria-hidden="true">
-    <g transform="translate(21 21) rotate(34)" stroke-linecap="round" fill="none" stroke-width="2.55">
-      <ellipse cx="-8.25" cy="0" rx="8.1" ry="15" stroke="#52befe"/>
-      <ellipse cx="-2.7" cy="0" rx="8.1" ry="17.5" stroke="#68e4ed"/>
-      <ellipse cx="2.7" cy="0" rx="8.1" ry="17.5" stroke="#51e7cd"/>
-      <ellipse cx="8.25" cy="0" rx="8.1" ry="15" stroke="#57efb6"/>
-    </g></svg>`
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="var(--ink)"/><g fill="#fff"><circle cx="16.2" cy="21.7" r="7.1"/><circle cx="31.8" cy="21.7" r="7.1"/></g><g fill="#0b0b0f"><circle cx="16.2" cy="21.7" r="3.7"/><circle cx="31.8" cy="21.7" r="3.7"/></g></svg>`
 }
 function landscape(n = 0) {
   if (scenes.has(n)) return scenes.get(n)
   let seed = 741 + n * 196
   const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const num = (x) => Math.round(x * 10) / 10
-  const palettes = [
-    [
-      '#10305d',
-      '#2e8aab',
-      '#ffbf8f',
-      '#ffedca',
-      '#8baaba',
-      '#416c91',
-      '#1a536e',
-      '#103858',
-      '#0b2a46',
-      '#051b32',
-    ],
-    [
-      '#ffa975',
-      '#ffc291',
-      '#ffe1b3',
-      '#fff1ce',
-      '#e09d8a',
-      '#c97c79',
-      '#ad5d75',
-      '#744473',
-      '#573564',
-      '#3c2659',
-    ],
-    [
-      '#f9b561',
-      '#ffd573',
-      '#fff0b6',
-      '#fffbe1',
-      '#e1b054',
-      '#aab553',
-      '#8d9434',
-      '#49774d',
-      '#335842',
-      '#284338',
-    ],
-    [
-      '#75b4f8',
-      '#b9d8fa',
-      '#fce4c7',
-      '#fff6db',
-      '#9ab7eb',
-      '#6e99d5',
-      '#4b7fbc',
-      '#2459a1',
-      '#234380',
-      '#132961',
-    ],
-    [
-      '#6ccdc5',
-      '#a7e4c5',
-      '#f8eab9',
-      '#fff9de',
-      '#83bea4',
-      '#53a790',
-      '#268679',
-      '#1e6966',
-      '#184955',
-      '#10394a',
-    ],
-    [
-      '#a278e3',
-      '#e999c6',
-      '#ffc776',
-      '#fff3b1',
-      '#c88298',
-      '#a4679b',
-      '#80539d',
-      '#553f87',
-      '#39306c',
-      '#261e52',
-    ],
-    [
-      '#99a5c4',
-      '#d9c2c1',
-      '#ffe9bd',
-      '#fff3d4',
-      '#a6a8bb',
-      '#8c8da9',
-      '#6e7596',
-      '#4c5681',
-      '#344468',
-      '#1a2e51',
-    ],
-    [
-      '#f195a4',
-      '#fbb68e',
-      '#ffd5a1',
-      '#fff7db',
-      '#d28a91',
-      '#c07e97',
-      '#976593',
-      '#754c85',
-      '#4a386a',
-      '#322758',
-    ],
-    [
-      '#d195e7',
-      '#f5b5d8',
-      '#ffedc5',
-      '#fffce4',
-      '#bb9bd1',
-      '#a27fc5',
-      '#9062b3',
-      '#644589',
-      '#42346c',
-      '#291e4f',
-    ],
-    [
-      '#79c1ee',
-      '#b1d6f5',
-      '#ffdda9',
-      '#fff8d9',
-      '#81adcc',
-      '#629dbc',
-      '#42869f',
-      '#2a698d',
-      '#205175',
-      '#133356',
-    ],
-  ]
-  const c = palettes[n],
+  // One light for all ten: a warm sky over blue ground. The first is at night. From the sky down to the front.
+  const c = n
+      ? ['#ff9a6b', '#ffb287', '#ffd3b8', '#fff3ea', '#d9a7a6', '#8fa6e6', '#5b83ea', '#3f6be0', '#2f59d2', '#2347b8']
+      : ['#1d3390', '#3f6fe0', '#ffa67d', '#ffeadd', '#8f9fd8', '#5b83ea', '#3f6be0', '#2f59d2', '#2347b8', '#1a3796'],
     u = 'scene' + n
   const path = (d, col, attr = '') => '<path d="' + d + '" fill="' + col + '" ' + attr + '/>'
   const grad = (id, colors) =>
@@ -152,10 +28,10 @@ function landscape(n = 0) {
     '<svg aria-hidden="true" class="landscape" viewBox="0 0 640 274" preserveAspectRatio="xMidYMid slice"><defs>' +
     grad('sky', c.slice(0, 3)) +
     grad('water', [c[2], c[4], c[6]]) +
-    grad('sun', ['#fffacb', '#ffdd8d']) +
+    grad('sun', ['#fffdf8', '#ffe3cf']) +
     '<radialGradient id="' +
     u +
-    'glow"><stop stop-color="#fff5c9" stop-opacity=".85"/><stop offset="1" stop-color="#ffebae" stop-opacity="0"/></radialGradient>'
+    'glow"><stop stop-color="#fff3ea" stop-opacity=".85"/><stop offset="1" stop-color="#ffd3b8" stop-opacity="0"/></radialGradient>'
   for (let k = 4; k <= 8; k++) pic += grad(k, [c[k], c[k + 1]])
   pic +=
     '</defs><rect width="640" height="192" fill="' +
@@ -172,7 +48,7 @@ function landscape(n = 0) {
   if (n === 0) {
     for (let i = 1; i <= 53; i++)
       pic += `<circle cx="${(131 * i + 17) % 637}" cy="${(i * i * 13) % 93}" r="${i % 5 === 0 ? 1.6 : 0.87}" fill="#f3fbff" opacity="${0.25 + (i % 6) / 10}"/>`
-    pic += `<path d="M0 39 Q44 67 220 54 T612 29 L650 0 H0" fill="#6ffae9" opacity=".04"/>`
+    pic += `<path d="M0 39 Q44 67 220 54 T612 29 L650 0 H0" fill="#8db5ff" opacity=".04"/>`
   }
   for (let k = 0; k < 11; k++) {
     let x = rand() * 730 - 70,
@@ -188,7 +64,7 @@ function landscape(n = 0) {
       ')">' +
       path(
         'M-122 0 Q-89 -2 -48 -4 Q-25 -5 -12 -11 Q0 -17 15 -10 Q22 -8 34 -7 Q60 -4 122 -2 Q47 1 -122 0',
-        '#fff3dd',
+        '#fff3ea',
         n === 0 ? 'opacity=".17"' : 'opacity=".32"',
       ) +
       '</g>'
@@ -280,9 +156,9 @@ function landscape(n = 0) {
       sc +
       ')">' +
       path('M-1.6 0 L-3.1 102 L3.1 102 L1.2 0Z', '#fff9f0') +
-      path('M.55 0 L0 102 L3.1 102 L1.2 0Z', '#b7afd9') +
+      path('M.55 0 L0 102 L3.1 102 L1.2 0Z', '#a9b8ee') +
       blades +
-      '<circle r="3.3" fill="#fbf8f2"/><circle r="1.7" fill="#c6bfd7"/></g>'
+      '<circle r="3.3" fill="#fbf8f2"/><circle r="1.7" fill="#a9b8ee"/></g>'
     )
   }
   function town(y, k) {
@@ -320,9 +196,9 @@ function landscape(n = 0) {
     pic +=
       '<path d="M290 212V120H385V212" fill="' +
       c[7] +
-      '"/><path d="M332 131H343V141H353V151H343V161H332V151H322V141H332Z" fill="#ffeecc"/>'
+      '"/><path d="M332 131H343V141H353V151H343V161H332V151H322V141H332Z" fill="#ffeadd"/>'
   if (n === 2) {
-    pic += path('M-10 190Q240 153 660 185V290H-10Z', '#9da53f')
+    pic += path('M-10 190Q240 153 660 185V290H-10Z', '#3f6be0')
     for (let i = 0; i < 15; i++)
       pic += path(
         'M' +
@@ -338,7 +214,7 @@ function landscape(n = 0) {
           ' 199 ' +
           (222 + i * 12) +
           ' 175',
-        '#ded267',
+        '#ffb287',
       )
   } else if ([0, 3, 4, 9].includes(n)) {
     pic += path('M0 193Q266 184 640 190V290H0Z', fill('water'))

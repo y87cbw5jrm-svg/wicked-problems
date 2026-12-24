@@ -1,6 +1,8 @@
 const root = 'root'
-const graphIcon = (name, size, y, weight = 2) =>
-  '<g fill="none" stroke="#fff" stroke-width="' +
+const graphIcon = (name, size, y, weight = 2, stroke = '#0b0b0f') =>
+  '<g fill="none" stroke="' +
+  stroke +
+  '" stroke-width="' +
   weight +
   '" stroke-linecap="round" stroke-linejoin="round" transform="translate(' +
   -size / 2 +
@@ -15,7 +17,10 @@ const network = () => cases[active].network
 const tier = (id) => (id === root ? 0 : id.length)
 const label = (id) => (id === root ? cases[active].title : network().nodes[id][0])
 const group = (id) => (id === root ? 0 : id.charCodeAt(0) - 65)
-const color = (id, ink = false) => (id === root ? '#eafaff' : palette[group(id)][ink ? 1 : 0])
+// Each hue is a fill with black on it. 'l' gives the same hue as a line, 't' as text.
+const tone = (hue, use) => `var(--${hue}${use ? '-' + use : ''})`
+const color = (id, use) => (id === root ? 'var(--ink)' : tone(palette[group(id)], use))
+const branchIcon = (id) => network().nodes[id[0]][2]
 const inputs = (id) => network().links.filter((l) => l[1] === id)
 const outputs = (id) => network().links.filter((l) => l[0] === id)
 function trace(id) {
@@ -53,8 +58,8 @@ function at(r, a) {
   return pt(r, a).map(round)
 }
 const measureCanvas = document.createElement('canvas').getContext('2d')
-function widthOf(str, f = 12.5, w = 570) {
-  measureCanvas.font = w + ' ' + f + 'px dm-sans, sans-serif'
+function widthOf(str, f = 12.5, w = 500) {
+  measureCanvas.font = w + ' ' + f + 'px "Instrument Sans", sans-serif'
   return measureCanvas.measureText(str).width
 }
 function arc(radius, from, to) {
@@ -81,7 +86,12 @@ function edgePath(l, xy, radius) {
   }
   return 'M' + start + ' C' + p1 + ' ' + p2 + ' ' + end
 }
-function diagramMarkup(w, h, paper = false) {
+// The center of both maps: the problem on a card with the red rim, where every path ends.
+const coreRim =
+  '<linearGradient id="rim"><stop stop-color="#ff3d8b"/><stop offset="1" stop-color="#ff3b30"/></linearGradient><radialGradient id="aura"><stop offset=".6" stop-color="#ff3c5d" stop-opacity=".26"/><stop offset="1" stop-color="#ff3c5d" stop-opacity="0"/></radialGradient>'
+const coreDisc = (r) =>
+  `<circle class="focusRing" r="${r + 10}"/><circle r="${r * 1.36}" cy="${r * 0.1}" fill="url(#aura)"/><circle class="body" r="${r + 1}" fill="var(--card)" stroke="url(#rim)" stroke-width="3"/>`
+function diagramMarkup(w, h) {
   const available = Math.min(w, h)
   const mobile = available < 460
   const textSize = Math.max(mobile ? 9.5 : 11.2, Math.min(14, available * 0.0194))
@@ -93,7 +103,7 @@ function diagramMarkup(w, h, paper = false) {
   for (const id of anchors) {
     const [dx, dy] = pt(1, angleOf(id))
     const dist = Math.min((w / 2 - 10) / Math.abs(dx), (h / 2 - 9) / Math.abs(dy))
-    reach = Math.min(reach, dist - (depth === 1 ? 52 : widthOf(label(id), textSize, 630) + 18))
+    reach = Math.min(reach, dist - (depth === 1 ? 52 : widthOf(label(id), textSize) + 18))
   }
   const compactLabels = mobile && depth === 3
   const outer = Math.max(
@@ -121,24 +131,14 @@ function diagramMarkup(w, h, paper = false) {
     rings +=
       '<circle r="' +
       r +
-      '" fill="none" stroke="' +
-      (paper ? '#cdd3e6' : '#315067') +
-      '" stroke-width="1" stroke-dasharray="' +
+      '" fill="none" stroke="var(--rim)" stroke-width="1" stroke-dasharray="' +
       (d === depth ? '2 4' : '3 5') +
       '"/>'
   }
   const ordered = ['A', 'B', 'C', 'D', 'E']
   for (const id of ordered) {
-    const col = color(id),
+    const col = color(id, 'l'),
       ang = angleOf(id)
-    defs +=
-      '<linearGradient id="tint' +
-      id +
-      '" x1="0" x2=".6" y1="0" y2="1"><stop stop-color="' +
-      col +
-      '"/><stop offset="1" stop-color="' +
-      color(id, true) +
-      '" stop-opacity=".93"/></linearGradient>'
     if (depth > 1) {
       const r = radius[depth],
         wide = depth === 3 ? 32.8 : 29
@@ -147,13 +147,13 @@ function diagramMarkup(w, h, paper = false) {
         arc(r, ang - wide, ang + wide) +
         '" fill="none" stroke="' +
         col +
-        '" stroke-width="1.25" opacity=".32"/>'
+        '" stroke-width="1.5" opacity=".5"/>'
       rings +=
         '<path d="' +
         arc(r - 8, ang - wide, ang + wide) +
         '" fill="none" stroke="' +
         col +
-        '" stroke-width="9" opacity=".065"/>'
+        '" stroke-width="9" opacity=".09"/>'
       for (let d = 1; d < depth; d++) {
         rings +=
           '<path d="' +
@@ -173,7 +173,7 @@ function diagramMarkup(w, h, paper = false) {
       k = a + '-' + b,
       cross = b !== root && a[0] !== b[0],
       p = edgePath(l, xy, radius)
-    const col = color(a)
+    const col = color(a, 'l')
     if (cross)
       defs +=
         '<linearGradient id="line' +
@@ -189,7 +189,7 @@ function diagramMarkup(w, h, paper = false) {
         '"><stop stop-color="' +
         col +
         '"/><stop offset="1" stop-color="' +
-        color(b) +
+        color(b, 'l') +
         '"/></linearGradient>'
     const stroke = cross ? 'url(#line' + k + ')' : col
     lines +=
@@ -225,10 +225,6 @@ function diagramMarkup(w, h, paper = false) {
       tiers[tier(id)].toLowerCase() +
       '" aria-pressed="' +
       (selected === id) +
-      '" style="--color:' +
-      color(id) +
-      ';--ink:' +
-      color(id, true) +
       '" transform="translate(' +
       pos.join(' ') +
       ')">'
@@ -241,29 +237,19 @@ function diagramMarkup(w, h, paper = false) {
       col = color(id),
       name = esc(label(id))
     const left = Math.cos((a * Math.PI) / 180) < -0.01
-    const width = widthOf(label(id), textSize, 630)
+    const width = widthOf(label(id), textSize)
     nodes += begin(id, pos)
     if (d === 1) {
       const f = labelSize,
-        tw = widthOf(label(id), f, 710) + 9
+        tw = widthOf(label(id), f, 600) + 9,
+        half = nodeSize * 0.98
+      const square = (grow, cl, attr = '') =>
+        `<rect class="${cl}" x="${-half - grow}" y="${-half - grow}" width="${2 * (half + grow)}" height="${2 * (half + grow)}" rx="${half * 0.6 + grow}" ${attr}/>`
       nodes +=
-        '<g class="factorDisc"><circle class="focusRing" r="' +
-        (nodeSize + 9) +
-        '"/><circle r="' +
-        (nodeSize + 6) +
-        '" fill="' +
-        col +
-        '" opacity=".14"/><circle r="' +
-        (nodeSize + 1.5) +
-        '" stroke="' +
-        (paper ? 'white' : '#102636') +
-        '" fill="' +
-        col +
-        '" stroke-width="2.4"/>' +
-        graphIcon(network().nodes[id][2], nodeSize * 1.04, -nodeSize * 0.52, 1.84).replace(
-          '#fff',
-          '#06192b',
-        ) +
+        '<g class="factorDisc">' +
+        square(9, 'focusRing') +
+        square(0, 'body', `fill="${col}" stroke="var(--bg)" stroke-width="3"`) +
+        graphIcon(network().nodes[id][2], nodeSize * 1.04, -nodeSize * 0.52, 1.84) +
         '</g>'
       const lower = a === -90 && depth > 1 ? -1 : 1,
         ty = (nodeSize + f * 0.79 + 2.6) * lower
@@ -292,13 +278,9 @@ function diagramMarkup(w, h, paper = false) {
           1.32 * f +
           '" width="' +
           wide +
-          '" rx="5" fill="' +
-          (paper ? '#fafbfe' : '#081828') +
-          '" opacity=".94"/><text font-weight="700" font-size="' +
+          '" rx="5" fill="var(--bg)" opacity=".94"/><text font-weight="600" font-size="' +
           f +
-          '" fill="' +
-          (paper ? '#252641' : '#f2f7ff') +
-          '" text-anchor="middle" dy=".36em"' +
+          '" fill="var(--ink)" text-anchor="middle" dy=".36em"' +
           squeeze +
           '>' +
           name +
@@ -315,22 +297,10 @@ function diagramMarkup(w, h, paper = false) {
         (mobile ? 11 : 14) +
         '" fill="transparent"/><g class="factorDisc"><circle class="focusRing" r="' +
         (k + 6) +
-        '"/><circle r="' +
-        (k + 3.1) +
-        '" fill="' +
-        col +
-        '" opacity="' +
-        (d === 2 ? 0.16 : 0.13) +
-        '"/><circle r="' +
-        k +
-        '" stroke="' +
-        (paper ? 'white' : '#0a1a2a') +
-        '" stroke-width="' +
-        (d === 2 ? 2 : 1.5) +
-        '" fill="' +
-        col +
         '"/>' +
-        (d === 2 ? '<circle r="' + k * 0.3 + '" fill="#082337" opacity=".88"/>' : '') +
+        (d === 2
+          ? `<circle class="body" r="${k}" fill="${col}" stroke="var(--bg)" stroke-width="2.5"/><circle r="${round(k * 0.3)}" fill="#0b0b0f"/>`
+          : `<circle class="body" r="${round(k * 0.94)}" fill="var(--card)" stroke="${color(id, 'l')}" stroke-width="2.4"/>`) +
         '</g>'
       if (drawLabel) {
         let degree = left ? a + 180 : a,
@@ -361,9 +331,7 @@ function diagramMarkup(w, h, paper = false) {
             (left ? 'end' : 'start') +
             '" font-size="' +
             renderSize +
-            '" font-weight="610" fill="' +
-            (paper ? paperInks[group(id)] : color(id, true)) +
-            '"' +
+            '" font-weight="500" fill="var(--ink)"' +
             cap +
             '>' +
             name +
@@ -377,8 +345,8 @@ function diagramMarkup(w, h, paper = false) {
         marker +
         ' ' +
         -marker +
-        ')"><circle r="6.8" fill="#252341" stroke="white" stroke-width="1.5"/>' +
-        graphIcon('bookmark', 8, -4, 2) +
+        ')"><circle r="8" fill="var(--you)" stroke="#0b0b0f" stroke-width="1.5"/>' +
+        graphIcon('bookmark', 9, -4.5, 2.4) +
         '</g>'
     }
     nodes += '</g>'
@@ -388,11 +356,11 @@ function diagramMarkup(w, h, paper = false) {
   const parts = words.length === 1 ? [words[0]] : [words[0], words.slice(1).join(' ')]
   const coreText = parts
     .map((word, j) => {
-      const textW = widthOf(word, fs, 720),
+      const textW = widthOf(word, fs, 600),
         cap = coreSize * 1.75,
         fit = textW > cap ? ' textLength="' + cap + '" lengthAdjust="spacingAndGlyphs"' : ''
       return (
-        '<text x="0" text-anchor="middle" font-weight="770" fill="#062436" font-size="' +
+        '<text x="0" text-anchor="middle" font-weight="600" fill="var(--ink)" font-size="' +
         fs +
         '" y="' +
         (coreSize * (parts.length === 1 ? 0.38 : 0.22) + j * fs * 1.08) +
@@ -407,16 +375,8 @@ function diagramMarkup(w, h, paper = false) {
   const r = coreSize
   const center =
     begin(root, [0, 0]) +
-    '<circle r="' +
-    (r + 12) +
-    '" fill="#72dfde" opacity=".08"/><circle class="focusRing" r="' +
-    (r + 10) +
-    '"/><circle r="' +
-    (r + 6) +
-    '" fill="#547682" opacity=".44"/><circle r="' +
-    (r + 1) +
-    '" fill="url(#core)" stroke="white" stroke-width="2.5"/>' +
-    graphIcon(caseIcons[active], r * 0.49, -r * 0.68, 1.7).replace('#fff', '#0d3d53') +
+    coreDisc(r) +
+    graphIcon(caseIcons[active], r * 0.49, -r * 0.68, 1.7, 'var(--ink)') +
     coreText +
     '</g>'
   return (
@@ -426,7 +386,8 @@ function diagramMarkup(w, h, paper = false) {
     cases[active].title +
     ' dependencies" viewBox="' +
     [-w / 2, -h / 2, w, h].join(' ') +
-    '"><defs><linearGradient id="core" x1=".2" y1="0" x2=".85" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#daf2ff"/></linearGradient>' +
+    '"><defs>' +
+    coreRim +
     defs +
     '</defs><g id="viewport"><g id="rings">' +
     rings +
@@ -481,7 +442,7 @@ function updateStats() {
   $('.statline').innerHTML =
     '<span>' +
     count +
-    ' factors</span><i></i><span>' +
+    ' factors, ' +
     edges +
     ' connections</span>' +
     (path ? '<button class="link" onclick="isolate()">Show all</button>' : '')
@@ -603,7 +564,7 @@ function isolate() {
 function detailPanel(id) {
   const d = tier(id),
     caseData = cases[active]
-  const [name, info, sym] = network().nodes[id]
+  const [name, info] = network().nodes[id]
   const paths = pathsToRoot(id)
   const upstream = inputs(id)
   const path = paths[0],
@@ -633,27 +594,20 @@ function detailPanel(id) {
     )
     .join('')
   return (
-    '<section class="inspectorCard details" style="--node:' +
-    color(id) +
-    ';--ink:' +
-    color(id, true) +
-    '">' +
-    '<div class="row"><button class="link back" onclick="inspectNode(\'root\')">' +
+    '<section class="inspectorCard details"><div class="row panelTop"><button class="link back" onclick="inspectNode(\'root\')">' +
     icon('arrow-left') +
     caseData.title +
     '</button>' +
     iconBtn('x', 'Close details', "inspectNode('root')", 'push') +
-    '</div>' +
-    '<div class="nodeBadge">' +
-    icon(sym || (d === 2 ? 'git-merge' : 'circle-dot')) +
-    'Level ' +
+    '</div><div class="factorHead">' +
+    tile(branchIcon(id), color(id)) +
+    '<div><span class="tiny">Level ' +
     d +
     ' · ' +
     tiers[d] +
-    '</div>' +
-    '<h2>' +
+    '</span><h2>' +
     esc(name) +
-    '</h2><p>' +
+    '</h2></div></div><p>' +
     info +
     '</p>' +
     graphNoteButton(id) +
@@ -747,6 +701,7 @@ function transformDiagram() {
   view.x = Math.min(limx, Math.max(-limx, view.x))
   view.y = Math.min(limy, Math.max(-limy, view.y))
   $('#mapView').classList.toggle('zoomed', view.z > 1.02)
+  $('#mapView').classList.toggle('moved', view.z !== 1 || view.x !== 0 || view.y !== 0)
   el.setAttribute('transform', 'translate(' + round(view.x) + ' ' + round(view.y) + ') scale(' + view.z + ')')
   $('#scaleBtn').textContent = Math.round(100 * view.z) + '%'
   $('.zoom button:first-child').disabled = view.z <= 0.62

@@ -13,6 +13,8 @@ function paperVisual(a, step, prefix = 'bk') {
   return `<section class="figurePlate plate-${key}"><strong>${esc(g.title)}</strong>${g.svg}<div class="plateNote">${esc(meta)}</div></section>`
 }
 const twoDigits = (v) => String(v).padStart(2, '0')
+// Names inside a drawing have to be unique in the book, or one drawing borrows the colors of another.
+const renamed = (svg, prefix) => svg.replace(/(\bid="|url\(#)/g, '$1' + prefix)
 // Every case has a map, a flow, an indicator, its research, one page for each
 // lens, the alternatives and a conclusion.
 const casePages = lenses.length + 6
@@ -40,11 +42,20 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
       '</span></div></section>'
     )
   }
-  function gap(name, info, sym) {
+  // The same head as the card on the screen: a tile, a line above and the title.
+  const head = (tag, title, note) =>
+    '<div class="leafHead">' +
+    tag +
+    '<div><div class="bkLabel">' +
+    note +
+    '</div><h2>' +
+    esc(title) +
+    '</h2></div></div>'
+  function gap(name, info, sym, hue = 'fill') {
     return (
-      '<div class="bookPoint"><span>' +
-      icon(sym) +
-      '</span><div><h4>' +
+      '<div class="bookPoint">' +
+      tile(sym, 'var(--' + hue + ')') +
+      '<div><h4>' +
       esc(name) +
       '</h4><p>' +
       cited(info, active, true) +
@@ -58,7 +69,9 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
       emblem() +
       'Problem atlas</div><div class="coverText"><div class="bkLabel">Field guide</div><h1>Wicked<br>Problems</h1><p>Ten global challenges through ' +
       lensWord +
-      ' analytical lenses</p></div>' +
+      ' analytical lenses</p><div class="coverTiles">' +
+      [...lenses, ['lightbulb']].map(([sym], j) => tile(sym, stepHue(j))).join('') +
+      '</div></div>' +
       landscape(0).replaceAll('scene0', 'bookSky') +
       '</section>' +
       page(
@@ -92,19 +105,16 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
     selected = null
     depth = 3
     const seq = 'Case ' + twoDigits(n + 1) + '   /   ' + item.title
-    const diagram = diagramMarkup(750, 750, true)
-      .replace(/id="(core|tint[A-E]|line[A-Za-z0-9-]+)"/g, 'id="print' + n + '$1"')
-      .replace(/url\(#(core|tint[A-E]|line[A-Za-z0-9-]+)\)/g, 'url(#print' + n + '$1)')
+    const diagram = renamed(diagramMarkup(750, 750), 'map' + n)
     all.push(
       page(
         'Dependency map',
-        '<div class="bkLabel">Case ' +
-          twoDigits(n + 1) +
-          '  ·  50 factors  ·  ' +
-          c.network.links.length +
-          ' connections</div><h2>' +
-          esc(item.title) +
-          '</h2><p class="leadP">' +
+        head(
+          caseBadge(n),
+          item.title,
+          'Case ' + twoDigits(n + 1) + '  ·  50 factors  ·  ' + c.network.links.length + ' connections',
+        ) +
+          '<p class="leadP">' +
           esc(overviewText[n]) +
           '</p>' +
           '<div class="paperMap">' +
@@ -116,7 +126,7 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
             .map(
               (id) =>
                 '<div><b style="color:' +
-                paperInks[group(id)] +
+                color(id, 't') +
                 '">' +
                 esc(label(id)) +
                 '</b><span>' +
@@ -130,12 +140,7 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
       ),
     )
     const loop = cycles[n]
-    const flowGraphic = alluvialMarkup(845, 680)
-      .replaceAll('id="fc', 'id="paper' + n + 'fc')
-      .replaceAll('url(#fc', 'url(#paper' + n + 'fc')
-      .replace('id="viewport"', 'id="fpViewport' + n + '"')
-      .replace('id="edges"', 'id="fpEdges' + n + '"')
-      .replace('id="nodes"', 'id="fpNodes' + n + '"')
+    const flowGraphic = renamed(alluvialMarkup(845, 680), 'flow' + n)
     all.push(
       page(
         seq,
@@ -174,9 +179,9 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
     const timeline =
       '<svg viewBox="0 0 640 125" class="paperChart"><defs><linearGradient id="t' +
       n +
-      '" x2="0" y2="1"><stop stop-color="#795cf7" stop-opacity=".3"/><stop offset="1" stop-color="#795cf7" stop-opacity=".02"/></linearGradient></defs>' +
+      '" x2="0" y2="1"><stop stop-color="var(--data)" stop-opacity=".24"/><stop offset="1" stop-color="var(--data)" stop-opacity=".02"/></linearGradient></defs>' +
       [10, 63, 113]
-        .map((y) => '<path d="M0 ' + y + 'h634" fill="none" stroke="#d7d4ee" stroke-dasharray="4 5"/>')
+        .map((y) => '<path d="M0 ' + y + 'h634" fill="none" stroke="var(--rim)" stroke-dasharray="4 5"/>')
         .join('') +
       '<path d="M' +
       xy.join('L') +
@@ -184,9 +189,9 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
       n +
       ')"/><path d="M' +
       xy.join('L') +
-      '" stroke="#7457e7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="634" cy="' +
+      '" stroke="var(--data)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="634" cy="' +
       xy.at(-1)[1] +
-      '" r="5" fill="#7457e7"/></svg>'
+      '" r="5" fill="var(--data)"/></svg>'
     const example = examples[n],
       route = walkNames(n)
     all.push(
@@ -247,7 +252,8 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
       all.push(
         page(
           seq,
-          `<div class="bkLabel">Lens ${j + 1} of ${lenses.length} · ${figureTypes[j]}</div><h2>${esc(title)}</h2><p class="leadP">${esc(c.headings[j])}</p>` +
+          head(tile(symbol, stepHue(j)), title, `Lens ${j + 1} of ${lenses.length} · ${figureTypes[j]}`) +
+            `<p class="leadP">${esc(c.headings[j])}</p>` +
             paperVisual(item, j) +
             editNotice +
             qa +
@@ -266,23 +272,25 @@ function makeBook(items = cases.map((_, n) => newCase(n)), collection = true) {
     all.push(
       page(
         seq,
-        '<div class="bkLabel">Conclusion' +
-          (decisionOption(item)
-            ? ' · Hypothesis ' +
-              String.fromCharCode(64 + selectedNumber(item)) +
-              ' · ' +
-              esc(decisionOption(item).label)
-            : '') +
-          '</div><h2>' +
-          esc(info.title) +
-          '</h2><p class="leadP">' +
+        head(
+          tile('lightbulb', stepHue(lensAt.end)),
+          info.title,
+          'Conclusion' +
+            (decisionOption(item)
+              ? ' · Hypothesis ' +
+                String.fromCharCode(64 + selectedNumber(item)) +
+                ' · ' +
+                esc(decisionOption(item).label)
+              : ''),
+        ) +
+          '<p class="leadP">' +
           cited(info.reason, n, true) +
           '</p>' +
           paperVisual(item, lensAt.end) +
           '<div class="finalPoints">' +
           info.points
             .filter(([title]) => !personalTitles.includes(title))
-            .map(([title, text]) => gap(title, text, pointIcon(title)))
+            .map(([title, text]) => gap(title, text, ...pointLook(title)))
             .join('') +
           '</div>' +
           '<div class="questionCheck"><b>Local knowledge check</b><p>' +

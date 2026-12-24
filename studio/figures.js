@@ -1,20 +1,29 @@
 // Every diagram is a reading of one case. Quantitative scales are reserved for
 // the measured series, explicit route counts, the calculated reach of a few, or
 // an editable cost scenario.
+// Coral costs something or holds the problem in place, orange is where something gets stuck, blue is what you can
+// observe, lilac is pressure, mint is worth keeping or trying and yellow is your decision.
 const ink = {
-  ground: '#0a1c2e',
-  black: '#051b2b',
-  text: '#f2f9ff',
-  grey: '#aac3d8',
-  line: '#2b455d',
-  mint: '#52e7c7',
-  cyan: '#4ec2ff',
-  blue: '#589efa',
-  violet: '#b49afa',
-  coral: '#ff9288',
-  gold: '#ffd081',
-  white: '#f6fbff',
+  ground: 'var(--card)',
+  solid: 'var(--ink)',
+  text: 'var(--ink)',
+  grey: 'var(--mut)',
+  line: 'var(--line)',
+  rim: 'var(--rim)',
+  measured: 'var(--data)',
+  turquoise: 'var(--turquoise)',
+  orange: 'var(--orange)',
+  blue: 'var(--blue)',
+  coral: 'var(--coral)',
+  lilac: 'var(--lilac)',
+  mint: 'var(--mint)',
+  yellow: 'var(--you)',
 }
+// A hue is a fill. As a thin line (l) or as text (t) it takes a darker tone, so it reads on white too.
+const toned = (color, use) =>
+  color.replace(/^var\((--(?:turquoise|orange|blue|coral|lilac|mint))\)$/, `var($1-${use})`)
+// What stands on a fill: black on a hue, the color of the page on black.
+const onFill = (fill) => (fill === ink.solid ? 'var(--bg)' : '#0b0b0f')
 const figureTypes = [
   'Historical record',
   'Selection pressures',
@@ -93,7 +102,16 @@ const plain = (s, cap = 24) => {
 function ftext(x, y, s, size = 16, fill = ink.text, weight = 600, anchor = 'middle', max = 1e4, attr = '') {
   const width = widthOf(s, size, weight)
   const fit = width > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : ''
-  return `<text x="${round(x)}" y="${round(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}"${fit} ${attr}>${esc(s)}</text>`
+  return `<text x="${round(x)}" y="${round(y)}" font-size="${size}" font-weight="${weight}" fill="${toned(fill, 't')}" text-anchor="${anchor}"${fit} ${attr}>${esc(s)}</text>`
+}
+// A word on its color, like the labels elsewhere in the app. x and y are where plain text would sit.
+function tag(x, y, s, fill, size = 14, anchor = 'middle', max = 1e4) {
+  const w = round(Math.min(widthOf(s, size, 600) + 16, max)),
+    left = round(anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2)
+  return (
+    fRect(left, round(y - size * 0.35 - 12), w, 24, fill, 7) +
+    ftext(left + w / 2, y, s, size, onFill(fill), 600, 'middle', w - 14)
+  )
 }
 function wrapWords(s, max, size = 16, weight = 650) {
   const words = String(s).trim().split(/\s+/),
@@ -124,10 +142,10 @@ function multi(
     .join('')
 }
 function fIcon(x, y, key, size = 24, color = ink.text) {
-  return `<g stroke="${color}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" transform="translate(${round(x - size / 2)} ${round(y - size / 2)}) scale(${size / 24})">${shapes[key] || ''}</g>`
+  return `<g stroke="${toned(color, 'l')}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" transform="translate(${round(x - size / 2)} ${round(y - size / 2)}) scale(${size / 24})">${shapes[key] || ''}</g>`
 }
 function pathD(d, c, w = 1, o = 1, extra = '') {
-  return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}" ${extra}/>`
+  return `<path d="${d}" fill="none" stroke="${w < 5 ? toned(c, 'l') : c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}" ${extra}/>`
 }
 function fRect(x, y, w, h, fill, r = 4, attrs = '') {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${attrs}/>`
@@ -145,8 +163,7 @@ function makeDrawing(a, step, state = {}, slim = false, prefix = 'lens', staticV
     defs = '',
     serial = 0
   const marks = [],
-    { mint, cyan, blue, violet, coral, gold, white, grey, line, ground, black } = ink
-  const selected = state.selected ?? -1
+    selected = state.selected ?? -1
   const isNotes = step < lensAt.end && ((!c && !isTool(step)) || state.notebook)
   let title = data?.[0] || '',
     readout = '',
@@ -187,19 +204,19 @@ function makeDrawing(a, step, state = {}, slim = false, prefix = 'lens', staticV
     if (staticView) return content
     content = content.replaceAll('</text>', '</text> ')
     const accessible = Array.from(content.matchAll(/<text[^>]*>(.*?)<\/text>/g), (r) => r[1]).join(' ')
-    return `<g class="plotMark" role="button" aria-label="${accessible || esc(name)}" aria-pressed="${selected === id}" tabindex="0" data-mark="${id}" style="--shine:${shade}">${content}</g>`
+    return `<g class="plotMark" role="button" aria-label="${accessible || esc(name)}" aria-pressed="${selected === id}" tabindex="0" data-mark="${id}" style="--shine:${toned(shade, 'l')}">${content}</g>`
   }
   const wire = (ids, content) =>
     staticView ? content : `<g class="plotWire" data-touch="${ids.join(' ')}">${content}</g>`
   const orb = (x, y, r, s, color, sym = null, size = 17) => {
-    const rows = wrapWords(s, r * 1.62, size, 740)
+    const rows = wrapWords(s, r * 1.62, size, 600),
+      on = onFill(color)
     const hasIcon = sym && rows.length <= 2 && r >= 47
     return (
-      dot(x, y, r + 6, color, 'opacity=".075"') +
-      dot(x, y, r + 4.5, 'none', `class="rim" stroke="${color}" stroke-width="1.3" opacity=".27"`) +
+      dot(x, y, r + 5, 'none', 'class="rim"') +
       dot(x, y, r, color) +
-      (hasIcon ? fIcon(x, y - r * 0.37, sym, Math.min(29, r * 0.43), black) : '') +
-      multi(x, y + (hasIcon ? r * 0.21 : 0), rows, 1.67 * r, size, black, 740)
+      (hasIcon ? fIcon(x, y - r * 0.37, sym, Math.min(29, r * 0.43), on) : '') +
+      multi(x, y + (hasIcon ? r * 0.21 : 0), rows, 1.67 * r, size, on, 600)
     )
   }
   const args = {
@@ -237,7 +254,7 @@ function makeDrawing(a, step, state = {}, slim = false, prefix = 'lens', staticV
       drawCosts,
       drawConclusion,
     ][step](args)
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="lensPlot plot-${step}" viewBox="0 0 ${W} ${H}" role="${staticView ? 'img' : 'group'}" aria-label="${esc(title)}" font-family="dm-sans, Arial, sans-serif"><title>${esc(title)}</title><desc>${esc(description || note)}</desc><defs>${defs}</defs>${body}</svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="lensPlot plot-${step}" viewBox="0 0 ${W} ${H}" role="${staticView ? 'img' : 'group'}" aria-label="${esc(title)}" font-family="'Instrument Sans', Arial, sans-serif"><title>${esc(title)}</title><desc>${esc(description || note)}</desc><defs>${defs}</defs>${body}</svg>`
   return {
     svg,
     marks,
@@ -280,8 +297,7 @@ function figureCaption(model, mark) {
         : model.isNotes || (current?.caseId == null && model.chartType === 'share')
           ? `<button class="link visitLens" onclick="openAnswer(${mark.index})">Edit answer</button>`
           : ''
-    const color = mark.shade || ink.mint
-    return `<div class="pickedPart" style="--tint:${color}"><b>${esc(mark.name)}</b>${href}${iconBtn('x', 'Clear visual selection', 'selectMark(-1)')}</div><p>${modal.open || model.isNotes ? esc(mark.detail || 'Add a note to answer this question.') : cited(mark.detail || 'Add a note to answer this question.', current?.caseId)}</p>`
+    return `<div class="pickedPart" style="--tint:${mark.shade}"><b>${esc(mark.name)}</b>${href}${iconBtn('x', 'Clear visual selection', 'selectMark(-1)')}</div><p>${modal.open || model.isNotes ? esc(mark.detail || 'Add a note to answer this question.') : cited(mark.detail || 'Add a note to answer this question.', current?.caseId)}</p>`
   }
   return (
     model.readout ||
@@ -415,7 +431,7 @@ function saveLens() {
   const item = current,
     s = item.step
   const m = makeDrawing(item, s, lensState, false, 'saved', true)
-  const rows = wrapWords(m.title, 694, 23, 730)
+  const rows = wrapWords(m.title, 694, 23, 600)
   const sub = wrapWords(m.note, 688, 14, 500)
   const picked = plotted?.marks[lensState.selected]
   let extra = picked ? picked.name + ' · ' + picked.detail : ''
@@ -426,8 +442,12 @@ function saveLens() {
   const top = 81 + rows.length * 26,
     h = top + m.H + 56 + sub.length * 18 + notes.length * 19
   const name = plain(item.title, 65) + '   /   ' + (lenses[s]?.[1] || 'Conclusion')
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="${h * 2}" viewBox="0 0 770 ${h}" font-family="dm-sans, Arial, sans-serif">${fRect(0, 0, 770, h, ink.ground, 0)}${ftext(26, 35, 'Wicked Problems    /    ' + name, 15, ink.mint, 600, 'start', 715)}${rows.map((r, j) => ftext(26, 75 + 26 * j, r, 23, ink.white, 730, 'start', 715)).join('')}<g transform="translate(25 ${top})">${m.svg.replace('<svg ', '<svg width="720" height="' + m.H + '" ')}</g>${sub.map((r, j) => ftext(26, top + m.H + 25 + j * 18, r, 14, ink.grey, 500, 'start', 704)).join('')}${notes.map((r, j) => ftext(26, top + m.H + 33 + sub.length * 18 + j * 19, r, 15, ink.text, 500, 'start', 705)).join('')}</svg>`
-  download(item.title + ' - ' + (lenses[s]?.[1] || 'Conclusion') + '.svg', svg, 'image/svg+xml;charset=utf-8')
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="${h * 2}" viewBox="0 0 770 ${h}" font-family="'Instrument Sans', Arial, sans-serif">${fRect(0, 0, 770, h, ink.ground, 0)}${ftext(26, 35, 'Wicked Problems    /    ' + name, 15, ink.grey, 500, 'start', 715)}${rows.map((r, j) => ftext(26, 75 + 26 * j, r, 23, ink.text, 600, 'start', 715)).join('')}<g transform="translate(25 ${top})">${m.svg.replace('<svg ', '<svg width="720" height="' + m.H + '" ')}</g>${sub.map((r, j) => ftext(26, top + m.H + 25 + j * 18, r, 14, ink.grey, 500, 'start', 704)).join('')}${notes.map((r, j) => ftext(26, top + m.H + 33 + sub.length * 18 + j * 19, r, 15, ink.text, 500, 'start', 705)).join('')}</svg>`
+  download(
+    item.title + ' - ' + (lenses[s]?.[1] || 'Conclusion') + '.svg',
+    fixedColors(svg),
+    'image/svg+xml;charset=utf-8',
+  )
   if (modal.open && !$('#bigFigure', modal)) modal.close()
 }
 
